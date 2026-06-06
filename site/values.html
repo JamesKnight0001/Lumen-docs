@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values &amp; types - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html" class="active">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="values-and-types">Values and types</h1>
+<p>Lumen is dynamically typed: variables don&#x27;t carry type annotations, the values do. There are seven kinds of value, and that&#x27;s the whole list.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Looks like</th><th><code>type(x)</code> gives</th></tr></thead><tbody><tr><td>integer</td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td><code>&quot;i64&quot;</code></td></tr><tr><td>float</td><td><code>3.14</code>, <code>1.0</code>, <code>2e3</code></td><td><code>&quot;f64&quot;</code></td></tr><tr><td>bool</td><td><code>true</code>, <code>false</code></td><td><code>&quot;bool&quot;</code></td></tr><tr><td>string</td><td><code>&quot;hi&quot;</code>, <code>f&quot;x = {x}&quot;</code></td><td><code>&quot;str&quot;</code></td></tr><tr><td>list</td><td><code>[1, 2, 3]</code>, <code>[]</code></td><td><code>&quot;list&quot;</code></td></tr><tr><td>map</td><td><code>{&quot;a&quot;: 1}</code>, <code>{}</code></td><td><code>&quot;map&quot;</code></td></tr><tr><td>struct</td><td><code>Point(x: 1, y: 2)</code></td><td><code>&quot;struct&quot;</code></td></tr><tr><td>nil</td><td><code>nil</code></td><td><code>&quot;nil&quot;</code></td></tr></tbody></table></div>
+<p><code>type(v)</code> hands back the type name as a string. It&#x27;s handy for dispatch and for the kind of debugging where you just need to know what you&#x27;re holding.</p>
+<h2 id="numbers-integers-vs-floats">Numbers: integers vs floats<a class="anchor" href="#numbers-integers-vs-floats" aria-label="link">#</a></h2>
+<p>Integer arithmetic stays integer, and <code>/</code> is integer division. Worth pausing on that:</p>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">7</span> / <span class="n">2</span>)        <span class="c"># 3      (integer division - the remainder is dropped)</span>
+<span class="b">print</span>(<span class="n">7</span> % <span class="n">2</span>)        <span class="c"># 1      (modulo)</span>
+<span class="b">print</span>(<span class="n">7.0</span> / <span class="n">2.0</span>)    <span class="c"># 3.5    (any float operand makes the whole thing float)</span>
+<span class="b">print</span>(<span class="n">2</span> + <span class="n">3.0</span>)      <span class="c"># 5.0    (mixing promotes to float)</span></code></pre></div>
+<p>The arithmetic operators are <code>+ - <em> / %</code> and <code><strong></code> (exponent). A couple of things about <code></strong></code> are easy to trip on: it&#x27;s right-associative, and it binds tighter than <code></em> / %</code>:</p>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">2</span> ** <span class="n">3</span> ** <span class="n">2</span>)  <span class="c"># 512    (right-associative: 2 ** (3 ** 2))</span>
+<span class="b">print</span>(-<span class="n">2</span> ** <span class="n">2</span>)      <span class="c"># -4     (** binds tighter than the unary minus)</span>
+<span class="b">print</span>(<span class="n">2</span> ** <span class="n">10</span>)      <span class="c"># 1024   (int ** non-negative int stays an integer)</span>
+<span class="b">print</span>(<span class="n">2</span> ** -<span class="n">1</span>)      <span class="c"># 0.5    (negative exponent, or any float, gives a float)</span></code></pre></div>
+<h3 id="integers-are-48-bit">Integers are 48-bit<a class="anchor" href="#integers-are-48-bit" aria-label="link">#</a></h3>
+<p>Because every value packs into one 64-bit word (see <a href="memory.html">how memory works</a>), integers use a 48-bit two&#x27;s-complement payload, the range <code>[-140737488355328, 140737488355327]</code>, i.e. <code>[-2⁴⁷, 2⁴⁷−1]</code>. Arithmetic that overflows that range <strong>wraps around</strong> rather than trapping, and it wraps identically in the interpreter and the compiled binary (so <code>max + 1 == min</code> in both, which is exactly the property you want). Within range, integers are exact. Need bigger magnitudes? Reach for floats.</p>
+<h2 id="booleans-and-nil">Booleans and nil<a class="anchor" href="#booleans-and-nil" aria-label="link">#</a></h2>
+<p><code>true</code> and <code>false</code> are the booleans. <code>nil</code> is the &quot;no value&quot; value: it&#x27;s what functions hand back when they don&#x27;t <code>return</code> anything, and what a failing standard-library lookup gives you.</p>
+<p>Lumen has <strong>strict truthiness</strong>. Anywhere a condition is expected (<code>if</code>, <code>while</code>, the ternary, <code>and</code>/<code>or</code> operands), the value has to be an actual bool. <code>if 5:</code> is an error, not a shortcut for &quot;5 is truthy.&quot; Write the comparison you actually mean: <code>if n != 0:</code>, <code>if name != nil:</code>. It&#x27;s a small cost up front, and it rules out a whole class of bugs in return.</p>
+<p>Combine booleans with <code>and</code>, <code>or</code>, and <code>not</code>. They require bool operands too, per that same strict-truthiness rule:</p>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="k">true</span> <span class="k">and</span> <span class="k">false</span>)   <span class="c"># false</span>
+<span class="b">print</span>(<span class="k">true</span> <span class="k">or</span> <span class="k">false</span>)    <span class="c"># true</span>
+<span class="b">print</span>(<span class="k">not</span> <span class="k">true</span>)         <span class="c"># false</span>
+<span class="k">if</span> <span class="n">0</span> &lt;= i <span class="k">and</span> i &lt; <span class="b">len</span>(xs):
+    <span class="b">print</span>(xs[i])</code></pre></div>
+<h2 id="equality-and-comparison">Equality and comparison<a class="anchor" href="#equality-and-comparison" aria-label="link">#</a></h2>
+<p><code>==</code> and <code>!=</code> test value equality, and they work across int and float. The ordering operators <code>&lt; &lt;= &gt; &gt;=</code> work on numbers and strings. Strings compare lexicographically, byte by byte, so <code>&quot;apple&quot; &lt; &quot;banana&quot;</code>, and uppercase sorts before lowercase:</p>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">1</span> == <span class="n">1.0</span>)         <span class="c"># true</span>
+<span class="b">print</span>(<span class="s">&quot;Dog&quot;</span> &lt; <span class="s">&quot;dog&quot;</span>)    <span class="c"># true   (uppercase &#x27;D&#x27; sorts before lowercase &#x27;d&#x27;)</span></code></pre></div>
+<h2 id="membership-in-not-in">Membership: <code>in</code> / <code>not in</code><a class="anchor" href="#membership-in-not-in" aria-label="link">#</a></h2>
+<p><code>x in container</code> returns a bool, and it means the natural thing for each type:</p>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">3</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])     <span class="c"># true   (element of a list, by value)</span>
+<span class="b">print</span>(<span class="s">&quot;ell&quot;</span> <span class="k">in</span> <span class="s">&quot;hello&quot;</span>)   <span class="c"># true   (substring of a string)</span>
+<span class="b">print</span>(<span class="s">&quot;k&quot;</span> <span class="k">in</span> {<span class="s">&quot;k&quot;</span>: <span class="n">1</span>})    <span class="c"># true   (key of a map)</span>
+<span class="b">print</span>(<span class="n">9</span> <span class="k">not</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]) <span class="c"># true</span></code></pre></div>
+<h2 id="trailing-commas-are-fine">Trailing commas are fine<a class="anchor" href="#trailing-commas-are-fine" aria-label="link">#</a></h2>
+<p>Lists, maps, call arguments, and parameter lists all allow a trailing comma. It&#x27;s a small thing, but it keeps your diffs clean:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [
+    <span class="n">1</span>,
+    <span class="n">2</span>,
+    <span class="n">3</span>,
+]</code></pre></div></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#numbers-integers-vs-floats">Numbers: integers vs floats</a></li><li><a href="#booleans-and-nil">Booleans and nil</a></li><li><a href="#equality-and-comparison">Equality and comparison</a></li><li><a href="#membership-in-not-in">Membership: in / not in</a></li><li><a href="#trailing-commas-are-fine">Trailing commas are fine</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

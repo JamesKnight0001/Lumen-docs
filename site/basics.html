@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basics - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html" class="active">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="the-basics-layout-comments-main">The basics: layout, comments, <code>main</code></h1>
+<p>Before anything else, here&#x27;s the shape every Lumen file shares. It&#x27;s a short list.</p>
+<h2 id="indentation-is-the-structure">Indentation is the structure<a class="anchor" href="#indentation-is-the-structure" aria-label="link">#</a></h2>
+<p>Lumen uses the off-side rule, the same way Python does: a block opens after a line ending in <code>:</code>, and the body is whatever&#x27;s indented further than that line. There are no curly braces and no <code>end</code> keyword. The indentation <em>is</em> the nesting, which means the code can&#x27;t lie to you about its own structure.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">fn</span> classify(n):
+    <span class="k">if</span> n &lt; <span class="n">0</span>:
+        <span class="k">return</span> <span class="s">&quot;negative&quot;</span>
+    <span class="k">elif</span> n == <span class="n">0</span>:
+        <span class="k">return</span> <span class="s">&quot;zero&quot;</span>
+    <span class="k">else</span>:
+        <span class="k">return</span> <span class="s">&quot;positive&quot;</span></code></pre></div>
+<p>Stay consistent within a block. Use spaces, and four of them is the convention.</p>
+<h2 id="statements-end-at-the-newline">Statements end at the newline<a class="anchor" href="#statements-end-at-the-newline" aria-label="link">#</a></h2>
+<p>No semicolons here. One statement per line, and the newline does the work.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">let</span> x = <span class="n">10</span>
+<span class="k">let</span> y = <span class="n">20</span>
+<span class="b">print</span>(x + y)</code></pre></div>
+<h2 id="comments-start-with">Comments start with <code>#</code><a class="anchor" href="#comments-start-with" aria-label="link">#</a></h2>
+<p>Everything from <code>#</code> to the end of the line is ignored. Use them freely.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">let</span> radius = <span class="n">5</span>        <span class="c"># in metres</span>
+<span class="c"># the next line computes the area</span>
+<span class="k">let</span> area = <span class="n">3.14159</span> * radius * radius</code></pre></div>
+<h2 id="main-is-your-entry-point"><code>main</code> is your entry point<a class="anchor" href="#main-is-your-entry-point" aria-label="link">#</a></h2>
+<p>Define a function called <code>main</code> and Lumen runs it for you, automatically. You never call it yourself.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">fn</span> main():
+    <span class="b">print</span>(<span class="s">&quot;this runs on its own&quot;</span>)</code></pre></div>
+<p>A file <em>without</em> a <code>main</code> is a <strong>module</strong>: just a bag of definitions other files can <a href="imports.html">import</a>. Importing pulls in its functions and types, but it does <strong>not</strong> run any top-level code, so a module that happens to define <code>main</code> won&#x27;t run it when imported. That&#x27;s the whole trick.</p>
+<h2 id="a-complete-first-program">A complete first program<a class="anchor" href="#a-complete-first-program" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code><span class="k">fn</span> greet(name):
+    <span class="k">return</span> <span class="s">f&quot;Hello, {name}!&quot;</span>
+
+<span class="k">fn</span> main():
+    <span class="b">print</span>(greet(<span class="s">&quot;world&quot;</span>))</code></pre></div>
+<div class="codewrap"><pre class="code"><code>$ lumen run greet.lm
+Hello, world!</code></pre></div>
+<p>From here, pick a feature and dig in: <a href="values.html">values</a> · <a href="variables.html">variables</a> · <a href="control-flow.html">control flow</a> · <a href="functions.html">functions</a> · <a href="strings.html">strings</a> · <a href="lists.html">lists</a> · <a href="maps.html">maps</a> · <a href="structs.html">structs</a> · <a href="errors.html">errors</a> · <a href="imports.html">imports</a> · <a href="stdlib.html">the standard library</a>.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#indentation-is-the-structure">Indentation is the structure</a></li><li><a href="#statements-end-at-the-newline">Statements end at the newline</a></li><li><a href="#comments-start-with">Comments start with #</a></li><li><a href="#main-is-your-entry-point">main is your entry point</a></li><li><a href="#a-complete-first-program">A complete first program</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

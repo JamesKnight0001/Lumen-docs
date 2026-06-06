@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html" class="active">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="errors-try-catch-raise">Errors: <code>try</code> / <code>catch</code> / <code>raise</code></h1>
+<p>Lumen handles errors with three keywords, and that&#x27;s it. The model is small and predictable, which is exactly what you want when something has already gone wrong.</p>
+<h2 id="raise-signal-an-error"><code>raise</code>: signal an error<a class="anchor" href="#raise-signal-an-error" aria-label="link">#</a></h2>
+<p><code>raise &lt;expr&gt;</code> aborts with an error whose message is the string form of whatever value you raised.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">raise</span> <span class="s">&quot;something went wrong&quot;</span>
+<span class="k">raise</span> <span class="s">f&quot;bad value: {x}&quot;</span></code></pre></div>
+<h2 id="try-catch-handle-it"><code>try</code> / <code>catch</code>: handle it<a class="anchor" href="#try-catch-handle-it" aria-label="link">#</a></h2>
+<p>A <code>try:</code> block runs protected. If anything inside it faults, whether that&#x27;s your own <code>raise</code> or a built-in runtime error like division by zero or an out-of-range index, control jumps straight to the <code>catch &lt;name&gt;:</code> block, with <code>&lt;name&gt;</code> bound to the <strong>error message string</strong>. If nothing faults, the <code>catch</code> is simply skipped.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">fn</span> parse_positive(s):
+    <span class="k">let</span> n = <span class="b">int</span>(s)
+    <span class="k">if</span> n &lt; <span class="n">0</span>:
+        <span class="k">raise</span> <span class="s">&quot;must be positive: &quot;</span> + s
+    <span class="k">return</span> n
+
+<span class="k">fn</span> main():
+    <span class="k">try</span>:
+        <span class="b">print</span>(parse_positive(<span class="s">&quot;42&quot;</span>))   <span class="c"># 42</span>
+        <span class="b">print</span>(parse_positive(<span class="s">&quot;-1&quot;</span>))   <span class="c"># raises here</span>
+        <span class="b">print</span>(<span class="s">&quot;unreached&quot;</span>)            <span class="c"># never runs</span>
+    <span class="k">catch</span> e:
+        <span class="b">print</span>(<span class="s">&quot;error: &quot;</span> + e)          <span class="c"># error: must be positive: -1</span></code></pre></div>
+<h2 id="built-in-faults-are-catchable-too">Built-in faults are catchable too<a class="anchor" href="#built-in-faults-are-catchable-too" aria-label="link">#</a></h2>
+<p>You don&#x27;t only catch your own <code>raise</code>s. Runtime errors are caught the very same way, which makes <code>try</code>/<code>catch</code> a clean tool for &quot;try this, skip it if it blows up&quot;:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">for</span> x <span class="k">in</span> [<span class="n">1</span>, <span class="n">0</span>, <span class="n">2</span>]:
+    <span class="k">try</span>:
+        <span class="b">print</span>(<span class="n">10</span> / x)
+    <span class="k">catch</span> e:
+        <span class="b">print</span>(<span class="s">&quot;skipped: &quot;</span> + e)        <span class="c"># skipped: division by zero</span></code></pre></div>
+<h2 id="nesting-and-re-raising">Nesting and re-raising<a class="anchor" href="#nesting-and-re-raising" aria-label="link">#</a></h2>
+<p><code>try</code>/<code>catch</code> blocks nest, and a <code>catch</code> can <code>raise</code> again to push the error out to an enclosing handler. That&#x27;s how you wrap and rethrow:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">try</span>:
+    <span class="k">try</span>:
+        <span class="k">raise</span> <span class="s">&quot;inner&quot;</span>
+    <span class="k">catch</span> e:
+        <span class="k">raise</span> <span class="s">&quot;wrapped: &quot;</span> + e     <span class="c"># hand it to the outer handler</span>
+<span class="k">catch</span> e:
+    <span class="b">print</span>(e)                      <span class="c"># wrapped: inner</span></code></pre></div>
+<h2 id="what-an-uncaught-error-does">What an uncaught error does<a class="anchor" href="#what-an-uncaught-error-does" aria-label="link">#</a></h2>
+<p>If an error reaches the top level with no handler, Lumen prints a friendly <code>error: &lt;message&gt;</code> along with the source location and exits with status 1, just like any other runtime fault. Both backends do this identically (the interpreter shows a source caret; a compiled <code>.exe</code> shows <code>--&gt; line N</code>).</p>
+<h2 id="the-catch-binds-a-string-not-an-object">The catch binds a string, not an object<a class="anchor" href="#the-catch-binds-a-string-not-an-object" aria-label="link">#</a></h2>
+<p><code>catch e</code> gives you <code>e</code> as the error <strong>message string</strong>, not a structured exception object. That&#x27;s a deliberate choice, and it keeps the model tiny: errors are just messages. If you need more structure, build it into the message you <code>raise</code>.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#raise-signal-an-error">raise: signal an error</a></li><li><a href="#try-catch-handle-it">try / catch: handle it</a></li><li><a href="#built-in-faults-are-catchable-too">Built-in faults are catchable too</a></li><li><a href="#nesting-and-re-raising">Nesting and re-raising</a></li><li><a href="#what-an-uncaught-error-does">What an uncaught error does</a></li><li><a href="#the-catch-binds-a-string-not-an-object">The catch binds a string, not an object</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

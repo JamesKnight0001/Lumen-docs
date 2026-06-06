@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two backends - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html" class="active">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="the-two-backends-and-the-byte-identical-contract">The two backends (and the byte-identical contract)</h1>
+<p>If you understand one thing about how Lumen works, make it this.</p>
+<p>Every Lumen program can run two completely different ways:</p>
+<ol><li><strong>The interpreter</strong> (<code>lumen run</code>) is a tree-walker. It reads your program into</li></ol>
+<p>   a syntax tree and walks it, doing whatever each node says. Simple, easy to    trust, easy to reason about. Slow-ish, but never wrong.</p>
+<ol><li><strong>The native compiler</strong> (<code>lumen build</code>) emits real x86-64 assembly, which GCC</li></ol>
+<p>   turns into a <code>.exe</code>. Fast, standalone, no interpreter anywhere in sight at    runtime.</p>
+<p>Two completely separate implementations of the same language. So what stops them from drifting apart? One rule, and the whole project is built around it:</p>
+<blockquote><strong>For any program, the interpreter and the compiled binary must print byte-for-byte identical output.</strong></blockquote>
+<h2 id="why-this-matters">Why this matters<a class="anchor" href="#why-this-matters" aria-label="link">#</a></h2>
+<p>Most languages with two execution paths eventually drift. The fast path picks up a subtle quirk the reference path doesn&#x27;t have, and suddenly your program does one thing under the debugger and another in production. That&#x27;s a miserable bug to chase, because the thing you&#x27;re testing isn&#x27;t the thing that&#x27;s running.</p>
+<p>Lumen just refuses to allow it. Any disagreement between the two is a compiler bug, full stop. The interpreter is the source of truth for what a program <em>means</em>; the compiler&#x27;s only job is to mean the same thing, faster. The test suite runs every example through both backends and diffs the output. One byte off and the build is red.</p>
+<p>In practice that buys you a nice workflow: iterate with <code>lumen run</code> (instant, friendly errors with a caret under the offending token), ship with <code>lumen build</code> (native speed), and never wonder whether switching changed your program&#x27;s behavior. It didn&#x27;t. It can&#x27;t.</p>
+<h2 id="what-counts-as-identical-and-what-doesnt">What counts as identical (and what doesn&#x27;t)<a class="anchor" href="#what-counts-as-identical-and-what-doesnt" aria-label="link">#</a></h2>
+<p>The contract covers <strong>stdout</strong>, what your program actually prints. A few things sit outside it, because no honest contract could include them:</p>
+<ul><li><strong>Error styling on stderr</strong> differs a little. The interpreter has your source,</li></ul>
+<p>  so it draws a caret under the bad line; the compiled <code>.exe</code> doesn&#x27;t, so it says   <code>--&gt; line N</code>. The message and the line number match. The decoration doesn&#x27;t,   and that&#x27;s fine.</p>
+<ul><li><strong>Genuinely non-deterministic things</strong>: wall-clock time (<code>time.now()</code>,</li></ul>
+<p>  <code>os.clock()</code>), the process id, the working directory, whatever an external   command prints (<code>os.system</code> / <code>os.exec</code>), and anything driven by OS events like   windows or callbacks. These vary by their nature, so they stay out of the   conformance suite. Seeded randomness is the exception worth remembering:   <code>rand.seed(n)</code> gives the same sequence on both backends, so seeded programs are   still checkable to the byte.</p>
+<p>Everything else is identical on purpose: arithmetic (down to how integer overflow wraps), string formatting, map iteration order, the way floats print.</p>
+<h2 id="a-consequence-worth-knowing">A consequence worth knowing<a class="anchor" href="#a-consequence-worth-knowing" aria-label="link">#</a></h2>
+<p>Both backends compile the <em>same</em> merged program, so multi-file programs, diamond imports, and import cycles all behave the same under each. The merge happens once, at parse time. There&#x27;s simply no &quot;the interpreter saw a different program than the compiler did&quot; class of bug to worry about.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#what-counts-as-identical-and-what-doesnt">What counts as identical (and what doesn&#x27;t)</a></li><li><a href="#a-consequence-worth-knowing">A consequence worth knowing</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

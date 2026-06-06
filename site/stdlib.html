@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard library - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html" class="active">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="the-standard-library">The standard library</h1>
+<p>This is the reference for everything Lumen hands you out of the box. The global builtins and the string, list, and map methods need no import at all; the modules down at the bottom (<code>math</code>, <code>os</code>, <code>rand</code>, <code>time</code>, <code>json</code>, <code>cffi</code>) come in with an <code>import</code>. Whichever you reach for, every entry behaves identically under the interpreter and the compiled binary.</p>
+<h2 id="global-builtins">Global builtins<a class="anchor" href="#global-builtins" aria-label="link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Does</th><th>Example → result</th></tr></thead><tbody><tr><td><code>print(v)</code></td><td>print a value and a newline</td><td><code>print(42)</code> → <code>42</code></td></tr><tr><td><code>len(x)</code></td><td>length of a string, list, or map</td><td><code>len([1,2,3])</code> → <code>3</code></td></tr><tr><td><code>str(v)</code></td><td>value → its string form</td><td><code>str(3.5)</code> → <code>&quot;3.5&quot;</code></td></tr><tr><td><code>int(v)</code></td><td>float/string → integer (truncating)</td><td><code>int(3.9)</code> → <code>3</code></td></tr><tr><td><code>float(v)</code></td><td>int → float</td><td><code>float(2)</code> → <code>2.0</code></td></tr><tr><td><code>abs(n)</code></td><td>absolute value (int or float)</td><td><code>abs(-7)</code> → <code>7</code></td></tr><tr><td><code>min(list)</code></td><td>smallest numeric element</td><td><code>min([3,1,4])</code> → <code>1</code></td></tr><tr><td><code>max(list)</code></td><td>largest numeric element</td><td><code>max([3,1,4])</code> → <code>4</code></td></tr><tr><td><code>sum(list)</code></td><td>sum (int if all ints, else float)</td><td><code>sum([1,2,3])</code> → <code>6</code></td></tr><tr><td><code>range(n)</code></td><td>list of <code>0..n</code></td><td><code>range(4)</code> → <code>[0,1,2,3]</code></td></tr><tr><td><code>range(lo,hi)</code></td><td>list of <code>lo..hi</code></td><td><code>range(2,5)</code> → <code>[2,3,4]</code></td></tr><tr><td><code>type(v)</code></td><td>runtime type name as a string</td><td><code>type(3.5)</code> → <code>&quot;f64&quot;</code></td></tr><tr><td><code>assert(cond)</code></td><td>abort the program if <code>cond</code> is falsey</td><td><code>assert(x &gt; 0)</code></td><td>-</td></tr><tr><td><code>ord(c)</code></td><td>first byte of a string as a code</td><td><code>ord(&quot;A&quot;)</code> → <code>65</code></td></tr><tr><td><code>chr(n)</code></td><td>code → 1-character string</td><td><code>chr(65)</code> → <code>&quot;A&quot;</code></td></tr><tr><td><code>is_digit(c)</code></td><td>first char is <code>0</code>–<code>9</code>?</td><td><code>is_digit(&quot;7&quot;)</code> → <code>true</code></td></tr><tr><td><code>is_alpha(c)</code></td><td>first char is a letter?</td><td><code>is_alpha(&quot;x&quot;)</code> → <code>true</code></td></tr><tr><td><code>is_space(c)</code></td><td>first char is whitespace?</td><td><code>is_space(&quot; &quot;)</code> → <code>true</code></td></tr><tr><td><code>input(prompt?)</code></td><td>read a line (newline stripped); <code>nil</code> at EOF</td><td><code>input(&quot;name? &quot;)</code> → <code>&quot;Ada&quot;</code></td></tr><tr><td><code>drop(x)</code></td><td>release a heap value now (optional; no-op in interpreter)</td><td><code>drop(big_list)</code></td><td>-</td></tr></tbody></table></div>
+<h2 id="string-methods">String methods<a class="anchor" href="#string-methods" aria-label="link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Does</th><th>Example → result</th></tr></thead><tbody><tr><td><code>s.len()</code></td><td>number of characters</td><td><code>&quot;hi&quot;.len()</code> → <code>2</code></td></tr><tr><td><code>s.upper()</code></td><td>uppercase copy</td><td><code>&quot;hi&quot;.upper()</code> → <code>&quot;HI&quot;</code></td></tr><tr><td><code>s.lower()</code></td><td>lowercase copy</td><td><code>&quot;HI&quot;.lower()</code> → <code>&quot;hi&quot;</code></td></tr><tr><td><code>s.title()</code></td><td>title-case each word</td><td><code>&quot;hi there&quot;.title()</code> → <code>&quot;Hi There&quot;</code></td></tr><tr><td><code>s.contains(sub)</code></td><td>substring test</td><td><code>&quot;hello&quot;.contains(&quot;ell&quot;)</code> → <code>true</code></td></tr><tr><td><code>s.find(sub)</code></td><td>byte index of first match, or <code>-1</code></td><td><code>&quot;hello&quot;.find(&quot;ll&quot;)</code> → <code>2</code></td></tr><tr><td><code>s.replace(old,new)</code></td><td>replace every occurrence</td><td><code>&quot;a,b&quot;.replace(&quot;,&quot;,&quot;;&quot;)</code> → <code>&quot;a;b&quot;</code></td></tr><tr><td><code>s.starts_with(p)</code></td><td>prefix test</td><td><code>&quot;hello&quot;.starts_with(&quot;he&quot;)</code> → <code>true</code></td></tr><tr><td><code>s.ends_with(p)</code></td><td>suffix test</td><td><code>&quot;hello&quot;.ends_with(&quot;lo&quot;)</code> → <code>true</code></td></tr><tr><td><code>s.lstrip()</code></td><td>strip leading whitespace</td><td><code>&quot;  hi&quot;.lstrip()</code> → <code>&quot;hi&quot;</code></td></tr><tr><td><code>s.rstrip()</code></td><td>strip trailing whitespace</td><td><code>&quot;hi  &quot;.rstrip()</code> → <code>&quot;hi&quot;</code></td></tr><tr><td><code>s.trim()</code></td><td>strip both ends</td><td><code>&quot;  hi  &quot;.trim()</code> → <code>&quot;hi&quot;</code></td></tr><tr><td><code>s.split(sep)</code></td><td>split into a list</td><td><code>&quot;a,b&quot;.split(&quot;,&quot;)</code> → <code>[&quot;a&quot;,&quot;b&quot;]</code></td></tr><tr><td><code>s.repeat(n)</code></td><td>concatenate <code>s</code> n times</td><td><code>&quot;ab&quot;.repeat(3)</code> → <code>&quot;ababab&quot;</code></td></tr><tr><td><code>s.join(list)</code></td><td>join a list of strings with <code>s</code> as glue</td><td><code>&quot;,&quot;.join([&quot;a&quot;,&quot;b&quot;])</code> → <code>&quot;a,b&quot;</code></td></tr></tbody></table></div>
+<p>f-strings interpolate any expression you give them: <code>f&quot;sum is {a + b}&quot;</code>. For slicing and the <code>ord</code>/<code>chr</code> pair, head over to <a href="strings.html">strings</a>.</p>
+<h2 id="list-methods">List methods<a class="anchor" href="#list-methods" aria-label="link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Does</th><th>Example → result</th></tr></thead><tbody><tr><td><code>xs.len()</code></td><td>number of elements</td><td><code>[1,2,3].len()</code> → <code>3</code></td></tr><tr><td><code>xs.push(v)</code></td><td>append (mutates)</td><td><code>xs.push(4)</code></td><td>-</td></tr><tr><td><code>xs.pop()</code></td><td>remove + return the last</td><td><code>xs.pop()</code> → last element</td></tr><tr><td><code>xs.insert(i,v)</code></td><td>insert at index <code>i</code> (mutates)</td><td><code>xs.insert(0,9)</code></td><td>-</td></tr><tr><td><code>xs.contains(v)</code></td><td>membership test</td><td><code>[1,2].contains(2)</code> → <code>true</code></td></tr><tr><td><code>xs.index(v)</code></td><td>index of first match, or <code>-1</code></td><td><code>[10,20,30].index(20)</code> → <code>1</code></td></tr><tr><td><code>xs.count(v)</code></td><td>how many equal <code>v</code></td><td><code>[1,2,2,3].count(2)</code> → <code>2</code></td></tr><tr><td><code>xs.map(f)</code></td><td>new list of <code>f(x)</code></td><td><code>[1,2,3].map(double)</code> → <code>[2,4,6]</code></td></tr><tr><td><code>xs.filter(p)</code></td><td>new list where <code>p(x)</code> is true</td><td><code>[1,2,3,4].filter(is_even)</code> → <code>[2,4]</code></td></tr><tr><td><code>xs.join(sep)</code></td><td>join string elements</td><td><code>[&quot;a&quot;,&quot;b&quot;].join(&quot;-&quot;)</code> → <code>&quot;a-b&quot;</code></td></tr><tr><td><code>xs.sort()</code></td><td>ascending numeric sort, in place</td><td><code>xs.sort()</code></td><td>-</td></tr><tr><td><code>xs.reverse()</code></td><td>reverse, in place</td><td><code>xs.reverse()</code></td><td>-</td></tr><tr><td><code>xs[i]</code> / <code>xs[lo:hi]</code></td><td>index / slice</td><td><code>[10,20][1]</code> → <code>20</code></td></tr></tbody></table></div>
+<p>For slicing details and comprehensions, see <a href="lists.html">lists</a>.</p>
+<h2 id="map-dictionary-methods">Map (dictionary) methods<a class="anchor" href="#map-dictionary-methods" aria-label="link">#</a></h2>
+<p>A map literal is <code>{key: value, ...}</code>, and the empty map is <code>{}</code>. You index with <code>m[key]</code> and assign with <code>m[key] = value</code>. Keys always hold their insertion order.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Does</th><th>Example → result</th></tr></thead><tbody><tr><td><code>m[key]</code></td><td>look up (error if missing)</td><td><code>{&quot;a&quot;:1}[&quot;a&quot;]</code> → <code>1</code></td></tr><tr><td><code>m[key] = v</code></td><td>insert or overwrite</td><td><code>m[&quot;b&quot;] = 2</code></td><td>-</td></tr><tr><td><code>len(m)</code> / <code>m.len()</code></td><td>number of entries</td><td><code>len({&quot;a&quot;:1})</code> → <code>1</code></td></tr><tr><td><code>m.has(key)</code></td><td>key present?</td><td><code>{&quot;a&quot;:1}.has(&quot;a&quot;)</code> → <code>true</code></td></tr><tr><td><code>m.contains(key)</code></td><td>alias for <code>has</code></td><td><code>{&quot;a&quot;:1}.contains(&quot;a&quot;)</code> → <code>true</code></td></tr><tr><td><code>m.get(key)</code></td><td>value, or <code>nil</code> if missing</td><td><code>{&quot;a&quot;:1}.get(&quot;z&quot;)</code> → <code>nil</code></td></tr><tr><td><code>m.get(key, default)</code></td><td>value, or <code>default</code> if missing</td><td><code>{&quot;a&quot;:1}.get(&quot;z&quot;, 0)</code> → <code>0</code></td></tr><tr><td><code>m.keys()</code></td><td>keys, in insertion order</td><td><code>{&quot;a&quot;:1,&quot;b&quot;:2}.keys()</code> → <code>[&quot;a&quot;,&quot;b&quot;]</code></td></tr><tr><td><code>m.values()</code></td><td>values, in insertion order</td><td><code>{&quot;a&quot;:1,&quot;b&quot;:2}.values()</code> → <code>[1,2]</code></td></tr><tr><td><code>m.remove(key)</code></td><td>delete a key, return its value</td><td><code>m.remove(&quot;a&quot;)</code> → the value</td></tr></tbody></table></div>
+<p>Iterating <code>for k in m:</code> yields the keys. For the full story, see <a href="maps.html">maps</a>.</p>
+<p>---</p>
+<h2 id="the-math-module-import-math">The <code>math</code> module (<code>import math</code>)<a class="anchor" href="#the-math-module-import-math" aria-label="link">#</a></h2>
+<p>Trig works in radians, both in and out. Everything returns a float <strong>except</strong> <code>gcd</code>, <code>lcm</code>, and <code>factorial</code>, which hand back integers.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
+<span class="b">print</span>(<span class="b">math</span>.sqrt(<span class="n">2.0</span>))       <span class="c"># 1.4142135623730951</span>
+<span class="b">print</span>(<span class="b">math</span>.floor(<span class="n">3.7</span>))      <span class="c"># 3.0</span>
+<span class="b">print</span>(<span class="b">math</span>.pow(<span class="n">2.0</span>, <span class="n">10.0</span>))  <span class="c"># 1024.0</span></code></pre></div>
+<p>Roots &amp; powers: <code>sqrt</code> <code>cbrt</code> <code>pow</code> <code>exp</code> <code>expm1</code> <code>log</code> <code>log1p</code> <code>log2</code> <code>log10</code>. Trig: <code>sin</code> <code>cos</code> <code>tan</code> <code>asin</code> <code>acos</code> <code>atan</code> <code>atan2(y,x)</code> <code>sinh</code> <code>cosh</code> <code>tanh</code>. Rounding: <code>floor</code> <code>ceil</code> <code>round</code> <code>trunc</code> <code>sign</code> <code>abs</code>. Misc: <code>min(x,y)</code> <code>max(x,y)</code> <code>hypot(x,y)</code> <code>fmod(x,y)</code> <code>copysign(x,y)</code> <code>deg(x)</code> <code>rad(x)</code>. Predicates: <code>isnan</code> <code>isinf</code> <code>isfinite</code>. <strong>Integer-returning:</strong> <code>gcd(a,b)</code> <code>lcm(a,b)</code> <code>factorial(n)</code> (<code>0</code> for <code>n &lt; 0</code>).</p>
+<p>Constants are zero-arg functions, so remember to call them: <code>math.pi()</code>, <code>math.e()</code>, <code>math.tau()</code>, <code>math.inf()</code>.</p>
+<h2 id="the-os-module-import-os">The <code>os</code> module (<code>import os</code>)<a class="anchor" href="#the-os-module-import-os" aria-label="link">#</a></h2>
+<p>Files, environment, and process, all in one place. There&#x27;s a simple convention worth internalizing: reads (along with <code>getenv</code>/<code>cwd</code>) give you the value or <code>nil</code>, while mutating ops return a <code>bool</code>. Directory listings come back sorted, so results stay deterministic.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">os</span>
+<span class="b">os</span>.mkdir(<span class="s">&quot;out&quot;</span>)
+<span class="b">os</span>.write(<span class="s">&quot;out/log.txt&quot;</span>, <span class="s">&quot;hello\n&quot;</span>)        <span class="c"># overwrite → true</span>
+<span class="b">os</span>.append(<span class="s">&quot;out/log.txt&quot;</span>, <span class="s">&quot;world\n&quot;</span>)       <span class="c"># → true</span>
+<span class="b">print</span>(<span class="b">os</span>.read(<span class="s">&quot;out/log.txt&quot;</span>))             <span class="c"># &quot;hello\nworld\n&quot;  (nil if missing)</span>
+<span class="b">print</span>(<span class="b">os</span>.listdir(<span class="s">&quot;out&quot;</span>))                  <span class="c"># [&quot;log.txt&quot;]  (sorted)</span>
+<span class="b">os</span>.remove(<span class="s">&quot;out/log.txt&quot;</span>)
+<span class="b">os</span>.rmdir(<span class="s">&quot;out&quot;</span>)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Returns</th></tr></thead><tbody><tr><td><code>os.read(path)</code></td><td>file text, or <code>nil</code></td></tr><tr><td><code>os.write(path, s)</code> / <code>os.append(path, s)</code></td><td>bool</td></tr><tr><td><code>os.exists(path)</code> / <code>os.is_file(path)</code> / <code>os.is_dir(path)</code></td><td>bool</td></tr><tr><td><code>os.remove(path)</code> / <code>os.mkdir(path)</code> / <code>os.rmdir(path)</code></td><td>bool</td></tr><tr><td><code>os.rename(a, b)</code></td><td>bool</td></tr><tr><td><code>os.listdir(path)</code></td><td>sorted list of names, or <code>nil</code></td></tr><tr><td><code>os.getenv(name)</code> / <code>os.setenv(name, v)</code></td><td>string-or-<code>nil</code> / bool</td></tr><tr><td><code>os.cwd()</code></td><td>current directory, or <code>nil</code></td></tr><tr><td><code>os.time()</code> / <code>os.clock()</code> / <code>os.getpid()</code></td><td>integers (epoch seconds / ms / pid)</td></tr><tr><td><code>os.sep()</code> / <code>os.platform()</code></td><td><code>&quot;\\&quot;</code>-or-<code>&quot;/&quot;</code> / <code>&quot;windows&quot;</code>,<code>&quot;linux&quot;</code>,<code>&quot;macos&quot;</code></td></tr><tr><td><code>os.system(cmd)</code></td><td>run via the shell, return exit code (int)</td></tr><tr><td><code>os.exec(cmd)</code></td><td>run via the shell, return captured stdout (string, <code>nil</code> on failure)</td></tr><tr><td><code>os.exit(code)</code></td><td>terminate immediately (never returns)</td></tr><tr><td><code>os.args()</code></td><td>command-line arguments (program name first)</td></tr></tbody></table></div>
+<p><code>os.time/clock/getpid/cwd</code> and <code>os.system/exec</code> all depend on the environment, so they sit outside the byte-identical suite. Even so, both backends invoke the same platform shell, which means a given command behaves the same either way.</p>
+<h2 id="the-rand-module-import-rand">The <code>rand</code> module (<code>import rand</code>)<a class="anchor" href="#the-rand-module-import-rand" aria-label="link">#</a></h2>
+<p>A seedable, fully <strong>deterministic</strong> generator (SplitMix64). Same seed, same sequence, identical across both backends, which is exactly what makes seeded programs reproducible.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">rand</span>
+<span class="b">rand</span>.seed(<span class="n">42</span>)
+<span class="b">print</span>(<span class="b">rand</span>.<span class="b">int</span>(<span class="n">1</span>, <span class="n">6</span>))   <span class="c"># a dice roll - same every run for this seed</span>
+<span class="b">print</span>(<span class="b">rand</span>.<span class="b">float</span>())     <span class="c"># 0.0 &lt;= x &lt; 1.0</span></code></pre></div>
+<p><code>rand.seed(n)</code>, <code>rand.int(lo, hi)</code> (inclusive), and <code>rand.float()</code> (<code>[0.0, 1.0)</code>). Want fresh variation from one run to the next? Seed from the clock: <code>rand.seed(os.time())</code>.</p>
+<h2 id="the-time-module-import-time">The <code>time</code> module (<code>import time</code>)<a class="anchor" href="#the-time-module-import-time" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">time</span>
+<span class="b">print</span>(<span class="b">time</span>.format(<span class="n">0</span>))   <span class="c"># &quot;1970-01-01 00:00:00&quot;  (UTC, deterministic)</span>
+<span class="b">time</span>.sleep(<span class="n">100</span>)         <span class="c"># pause 100 ms</span></code></pre></div>
+<p><code>time.now()</code> (epoch milliseconds, int), <code>time.format(secs)</code> (UTC <code>&quot;YYYY-MM-DD HH:MM:SS&quot;</code>), <code>time.sleep(ms)</code>.</p>
+<h2 id="the-json-module-import-json">The <code>json</code> module (<code>import json</code>)<a class="anchor" href="#the-json-module-import-json" aria-label="link">#</a></h2>
+<p>Compact, deterministic JSON. The output carries no spaces, and numbers print the same way <code>print</code> renders them, so both backends produce byte-for-byte identical strings.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">json</span>
+<span class="b">print</span>(<span class="b">json</span>.stringify({<span class="s">&quot;name&quot;</span>: <span class="s">&quot;lumen&quot;</span>, <span class="s">&quot;tags&quot;</span>: [<span class="s">&quot;fast&quot;</span>, <span class="s">&quot;small&quot;</span>]}))
+<span class="c"># -&gt; {&quot;name&quot;:&quot;lumen&quot;,&quot;tags&quot;:[&quot;fast&quot;,&quot;small&quot;]}</span>
+
+<span class="k">let</span> data = <span class="b">json</span>.parse(<span class="s">&quot;{\&quot;ok\&quot;:true,\&quot;n\&quot;:3}&quot;</span>)   <span class="c"># nil if invalid</span>
+<span class="b">print</span>(data[<span class="s">&quot;n&quot;</span>])                                  <span class="c"># 3</span></code></pre></div>
+<p><code>json.stringify(v)</code> (lists→arrays, maps→objects, <code>nil</code>→<code>null</code>, functions/structs →<code>null</code>) and <code>json.parse(s)</code> (objects→maps, arrays→lists, or <code>nil</code> if invalid).</p>
+<h2 id="the-cffi-module-import-cffi">The <code>cffi</code> module (<code>import cffi</code>)<a class="anchor" href="#the-cffi-module-import-cffi" aria-label="link">#</a></h2>
+<p>Tools for calling C libraries and DLLs: raw buffers for C <strong>structs</strong> and <strong>out-parameters</strong>, <strong>COM</strong> method calls, and <strong>callbacks</strong>. The big-picture tour lives in <a href="ffi.html">the FFI page</a>; what follows here is the call list.</p>
+<p>A <code>cbuf</code> is a fixed-size byte buffer. You write typed fields at byte offsets, then hand it to an <code>extern</code> function, which receives its data pointer. Fields are little-endian, and out-of-range access raises a catchable error rather than corrupting anything.</p>
+<div class="table-wrap"><table><thead><tr><th>Call</th><th>Does</th></tr></thead><tbody><tr><td><code>cffi.cbuf(n)</code></td><td>allocate a zero-filled <code>n</code>-byte buffer</td></tr><tr><td><code>cffi.len(b)</code> / <code>cffi.addr(b)</code></td><td>size in bytes / raw data pointer as an int</td></tr><tr><td><code>cffi.set_i8/i16/i32/i64(b, off, v)</code></td><td>write a signed integer field</td></tr><tr><td><code>cffi.set_ptr(b, off, v)</code></td><td>write a 64-bit pointer/handle field</td></tr><tr><td><code>cffi.set_f32/f64(b, off, v)</code></td><td>write a float/double field</td></tr><tr><td><code>cffi.get_i8/i16/i32/i64(b, off)</code></td><td>read a signed integer field</td></tr><tr><td><code>cffi.get_ptr(b, off)</code> / <code>cffi.get_f32/f64(b, off)</code></td><td>read pointer / float field</td></tr><tr><td><code>cffi.peek_i64/i32(addr)</code></td><td>read an int through a raw pointer (e.g. a callback&#x27;s <code>lParam</code>)</td></tr><tr><td><code>cffi.poke_i64/i32(addr, v)</code></td><td>write an int through a raw pointer</td></tr><tr><td><code>cffi.str_ptr(s)</code></td><td>a Lumen string&#x27;s <code>char*</code>, as an int (to store in a struct field)</td></tr><tr><td><code>cffi.guid(s)</code></td><td>parse <code>&quot;xxxxxxxx-xxxx-…&quot;</code> into a 16-byte cbuf in Windows GUID layout</td></tr><tr><td><code>cffi.vcall(obj, slot, args, ret_kind)</code></td><td>call COM method <code>slot</code> on <code>obj</code> through its vtable</td></tr><tr><td><code>cffi.callback(fn)</code></td><td>turn a Lumen <code>fn</code> into a C function pointer (compiled programs only)</td></tr></tbody></table></div>
+<p>A note on <code>cffi.vcall</code>: <code>args</code> is a cbuf of 8-byte argument words (or <code>nil</code>), and <code>ret_kind</code> is <code>0</code> for an int/HRESULT/pointer return or <code>1</code> for <code>f64</code>. The <code>this</code> pointer is passed automatically. <code>IUnknown</code> always occupies slots <code>0</code>=QueryInterface, <code>1</code>=AddRef, <code>2</code>=Release; an interface&#x27;s own methods begin at slot <code>3</code>.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">cffi</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">from</span> <span class="s">&quot;kernel32.dll&quot;</span>:
+    <span class="k">fn</span> GetSystemTime(p: i64) -&gt; i64       <span class="c"># fills a SYSTEMTIME struct via pointer</span>
+
+<span class="k">fn</span> main():
+    <span class="k">let</span> st = <span class="b">cffi</span>.cbuf(<span class="n">16</span>)                <span class="c"># SYSTEMTIME is 8 × u16</span>
+    GetSystemTime(st)                     <span class="c"># pass the buffer as the struct pointer</span>
+    <span class="b">print</span>(<span class="b">cffi</span>.get_i16(st, <span class="n">0</span>))            <span class="c"># wYear</span>
+    <span class="b">print</span>(<span class="b">cffi</span>.get_i16(st, <span class="n">6</span>))            <span class="c"># wDay</span></code></pre></div>
+<p>Worked demos: <code>examples/com/</code> (COM), <code>examples/callback/</code> (callbacks), <code>examples/DirectX/</code> (a real GPU window).</p>
+<p>---</p>
+<h2 id="numeric-semantics-in-one-place">Numeric semantics, in one place<a class="anchor" href="#numeric-semantics-in-one-place" aria-label="link">#</a></h2>
+<ul><li>Integer <code>/</code> is integer division: <code>7 / 2 == 3</code>. When you want true division,</li></ul>
+<p>  reach for floats: <code>7.0 / 2.0 == 3.5</code>.</p>
+<ul><li><code>sum</code>/<code>min</code>/<code>max</code> operate on numeric lists; <code>sum</code> stays an integer when every</li></ul>
+<p>  element is an integer, and otherwise promotes to float.</p>
+<ul><li>Comparisons and equality cross the int/float line freely (<code>1 == 1.0</code> is <code>true</code>).</li><li>Strings compare lexicographically by byte, and uppercase sorts before lowercase.</li><li>Integers are <a href="values.html#integers-are-48-bit">48-bit and wrap on overflow</a>.</li></ul></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#global-builtins">Global builtins</a></li><li><a href="#string-methods">String methods</a></li><li><a href="#list-methods">List methods</a></li><li><a href="#map-dictionary-methods">Map (dictionary) methods</a></li><li><a href="#the-math-module-import-math">The math module (import math)</a></li><li><a href="#the-os-module-import-os">The os module (import os)</a></li><li><a href="#the-rand-module-import-rand">The rand module (import rand)</a></li><li><a href="#the-time-module-import-time">The time module (import time)</a></li><li><a href="#the-json-module-import-json">The json module (import json)</a></li><li><a href="#the-cffi-module-import-cffi">The cffi module (import cffi)</a></li><li><a href="#numeric-semantics-in-one-place">Numeric semantics, in one place</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

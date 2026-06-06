@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imports - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html" class="active">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="imports-and-multi-file-programs">Imports and multi-file programs</h1>
+<p><code>import</code> pulls another file&#x27;s definitions into your program. A module is nothing fancy: it&#x27;s just a <code>.lm</code> file full of definitions, usually with no <code>main</code> of its own.</p>
+<h2 id="a-module">A module<a class="anchor" href="#a-module" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code><span class="c"># greet.lm - definitions, no main()</span>
+<span class="k">fn</span> greeting(name):
+    <span class="k">return</span> <span class="s">f&quot;Hello, {name}!&quot;</span>
+
+<span class="k">fn</span> shout(s):
+    <span class="k">return</span> s.upper()</code></pre></div>
+<h2 id="the-four-ways-to-import-it">The four ways to import it<a class="anchor" href="#the-four-ways-to-import-it" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> greet                  <span class="c"># qualified:  greet.greeting(&quot;x&quot;)</span>
+<span class="k">import</span> greet <span class="k">as</span> g             <span class="c"># aliased:    g.greeting(&quot;x&quot;)</span>
+<span class="k">import</span> pkg.util               <span class="c"># nested dir: util.foo(...)   (loads pkg/util.lm)</span>
+<span class="k">from</span> greet <span class="k">import</span> shout       <span class="c"># selective:  shout(&quot;x&quot;)      (unqualified)</span>
+
+<span class="k">import</span> <span class="b">math</span>                   <span class="c"># built-in modules use the same syntax</span></code></pre></div>
+<ul><li>A plain name resolves to <code>&lt;name&gt;.lm</code> **in the same directory as the importing</li></ul>
+<p>  file**.</p>
+<ul><li>A dotted path maps onto nested directories: <code>import pkg.util</code> loads <code>pkg/util.lm</code>.</li><li>The same syntax brings in the built-in modules, <code>math</code>, <code>os</code>, <code>rand</code>, <code>json</code>,</li></ul>
+<p>  <code>time</code>, <code>cffi</code>, that the runtime provides. See   <a href="stdlib.html">the standard library</a>.</p>
+<h2 id="what-import-does-and-doesnt-do">What import does and doesn&#x27;t do<a class="anchor" href="#what-import-does-and-doesnt-do" aria-label="link">#</a></h2>
+<ul><li>It brings in the module&#x27;s <strong>functions, structs, and <code>extern</code> blocks</strong>.</li><li>It does <strong>not</strong> run the module&#x27;s top-level statements; only the definitions are</li></ul>
+<p>  pulled in. So a module that happens to define a <code>main</code> won&#x27;t run it on import.</p>
+<ul><li>Each file is loaded <strong>at most once</strong>. That&#x27;s what makes diamond imports (A</li></ul>
+<p>  imports B and C, which both import D) and import cycles safe: D shows up just   once.</p>
+<h2 id="building-a-multi-file-project">Building a multi-file project<a class="anchor" href="#building-a-multi-file-project" aria-label="link">#</a></h2>
+<p>You don&#x27;t hand every file to the compiler. Just point it at the entry file, and every <code>import</code> gets followed automatically and merged into a single program:</p>
+<div class="codewrap"><pre class="code"><code>lumen build myproject/main.lm -o app.exe</code></pre></div>
+<p>Because that merge happens just once at parse time, the interpreter and the native binary compile the <em>identical</em> combined program. That&#x27;s what keeps the two <a href="two-backends.html">byte-identical</a>.</p>
+<h2 id="the-one-gotcha">The one gotcha<a class="anchor" href="#the-one-gotcha" aria-label="link">#</a></h2>
+<p>There&#x27;s one thing to watch out for. Imported names currently share <strong>one global namespace</strong>, so two modules that each define a top-level <code>foo</code> will collide. The fix is simple: keep top-level names distinct across modules, and lean on qualified calls (<code>greet.greeting(...)</code>), which read more clearly anyway. Per-module isolation is on the roadmap. See <a href="limitations.html#imports-share-one-global-namespace">limitations</a>.</p>
+<p>For working multi-file code, see <code>examples/09_imports.lm</code> and the runnable <code>examples/project/</code>.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#a-module">A module</a></li><li><a href="#the-four-ways-to-import-it">The four ways to import it</a></li><li><a href="#what-import-does-and-doesnt-do">What import does and doesn&#x27;t do</a></li><li><a href="#building-a-multi-file-project">Building a multi-file project</a></li><li><a href="#the-one-gotcha">The one gotcha</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running &amp; building - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html" class="active">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="running-and-building-a-program">Running and building a program</h1>
+<p>A Lumen file ends in <code>.lm</code>. You can run it two ways, and one command-line tool (<code>lumen</code>) handles both, plus everything around them.</p>
+<h2 id="run-it-now-the-interpreter">Run it now (the interpreter)<a class="anchor" href="#run-it-now-the-interpreter" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code>lumen run hello.lm</code></pre></div>
+<p>This walks your program directly: no build step, instant feedback. It&#x27;s the right choice while you&#x27;re writing code, and it&#x27;s the <em>reference</em> implementation: if the interpreter and compiler ever disagree, the interpreter is correct by definition.</p>
+<h2 id="build-a-real-executable">Build a real executable<a class="anchor" href="#build-a-real-executable" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code>lumen build hello.lm                 <span class="c"># produces hello.exe next to the source</span>
+lumen build hello.lm -o myapp.exe    <span class="c"># choose the output name</span>
+./myapp.exe</code></pre></div>
+<p><code>lumen build</code> emits actual x86-64 machine code, hands it to GCC to assemble and link, and gives you a standalone native executable. No runtime to install, no bytecode, just an <code>.exe</code>. This is what you ship, and what the <a href="performance.html">benchmarks</a> measure.</p>
+<p>A few features (notably FFI callbacks) only work in a compiled program, because they need a real machine-code address to hand to the OS. The interpreter tells you clearly when you&#x27;ve hit one.</p>
+<h2 id="the-rest-of-the-tool">The rest of the tool<a class="anchor" href="#the-rest-of-the-tool" aria-label="link">#</a></h2>
+<div class="codewrap"><pre class="code"><code>lumen run    file.lm               run via the interpreter
+lumen build  file.lm [-o out.exe]  compile to a native .exe
+lumen -c     <span class="s">&quot;&lt;source&gt;&quot;</span>            run a snippet inline (also: -e), like python -c
+lumen repl                         start an interactive session
+lumen new    &lt;name&gt;                scaffold a new project directory
+lumen init                         scaffold a project <span class="k">in</span> the current directory
+lumen check  file.lm               parse + compile-check only, produce nothing
+lumen emit   file.lm               <span class="b">print</span> the generated x86-<span class="n">64</span> assembly
+lumen tokens file.lm               dump the token stream (<span class="k">for</span> debugging)
+lumen ast    file.lm               dump the parsed syntax tree (<span class="k">for</span> debugging)
+lumen version                      <span class="b">print</span> the version</code></pre></div>
+<h2 id="the-repl">The REPL<a class="anchor" href="#the-repl" aria-label="link">#</a></h2>
+<p><code>lumen repl</code> gives you an interactive prompt that remembers your definitions and variables between lines. To enter a multi-line block, end a line with <code>:</code> and finish with a blank line:</p>
+<div class="codewrap"><pre class="code"><code>lumen&gt; <span class="k">let</span> x = <span class="n">5</span>
+lumen&gt; x * x
+<span class="n">25</span>
+lumen&gt; <span class="k">fn</span> dbl(n):
+  ...     <span class="k">return</span> n * <span class="n">2</span>
+  ...
+lumen&gt; dbl(<span class="n">21</span>)
+<span class="n">42</span></code></pre></div>
+<h2 id="multi-file-projects">Multi-file projects<a class="anchor" href="#multi-file-projects" aria-label="link">#</a></h2>
+<p>You don&#x27;t list every file to the compiler. Point it at the entry file and it follows every <code>import</code> automatically:</p>
+<div class="codewrap"><pre class="code"><code>lumen build myproject/main.lm -o app.exe</code></pre></div>
+<p>See <a href="imports.html">imports</a> for how modules resolve and combine.</p>
+<h2 id="when-things-go-wrong">When things go wrong<a class="anchor" href="#when-things-go-wrong" aria-label="link">#</a></h2>
+<p>Errors here are meant to be read, not decoded. Whether it&#x27;s a parse error, a compile-time type problem, or a runtime fault, Lumen prints a plain <code>error: &lt;message&gt;</code> and points straight at the line responsible. Under <code>lumen run</code> you get the offending source line with a caret tucked underneath it. A compiled <code>.exe</code> doesn&#x27;t carry your source text, so it points with <code>--&gt; line N</code> instead. Either way, you walk away with the message and the location.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#run-it-now-the-interpreter">Run it now (the interpreter)</a></li><li><a href="#build-a-real-executable">Build a real executable</a></li><li><a href="#the-rest-of-the-tool">The rest of the tool</a></li><li><a href="#the-repl">The REPL</a></li><li><a href="#multi-file-projects">Multi-file projects</a></li><li><a href="#when-things-go-wrong">When things go wrong</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

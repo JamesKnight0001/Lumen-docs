@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structs - Lumen</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html" class="active">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc"><h1 id="structs-and-methods">Structs and methods</h1>
+<p>A <code>struct</code> groups named fields into a type of your own. Each field declaration names a type (<code>f64</code>, say), which documents your intent and gives the compiler something to work with.</p>
+<div class="codewrap"><pre class="code"><code><span class="k">struct</span> Vec2:
+    x: f64
+    y: f64</code></pre></div>
+<h2 id="constructing-and-reading">Constructing and reading<a class="anchor" href="#constructing-and-reading" aria-label="link">#</a></h2>
+<p>Build a struct with named fields, in the form <code>Type(field: value, ...)</code>:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">let</span> v = Vec2(x: <span class="n">3.0</span>, y: <span class="n">4.0</span>)
+<span class="b">print</span>(v.x)        <span class="c"># 3.0</span>
+<span class="b">print</span>(v.y)        <span class="c"># 4.0</span></code></pre></div>
+<p>When you print a struct, its fields come out in declaration order, so the output is predictable every time.</p>
+<h2 id="methods-impl">Methods: <code>impl</code><a class="anchor" href="#methods-impl" aria-label="link">#</a></h2>
+<p>Behavior goes in an <code>impl</code> block. Methods take <code>self</code> as their first parameter and are called with the usual dot syntax. A method can return a brand-new struct, and that&#x27;s what makes fluent, value-style APIs feel so natural here:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
+
+<span class="k">struct</span> Vec2:
+    x: f64
+    y: f64
+
+<span class="k">impl</span> Vec2:
+    <span class="k">fn</span> length(<span class="k">self</span>) -&gt; f64:
+        <span class="k">return</span> <span class="b">math</span>.sqrt(<span class="k">self</span>.x * <span class="k">self</span>.x + <span class="k">self</span>.y * <span class="k">self</span>.y)
+
+    <span class="k">fn</span> scaled(<span class="k">self</span>, k):
+        <span class="k">return</span> Vec2(x: <span class="k">self</span>.x * k, y: <span class="k">self</span>.y * k)
+
+<span class="k">fn</span> main():
+    <span class="k">let</span> v = Vec2(x: <span class="n">3.0</span>, y: <span class="n">4.0</span>)
+    <span class="b">print</span>(v.length())        <span class="c"># 5.0</span>
+    <span class="k">let</span> w = v.scaled(<span class="n">2.0</span>)
+    <span class="b">print</span>(w.x)               <span class="c"># 6.0</span>
+    <span class="b">print</span>(w.length())        <span class="c"># 10.0</span></code></pre></div>
+<p>That <code>-&gt; f64</code> on <code>length</code> is an optional return-type annotation. Leave it off (as <code>scaled</code> does) and nothing changes about how the method behaves.</p>
+<h2 id="how-structs-relate-to-the-rest">How structs relate to the rest<a class="anchor" href="#how-structs-relate-to-the-rest" aria-label="link">#</a></h2>
+<ul><li><code>type(v)</code> on a struct value returns <code>&quot;struct&quot;</code>.</li><li>Structs are heap objects (like lists and maps) and are</li></ul>
+<p>  <a href="memory.html">garbage-collected</a> when unreachable.</p>
+<ul><li>Need a C struct to hand to a DLL? That&#x27;s an entirely different beast: a raw byte</li></ul>
+<p>  buffer via the <a href="stdlib.html#the-cffi-module"><code>cffi</code> module</a>, not a Lumen <code>struct</code>.</p></article>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#constructing-and-reading">Constructing and reading</a></li><li><a href="#methods-impl">Methods: impl</a></li><li><a href="#how-structs-relate-to-the-rest">How structs relate to the rest</a></li></ul></aside>
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

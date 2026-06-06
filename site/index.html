@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen - docs</title>
+<meta name="description" content="A small, fast language with Python-like syntax that compiles to native x86-64.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  <nav class="topnav">
+    <a href="overview.html">Docs</a>
+    <a href="stdlib.html">Stdlib</a>
+    <a class="gh" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"><div class="nav-section">Get started</div>
+<ul>
+<li><a href="index.html" class="active">Introduction</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="running.html">Running & building</a></li>
+</ul>
+<div class="nav-section">Language guide</div>
+<ul>
+<li><a href="two-backends.html">The two backends</a></li>
+<li><a href="memory.html">Memory model</a></li>
+<li><a href="performance.html">Performance</a></li>
+<li><a href="ffi.html">C FFI</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+</ul>
+<div class="nav-section">Syntax reference</div>
+<ul>
+<li><a href="basics.html">Basics</a></li>
+<li><a href="values.html">Values & types</a></li>
+<li><a href="variables.html">Variables</a></li>
+<li><a href="control-flow.html">Control flow</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="errors.html">Errors</a></li>
+<li><a href="strings.html">Strings</a></li>
+<li><a href="lists.html">Lists</a></li>
+<li><a href="maps.html">Maps</a></li>
+<li><a href="structs.html">Structs</a></li>
+<li><a href="imports.html">Imports</a></li>
+<li><a href="stdlib.html">Standard library</a></li>
+</ul></nav>
+  <main class="content">
+    <article class="doc">
+<section class="hero">
+  <span class="badge"><span class="dot"></span> Native x86-64 &middot; no LLVM &middot; MIT licensed</span>
+  <h1>The language that<br>compiles to <span class="grad">native code</span></h1>
+  <p class="sub">Lumen reads like Python and carries a Lua-sized core. Run it on a tree-walking
+  interpreter, or compile straight to a standalone x86-64 executable.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="overview.html">Get started &rarr;</a>
+    <a class="btn btn-ghost" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">Star on GitHub</a>
+  </div>
+
+  <div class="hero-code">
+    <div class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>counter.lm</span></div>
+      <pre><code><span class="k">fn</span> make_counter():
+    <span class="k">let</span> count = <span class="n">0</span>
+    <span class="k">return</span> <span class="k">fn</span>():
+        count = count + <span class="n">1</span>
+        <span class="k">return</span> count
+
+<span class="k">fn</span> main():
+    <span class="k">let</span> next = make_counter()
+    <span class="b">print</span>(next())          <span class="c"># 1</span>
+    <span class="b">print</span>(next())          <span class="c"># 2</span>
+    <span class="b">print</span>(<span class="n">2</span> ** <span class="n">10</span>)         <span class="c"># 1024</span>
+    <span class="b">print</span>(<span class="s">"ell"</span> <span class="k">in</span> <span class="s">"hello"</span>)  <span class="c"># true</span></code></pre>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">~1.0&times;</div><div class="lbl">of C on float loops</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">external dependencies</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">byte-identical backends</div></div>
+    <div class="stat"><div class="num">x86-64</div><div class="lbl">native executables</div></div>
+  </div>
+</section>
+
+<div class="section-head reveal">
+  <h2>Why Lumen</h2>
+  <p>Small enough to understand, fast enough to ship.</p>
+</div>
+<section class="features">
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Compiles to native</h3>
+    <p>A real x86-64 backend emits a standalone executable. No LLVM, no external IR, just a parser, optimizer, and code generator.</p></div>
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6"/><path d="M10 7H7a5 5 0 0 0 0 10h3"/><path d="M14 7h3a5 5 0 0 1 0 10h-3"/></svg></span><h3>Two backends, one result</h3>
+    <p>A tree-walking interpreter and the native compiler are held to byte-identical output by a differential test suite.</p></div>
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 18 8"/><path d="M3 18a9 9 0 1 1 18 0"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></span><h3>Fast where it counts</h3>
+    <p>NaN-boxed values, and proven integers and floats stay unboxed in generated machine code, so numeric loops run close to C.</p></div>
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11V8a2 2 0 0 0-2-2h-3a2 2 0 1 0-4 0H7a2 2 0 0 0-2 2v3a2 2 0 1 0 0 4v3a2 2 0 0 0 2 2h3a2 2 0 1 1 4 0h3a2 2 0 0 0 2-2v-3a2 2 0 1 1 0-4z"/></svg></span><h3>Familiar syntax</h3>
+    <p>Indentation blocks, <code>fn</code>, closures, structs with methods, f-strings, modules, and a small standard library.</p></div>
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span><h3>Native C FFI</h3>
+    <p>Call into C and the Windows API with <code>extern</code>, including Win32 and COM, straight from Lumen.</p></div>
+  <div class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><h3>Readable errors</h3>
+    <p>Uncaught faults report the exact source line in both the interpreter and the compiled binary.</p></div>
+</section>
+
+<div class="section-head reveal">
+  <h2>Up and running in a minute</h2>
+  <p>Two things on your machine, three commands.</p>
+</div>
+
+<h3 id="install" class="reveal">Install</h3>
+<p class="reveal">You need Rust (via rustup) and a C toolchain (<code>gcc</code> or <code>clang</code>) for assembling and linking.</p>
+<div class="codewrap reveal"><pre class="code"><code>git clone https://github.com/JamesKnight0001/Lumen
+<span class="k">cd</span> Lumen/compiler
+cargo build --release</code></pre></div>
+
+<h3 id="hello" class="reveal">Run a program</h3>
+<div class="codewrap reveal"><pre class="code"><code><span class="c"># interpret</span>
+lumen run examples/01_hello.lm
+
+<span class="c"># compile to a native executable</span>
+lumen build examples/01_hello.lm -o hello.exe
+./hello.exe
+
+<span class="c"># or jump into the REPL</span>
+lumen repl</code></pre></div>
+
+<div class="section-head reveal">
+  <h2>Keep reading</h2>
+  <p>The docs cover the language end to end.</p>
+</div>
+<section class="features reveal">
+  <a class="feature" href="overview.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><h3>Overview &rarr;</h3><p>The language at a glance, with a quick tour of the syntax.</p></a>
+  <a class="feature" href="two-backends.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 7h10"/><path d="m5 7-3 6h6z"/><path d="m19 7-3 6h6z"/><path d="M8 21h8"/></svg></span><h3>The two backends &rarr;</h3><p>How interpret and compile stay perfectly in sync.</p></a>
+  <a class="feature" href="basics.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/><path d="M19 16H6a2 2 0 0 0-2 2"/></svg></span><h3>Syntax reference &rarr;</h3><p>Every feature, each with runnable examples.</p></a>
+  <a class="feature" href="stdlib.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M3 13h6v2h6v-2h6"/></svg></span><h3>Standard library &rarr;</h3><p><code>math</code>, <code>os</code>, <code>rand</code>, <code>json</code>, <code>time</code>, and the builtins.</p></a>
+</section>
+</article>
+  </main>
+  
+</div>
+<footer class="footer">
+  <span>Lumen - MIT licensed.</span>
+  <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
