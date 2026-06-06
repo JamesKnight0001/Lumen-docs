@@ -25,7 +25,8 @@ _LANDING_TPL = r"""
   <p class="sub">Lumen reads like Python and carries a Lua-sized core. Run it on a tree-walking
   interpreter, or compile straight to a standalone x86-64 executable.</p>
   <div class="cta">
-    <a class="btn btn-primary" href="overview.html">Get started &rarr;</a>
+    <a class="btn btn-primary" href="https://github.com/JamesKnight0001/Lumen_installer/releases/latest/download/LumenInstaller.exe">Download installer &darr;</a>
+    <a class="btn btn-ghost" href="overview.html">Get started &rarr;</a>
     <a class="btn btn-ghost" href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">Star on GitHub</a>
   </div>
 
@@ -76,11 +77,19 @@ _LANDING_TPL = r"""
 
 <div class="section-head reveal">
   <h2>Up and running in a minute</h2>
-  <p>Two things on your machine, three commands.</p>
+  <p>Grab the installer, or build from source.</p>
 </div>
 
-<h3 id="install" class="reveal">Install</h3>
-<p class="reveal">You need Rust (via rustup) and a C toolchain (<code>gcc</code> or <code>clang</code>) for assembling and linking.</p>
+<h3 id="install" class="reveal">Install on Windows</h3>
+<p class="reveal">The quickest way: download the installer, run it, and it puts <code>lumen</code> on your
+PATH (and can add the VS Code extension too). One click, no toolchain required.</p>
+<p class="reveal">
+  <a class="btn btn-primary" href="https://github.com/JamesKnight0001/Lumen_installer/releases/latest/download/LumenInstaller.exe">Download LumenInstaller.exe &darr;</a>
+</p>
+
+<h3 id="build" class="reveal">Build from source</h3>
+<p class="reveal">Prefer to build it yourself? You need Rust (via rustup) and a C toolchain
+(<code>gcc</code> or <code>clang</code>) for assembling and linking.</p>
 <div class="codewrap reveal"><pre class="code"><code>git clone https://github.com/JamesKnight0001/Lumen
 <span class="k">cd</span> Lumen/compiler
 cargo build --release</code></pre></div>

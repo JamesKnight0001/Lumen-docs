@@ -200,7 +200,12 @@ blockquote p{margin:0}
 .feature h3{margin:0 0 7px; font-size:17px; color:#fff}
 .feature p{margin:0; color:var(--fg-dim); font-size:14.5px; line-height:1.6}
 
-.reveal{opacity:1; transform:none}
+/* scroll reveal: hidden until JS adds .in. Only hide when JS is active (the
+   <html class="js"> flag), so no-JS users still see everything. JS also has a
+   safety net so content never stays hidden. */
+.js .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.js .reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1; transform:none; transition:none} }
 
 @media (max-width:1100px){
   .layout{grid-template-columns:248px minmax(0,1fr)}

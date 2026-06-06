@@ -39,13 +39,9 @@ JS = r"""
         es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } });
       }, {rootMargin:'0px 0px -6% 0px'});
       rev.forEach(function(el){ ro.observe(el); });
-      // safety net: anything still hidden after 2.5s gets shown
-      setTimeout(function(){
-        rev.forEach(function(el){
-          var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight + 200) el.classList.add('in');
-        });
-      }, 2500);
+      // safety net: reveal everything shortly after load so nothing can stay
+      // stuck invisible if the observer doesn't fire (headless, odd viewports).
+      setTimeout(showAll, 1200);
     }
   }
 
