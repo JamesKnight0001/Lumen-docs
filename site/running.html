@@ -65,6 +65,25 @@
 lumen build hello.lm -o myapp.exe    <span class="c"># choose the output name</span>
 ./myapp.exe</code></pre></div>
 <p><code>lumen build</code> emits actual x86-64 machine code, hands it to GCC to assemble and link, and gives you a standalone native executable. No runtime to install, no bytecode, just an <code>.exe</code>. This is what you ship, and what the <a href="performance.html">benchmarks</a> measure.</p>
+<h3 id="finding-the-c-toolchain-you-dont-have-to-set-path">Finding the C toolchain (you don&#x27;t have to set PATH)<a class="anchor" href="#finding-the-c-toolchain-you-dont-have-to-set-path" aria-label="link">#</a></h3>
+<p><code>lumen build</code> shells out to GCC (the MinGW-w64 toolchain on Windows) for the final assemble-and-link step. You do <strong>not</strong> have to put it on your <code>PATH</code> first. Lumen locates it for you, in this order:</p>
+<ol><li>an explicit override - <code>LUMEN_CC</code> (then the generic <code>CC</code>) pointing at a</li></ol>
+<p>   <code>gcc.exe</code>;</p>
+<ol><li><code>gcc</code> already on <code>PATH</code>;</li><li>a scan of the standard install roots: MSYS2 (`C:\msys64\{mingw64,ucrt64,</li></ol>
+<p>   clang64}\bin<code>), standalone MinGW-w64 (</code>C:\mingw64\bin<code>, ...), the Scoop    mingw app, and the rustup </code>*-gnu` toolchain.</p>
+<p>The first hit wins, and Lumen puts that toolchain&#x27;s own <code>bin</code> on the child process&#x27;s <code>PATH</code> so <code>gcc</code> can find its sibling <code>as</code>/<code>ld</code>. This is why a build that fails from a fresh PowerShell (<code>could not run gcc</code>) just works once GCC is installed anywhere standard - no shell configuration needed.</p>
+<p>To see exactly what Lumen finds, run <code>lumen doctor</code>:</p>
+<div class="codewrap"><pre class="code"><code>lumen doctor</code></pre></div>
+<div class="codewrap"><pre class="code"><code>Lumen <span class="n">0.71.0</span> - toolchain check
+
+  gcc      found    C:\msys64\mingw64\bin\gcc.exe  (via auto-detected)
+  windres  found    C:\msys64\mingw64\bin\windres.exe  (via auto-detected)  [optional, <span class="k">for</span> --icon]
+
+Native builds are ready: `lumen build file.lm -o file.exe`</code></pre></div>
+<p>If no compiler is found, <code>doctor</code> prints install instructions (MSYS2 / winget / scoop) and exits non-zero. To force a specific compiler, set <code>LUMEN_CC</code>:</p>
+<div class="codewrap"><pre class="code"><code>set LUMEN_CC=C:\path\to\gcc.exe      <span class="c"># cmd</span>
+$env:LUMEN_CC = <span class="s">&#x27;C:\path\to\gcc.exe&#x27;</span> <span class="c"># PowerShell</span></code></pre></div>
+<blockquote><strong>PowerShell <code>&amp;&amp;</code> note:</strong> <code>lumen build app.lm -o app.exe &amp;&amp; .\app.exe</code> fails in <em>Windows PowerShell 5.x</em> with <code>The token &#x27;&amp;&amp;&#x27; is not a valid statement separator</code> - that&#x27;s PowerShell, not Lumen. Use <code>;</code> (runs the second command regardless), upgrade to PowerShell 7+ (which supports <code>&amp;&amp;</code>), or run the two commands on separate lines.</blockquote>
 <p>A few features (notably FFI callbacks) only work in a compiled program, because they need a real machine-code address to hand to the OS. The interpreter tells you clearly when you&#x27;ve hit one.</p>
 <h2 id="the-rest-of-the-tool">The rest of the tool<a class="anchor" href="#the-rest-of-the-tool" aria-label="link">#</a></h2>
 <div class="codewrap"><pre class="code"><code>lumen run    file.lm               run via the interpreter
@@ -75,6 +94,7 @@ lumen new    &lt;name&gt;                scaffold a new project directory
 lumen init                         scaffold a project <span class="k">in</span> the current directory
 lumen check  file.lm               parse + compile-check only, produce nothing
 lumen emit   file.lm               <span class="b">print</span> the generated x86-<span class="n">64</span> assembly
+lumen doctor                       check the native-build toolchain (gcc, windres)
 lumen tokens file.lm               dump the token stream (<span class="k">for</span> debugging)
 lumen ast    file.lm               dump the parsed syntax tree (<span class="k">for</span> debugging)
 lumen version                      <span class="b">print</span> the version</code></pre></div>

@@ -93,11 +93,11 @@
 <span class="b">print</span>(s[:])       <span class="c"># &quot;hello&quot; (a full copy)</span></code></pre></div>
 <p>(Slicing works the same way on <a href="lists.html#slicing">lists</a>.)</p>
 <h2 id="characters-and-codes">Characters and codes<a class="anchor" href="#characters-and-codes" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(ord(<span class="s">&quot;A&quot;</span>))        <span class="c"># 65    (first byte as an integer code)</span>
-<span class="b">print</span>(chr(<span class="n">66</span>))         <span class="c"># &quot;B&quot;   (code back to a 1-char string)</span>
-<span class="b">print</span>(is_digit(<span class="s">&quot;7&quot;</span>))   <span class="c"># true</span>
-<span class="b">print</span>(is_alpha(<span class="s">&quot;x&quot;</span>))   <span class="c"># true</span>
-<span class="b">print</span>(is_space(<span class="s">&quot; &quot;</span>))   <span class="c"># true</span></code></pre></div>
+<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="b">ord</span>(<span class="s">&quot;A&quot;</span>))        <span class="c"># 65    (first byte as an integer code)</span>
+<span class="b">print</span>(<span class="b">chr</span>(<span class="n">66</span>))         <span class="c"># &quot;B&quot;   (code back to a 1-char string)</span>
+<span class="b">print</span>(<span class="b">is_digit</span>(<span class="s">&quot;7&quot;</span>))   <span class="c"># true</span>
+<span class="b">print</span>(<span class="b">is_alpha</span>(<span class="s">&quot;x&quot;</span>))   <span class="c"># true</span>
+<span class="b">print</span>(<span class="b">is_space</span>(<span class="s">&quot; &quot;</span>))   <span class="c"># true</span></code></pre></div>
 <h2 id="ordering">Ordering<a class="anchor" href="#ordering" aria-label="link">#</a></h2>
 <p>Strings compare lexicographically, byte by byte, so uppercase sorts before lowercase:</p>
 <div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;apple&quot;</span> &lt; <span class="s">&quot;banana&quot;</span>)   <span class="c"># true</span>

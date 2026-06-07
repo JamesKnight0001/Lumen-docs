@@ -98,7 +98,9 @@
     <span class="b">print</span>(c())     <span class="c"># 2</span>
     <span class="k">let</span> d = make_counter()
     <span class="b">print</span>(d())     <span class="c"># 1   (each counter keeps its own independent count)</span></code></pre></div>
-<p>Pair closures with <a href="lists.html"><code>list.map</code> and <code>list.filter</code></a> for compact transformations. One practical note: bind the anonymous function to a name first (<code>let sq = fn(x): x * x</code>) and pass that name, rather than dropping the <code>fn(...)</code> literal straight into the method-call parentheses.</p>
+<p>Pair closures with <a href="lists.html"><code>list.map</code> and <code>list.filter</code></a> for compact transformations s- the <code>fn(...)</code> literal can go straight into the method call:</p>
+<div class="codewrap"><pre class="code"><code><span class="k">let</span> evens = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>].filter(<span class="k">fn</span>(v): v % <span class="n">2</span> == <span class="n">0</span>)   <span class="c"># [2, 4, 6]</span>
+<span class="k">let</span> squares = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>].map(<span class="k">fn</span>(v): v * v)               <span class="c"># [1, 4, 9, 16]</span></code></pre></div>
 <h2 id="a-small-ffi-footnote">A small FFI footnote<a class="anchor" href="#a-small-ffi-footnote" aria-label="link">#</a></h2>
 <p>Handing a Lumen function to the operating system as a <em>callback</em> (a <code>WndProc</code>, say) requires a compiled program. See <a href="ffi.html">FFI</a> for the details. Ordinary Lumen-to-Lumen calls have no such restriction.</p></article>
   </main>

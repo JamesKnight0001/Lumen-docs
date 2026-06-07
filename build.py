@@ -69,13 +69,16 @@ for _sec, items in NAV:
 # Lumen syntax highlighter (token-based, good enough for doc snippets).
 # ---------------------------------------------------------------------------
 KEYWORDS = {
-    "fn", "let", "return", "if", "elif", "else", "while", "for", "in", "break",
-    "continue", "struct", "impl", "import", "from", "as", "extern", "and", "or",
-    "not", "true", "false", "nil", "self", "raise", "try", "catch",
+    "fn", "let", "mut", "return", "if", "elif", "else", "while", "for", "in",
+    "break", "continue", "match", "case", "struct", "enum", "trait", "impl",
+    "import", "from", "as", "export", "extern", "dynamic", "weak", "and", "or",
+    "not", "true", "false", "nil", "self", "raise", "try", "catch", "do", "end",
+    "with",
 }
 BUILTINS = {
     "print", "len", "str", "int", "float", "type", "input", "range", "sum",
-    "min", "max", "abs", "sorted", "math", "os", "rand", "time", "json", "cffi",
+    "min", "max", "abs", "ord", "chr", "is_digit", "is_alpha", "is_space",
+    "assert", "drop", "math", "os", "rand", "time", "json", "cffi",
 }
 
 def highlight_lumen(code):
@@ -83,7 +86,14 @@ def highlight_lumen(code):
     i, n = 0, len(code)
     while i < n:
         c = code[i]
-        # comments
+        # block comment #[ ... ]# (may span lines)
+        if c == "#" and i + 1 < n and code[i + 1] == "[":
+            j = code.find("]#", i + 2)
+            j = n if j == -1 else j + 2
+            out.append(f'<span class="c">{html.escape(code[i:j])}</span>')
+            i = j
+            continue
+        # line comment
         if c == "#":
             j = code.find("\n", i)
             j = n if j == -1 else j

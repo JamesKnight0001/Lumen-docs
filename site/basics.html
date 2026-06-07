@@ -77,6 +77,10 @@
 <div class="codewrap"><pre class="code"><code><span class="k">let</span> radius = <span class="n">5</span>        <span class="c"># in metres</span>
 <span class="c"># the next line computes the area</span>
 <span class="k">let</span> area = <span class="n">3.14159</span> * radius * radius</code></pre></div>
+<p>For a comment that spans several lines, wrap it in <code>#[ ... ]#</code>. It can run across as many lines as you like, and also works inline in the middle of a line.</p>
+<div class="codewrap"><pre class="code"><code><span class="c">#[ This is a block comment.
+   It can span multiple lines without a `#` on each one. ]#</span>
+<span class="k">let</span> x = <span class="n">1</span> <span class="c">#[ inline note ]#</span> + <span class="n">2</span></code></pre></div>
 <h2 id="main-is-your-entry-point"><code>main</code> is your entry point<a class="anchor" href="#main-is-your-entry-point" aria-label="link">#</a></h2>
 <p>Define a function called <code>main</code> and Lumen runs it for you, automatically. You never call it yourself.</p>
 <div class="codewrap"><pre class="code"><code><span class="k">fn</span> main():
