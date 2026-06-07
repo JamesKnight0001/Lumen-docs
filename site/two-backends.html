@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,7 +59,7 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="the-two-backends-and-the-byte-identical-contract">The two backends (and the byte-identical contract)</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Language guide</span><span>/</span><span class="cur">The two backends</span></nav><h1 id="the-two-backends-and-the-byte-identical-contract">The two backends (and the byte-identical contract)</h1>
 <p>If you understand one thing about how Lumen works, make it this.</p>
 <p>Every Lumen program can run two completely different ways:</p>
 <ol><li><strong>The interpreter</strong> (<code>lumen run</code>) is a tree-walker. It reads your program into</li></ol>
@@ -76,7 +80,7 @@
 <p>  <code>os.clock()</code>), the process id, the working directory, whatever an external   command prints (<code>os.system</code> / <code>os.exec</code>), and anything driven by OS events like   windows or callbacks. These vary by their nature, so they stay out of the   conformance suite. Seeded randomness is the exception worth remembering:   <code>rand.seed(n)</code> gives the same sequence on both backends, so seeded programs are   still checkable to the byte.</p>
 <p>Everything else is identical on purpose: arithmetic (down to how integer overflow wraps), string formatting, map iteration order, the way floats print.</p>
 <h2 id="a-consequence-worth-knowing">A consequence worth knowing<a class="anchor" href="#a-consequence-worth-knowing" aria-label="link">#</a></h2>
-<p>Both backends compile the <em>same</em> merged program, so multi-file programs, diamond imports, and import cycles all behave the same under each. The merge happens once, at parse time. There&#x27;s simply no &quot;the interpreter saw a different program than the compiler did&quot; class of bug to worry about.</p></article>
+<p>Both backends compile the <em>same</em> merged program, so multi-file programs, diamond imports, and import cycles all behave the same under each. The merge happens once, at parse time. There&#x27;s simply no &quot;the interpreter saw a different program than the compiler did&quot; class of bug to worry about.</p><nav class="pager"><a class="pager-link prev" href="running.html"><span class="pl">Previous</span><span class="pt">Running &amp; building</span></a><a class="pager-link next" href="memory.html"><span class="pl">Next</span><span class="pt">Memory model</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#what-counts-as-identical-and-what-doesnt">What counts as identical (and what doesn&#x27;t)</a></li><li><a href="#a-consequence-worth-knowing">A consequence worth knowing</a></li></ul></aside>
 </div>
@@ -84,6 +88,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

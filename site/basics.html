@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,11 +59,11 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="the-basics-layout-comments-main">The basics: layout, comments, <code>main</code></h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Basics</span></nav><h1 id="the-basics-layout-comments-main">The basics: layout, comments, <code>main</code></h1>
 <p>Before anything else, here&#x27;s the shape every Lumen file shares. It&#x27;s a short list.</p>
 <h2 id="indentation-is-the-structure">Indentation is the structure<a class="anchor" href="#indentation-is-the-structure" aria-label="link">#</a></h2>
 <p>Lumen uses the off-side rule, the same way Python does: a block opens after a line ending in <code>:</code>, and the body is whatever&#x27;s indented further than that line. There are no curly braces and no <code>end</code> keyword. The indentation <em>is</em> the nesting, which means the code can&#x27;t lie to you about its own structure.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> classify(n):
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> classify(n):
     <span class="k">if</span> n &lt; <span class="n">0</span>:
         <span class="k">return</span> <span class="s">&quot;negative&quot;</span>
     <span class="k">elif</span> n == <span class="n">0</span>:
@@ -69,32 +73,32 @@
 <p>Stay consistent within a block. Use spaces, and four of them is the convention.</p>
 <h2 id="statements-end-at-the-newline">Statements end at the newline<a class="anchor" href="#statements-end-at-the-newline" aria-label="link">#</a></h2>
 <p>No semicolons here. One statement per line, and the newline does the work.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> x = <span class="n">10</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> x = <span class="n">10</span>
 <span class="k">let</span> y = <span class="n">20</span>
 <span class="b">print</span>(x + y)</code></pre></div>
 <h2 id="comments-start-with">Comments start with <code>#</code><a class="anchor" href="#comments-start-with" aria-label="link">#</a></h2>
 <p>Everything from <code>#</code> to the end of the line is ignored. Use them freely.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> radius = <span class="n">5</span>        <span class="c"># in metres</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> radius = <span class="n">5</span>        <span class="c"># in metres</span>
 <span class="c"># the next line computes the area</span>
 <span class="k">let</span> area = <span class="n">3.14159</span> * radius * radius</code></pre></div>
 <p>For a comment that spans several lines, wrap it in <code>#[ ... ]#</code>. It can run across as many lines as you like, and also works inline in the middle of a line.</p>
-<div class="codewrap"><pre class="code"><code><span class="c">#[ This is a block comment.
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="c">#[ This is a block comment.
    It can span multiple lines without a `#` on each one. ]#</span>
 <span class="k">let</span> x = <span class="n">1</span> <span class="c">#[ inline note ]#</span> + <span class="n">2</span></code></pre></div>
 <h2 id="main-is-your-entry-point"><code>main</code> is your entry point<a class="anchor" href="#main-is-your-entry-point" aria-label="link">#</a></h2>
 <p>Define a function called <code>main</code> and Lumen runs it for you, automatically. You never call it yourself.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> main():
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> main():
     <span class="b">print</span>(<span class="s">&quot;this runs on its own&quot;</span>)</code></pre></div>
 <p>A file <em>without</em> a <code>main</code> is a <strong>module</strong>: just a bag of definitions other files can <a href="imports.html">import</a>. Importing pulls in its functions and types, but it does <strong>not</strong> run any top-level code, so a module that happens to define <code>main</code> won&#x27;t run it when imported. That&#x27;s the whole trick.</p>
 <h2 id="a-complete-first-program">A complete first program<a class="anchor" href="#a-complete-first-program" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> greet(name):
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> greet(name):
     <span class="k">return</span> <span class="s">f&quot;Hello, {name}!&quot;</span>
 
 <span class="k">fn</span> main():
     <span class="b">print</span>(greet(<span class="s">&quot;world&quot;</span>))</code></pre></div>
 <div class="codewrap"><pre class="code"><code>$ lumen run greet.lm
 Hello, world!</code></pre></div>
-<p>From here, pick a feature and dig in: <a href="values.html">values</a> · <a href="variables.html">variables</a> · <a href="control-flow.html">control flow</a> · <a href="functions.html">functions</a> · <a href="strings.html">strings</a> · <a href="lists.html">lists</a> · <a href="maps.html">maps</a> · <a href="structs.html">structs</a> · <a href="errors.html">errors</a> · <a href="imports.html">imports</a> · <a href="stdlib.html">the standard library</a>.</p></article>
+<p>From here, pick a feature and dig in: <a href="values.html">values</a> · <a href="variables.html">variables</a> · <a href="control-flow.html">control flow</a> · <a href="functions.html">functions</a> · <a href="strings.html">strings</a> · <a href="lists.html">lists</a> · <a href="maps.html">maps</a> · <a href="structs.html">structs</a> · <a href="errors.html">errors</a> · <a href="imports.html">imports</a> · <a href="stdlib.html">the standard library</a>.</p><nav class="pager"><a class="pager-link prev" href="limitations.html"><span class="pl">Previous</span><span class="pt">Limitations</span></a><a class="pager-link next" href="values.html"><span class="pl">Next</span><span class="pt">Values &amp; types</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#indentation-is-the-structure">Indentation is the structure</a></li><li><a href="#statements-end-at-the-newline">Statements end at the newline</a></li><li><a href="#comments-start-with">Comments start with #</a></li><li><a href="#main-is-your-entry-point">main is your entry point</a></li><li><a href="#a-complete-first-program">A complete first program</a></li></ul></aside>
 </div>
@@ -102,6 +106,18 @@ Hello, world!</code></pre></div>
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

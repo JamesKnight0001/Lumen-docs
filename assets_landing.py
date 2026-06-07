@@ -113,7 +113,7 @@ lumen repl</code></pre></div>
   <a class="feature" href="overview.html"><span class="ic">{ICON[compass]}</span><h3>Overview &rarr;</h3><p>The language at a glance, with a quick tour of the syntax.</p></a>
   <a class="feature" href="two-backends.html"><span class="ic">{ICON[scale]}</span><h3>The two backends &rarr;</h3><p>How interpret and compile stay perfectly in sync.</p></a>
   <a class="feature" href="basics.html"><span class="ic">{ICON[book]}</span><h3>Syntax reference &rarr;</h3><p>Every feature, each with runnable examples.</p></a>
-  <a class="feature" href="stdlib.html"><span class="ic">{ICON[toolbox]}</span><h3>Standard library &rarr;</h3><p><code>math</code>, <code>os</code>, <code>rand</code>, <code>json</code>, <code>time</code>, and the builtins.</p></a>
+  <a class="feature" href="stdlib.html"><span class="ic">{ICON[toolbox]}</span><h3>Standard library &rarr;</h3><p><code>math</code>, <code>os</code>, <code>rand</code>, <code>json</code>, <code>time</code>, <code>net</code>, and the builtins.</p></a>
 </section>
 """
 

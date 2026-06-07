@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,7 +59,7 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="running-and-building-a-program">Running and building a program</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Get started</span><span>/</span><span class="cur">Running &amp; building</span></nav><h1 id="running-and-building-a-program">Running and building a program</h1>
 <p>A Lumen file ends in <code>.lm</code>. You can run it two ways, and one command-line tool (<code>lumen</code>) handles both, plus everything around them.</p>
 <h2 id="run-it-now-the-interpreter">Run it now (the interpreter)<a class="anchor" href="#run-it-now-the-interpreter" aria-label="link">#</a></h2>
 <div class="codewrap"><pre class="code"><code>lumen run hello.lm</code></pre></div>
@@ -74,7 +78,7 @@ lumen build hello.lm -o myapp.exe    <span class="c"># choose the output name</s
 <p>The first hit wins, and Lumen puts that toolchain&#x27;s own <code>bin</code> on the child process&#x27;s <code>PATH</code> so <code>gcc</code> can find its sibling <code>as</code>/<code>ld</code>. This is why a build that fails from a fresh PowerShell (<code>could not run gcc</code>) just works once GCC is installed anywhere standard - no shell configuration needed.</p>
 <p>To see exactly what Lumen finds, run <code>lumen doctor</code>:</p>
 <div class="codewrap"><pre class="code"><code>lumen doctor</code></pre></div>
-<div class="codewrap"><pre class="code"><code>Lumen <span class="n">0.71.0</span> - toolchain check
+<div class="codewrap"><pre class="code"><code>Lumen <span class="n">0.73.0</span> - toolchain check
 
   gcc      found    C:\msys64\mingw64\bin\gcc.exe  (via auto-detected)
   windres  found    C:\msys64\mingw64\bin\windres.exe  (via auto-detected)  [optional, <span class="k">for</span> --icon]
@@ -94,10 +98,19 @@ lumen new    &lt;name&gt;                scaffold a new project directory
 lumen init                         scaffold a project <span class="k">in</span> the current directory
 lumen check  file.lm               parse + compile-check only, produce nothing
 lumen emit   file.lm               <span class="b">print</span> the generated x86-<span class="n">64</span> assembly
+lumen install [pkg|url ...]        install packages into lumen_modules/ (none = <span class="k">from</span> lumen.pkg)
+lumen venv   &lt;dir&gt;                 create an isolated package environment
+lumen update                       download + install a newer compiler (LUMEN_UPDATE_URL=owner/repo)
 lumen doctor                       check the native-build toolchain (gcc, windres)
 lumen tokens file.lm               dump the token stream (<span class="k">for</span> debugging)
 lumen ast    file.lm               dump the parsed syntax tree (<span class="k">for</span> debugging)
+lumen decls  file.lm               dump declaration name spans <span class="k">as</span> TSV (tooling)
 lumen version                      <span class="b">print</span> the version</code></pre></div>
+<h3 id="lumen-decls-tooling-language-server"><code>lumen decls</code> (tooling / language server)<a class="anchor" href="#lumen-decls-tooling-language-server" aria-label="link">#</a></h3>
+<p><code>decls</code> parses a single file and prints one tab-separated row per <em>named declaration</em> - functions, methods, structs, fields, params, and imports - with the exact source span of each name:</p>
+<div class="codewrap"><pre class="code"><code>kind&lt;TAB&gt;name&lt;TAB&gt;line&lt;TAB&gt;col&lt;TAB&gt;end_col&lt;TAB&gt;parent</code></pre></div>
+<p>Lines and columns are 1-based; <code>end_col</code> is exclusive; <code>parent</code> is the enclosing struct (for fields/methods) or function (for params), empty otherwise. It runs <em>before</em> import resolution so it works on one file in isolation, which is what a language server (<a href="https://github.com/lumen-lang/lumenlance" target="_blank" rel="noopener">Lumenlance</a>) needs for go-to-definition and rename. The spans come straight from the parser, so they always agree with how the compiler actually read your code.</p>
+<p>This is a read-only front-end query: it shares the lexer and parser with <code>run</code> and <code>build</code> but collects spans into a side-table that the normal compile path never allocates, so it adds <strong>zero</strong> cost to running or building a program.</p>
 <h2 id="the-repl">The REPL<a class="anchor" href="#the-repl" aria-label="link">#</a></h2>
 <p><code>lumen repl</code> gives you an interactive prompt that remembers your definitions and variables between lines. To enter a multi-line block, end a line with <code>:</code> and finish with a blank line:</p>
 <div class="codewrap"><pre class="code"><code>lumen&gt; <span class="k">let</span> x = <span class="n">5</span>
@@ -113,7 +126,7 @@ lumen&gt; dbl(<span class="n">21</span>)
 <div class="codewrap"><pre class="code"><code>lumen build myproject/main.lm -o app.exe</code></pre></div>
 <p>See <a href="imports.html">imports</a> for how modules resolve and combine.</p>
 <h2 id="when-things-go-wrong">When things go wrong<a class="anchor" href="#when-things-go-wrong" aria-label="link">#</a></h2>
-<p>Errors here are meant to be read, not decoded. Whether it&#x27;s a parse error, a compile-time type problem, or a runtime fault, Lumen prints a plain <code>error: &lt;message&gt;</code> and points straight at the line responsible. Under <code>lumen run</code> you get the offending source line with a caret tucked underneath it. A compiled <code>.exe</code> doesn&#x27;t carry your source text, so it points with <code>--&gt; line N</code> instead. Either way, you walk away with the message and the location.</p></article>
+<p>Errors here are meant to be read, not decoded. Whether it&#x27;s a parse error, a compile-time type problem, or a runtime fault, Lumen prints a plain <code>error: &lt;message&gt;</code> and points straight at the line responsible. Under <code>lumen run</code> you get the offending source line with a caret tucked underneath it. A compiled <code>.exe</code> doesn&#x27;t carry your source text, so it points with <code>--&gt; line N</code> instead. Either way, you walk away with the message and the location.</p><nav class="pager"><a class="pager-link prev" href="overview.html"><span class="pl">Previous</span><span class="pt">Overview</span></a><a class="pager-link next" href="two-backends.html"><span class="pl">Next</span><span class="pt">The two backends</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#run-it-now-the-interpreter">Run it now (the interpreter)</a></li><li><a href="#build-a-real-executable">Build a real executable</a></li><li><a href="#the-rest-of-the-tool">The rest of the tool</a></li><li><a href="#the-repl">The REPL</a></li><li><a href="#multi-file-projects">Multi-file projects</a></li><li><a href="#when-things-go-wrong">When things go wrong</a></li></ul></aside>
 </div>
@@ -121,6 +134,18 @@ lumen&gt; dbl(<span class="n">21</span>)
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

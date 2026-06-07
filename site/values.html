@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,18 +59,18 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="values-and-types">Values and types</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Values &amp; types</span></nav><h1 id="values-and-types">Values and types</h1>
 <p>Lumen is dynamically typed: variables don&#x27;t carry type annotations, the values do. There are seven kinds of value, and that&#x27;s the whole list.</p>
 <div class="table-wrap"><table><thead><tr><th>Kind</th><th>Looks like</th><th><code>type(x)</code> gives</th></tr></thead><tbody><tr><td>integer</td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td><code>&quot;i64&quot;</code></td></tr><tr><td>float</td><td><code>3.14</code>, <code>1.0</code>, <code>2e3</code></td><td><code>&quot;f64&quot;</code></td></tr><tr><td>bool</td><td><code>true</code>, <code>false</code></td><td><code>&quot;bool&quot;</code></td></tr><tr><td>string</td><td><code>&quot;hi&quot;</code>, <code>f&quot;x = {x}&quot;</code></td><td><code>&quot;str&quot;</code></td></tr><tr><td>list</td><td><code>[1, 2, 3]</code>, <code>[]</code></td><td><code>&quot;list&quot;</code></td></tr><tr><td>map</td><td><code>{&quot;a&quot;: 1}</code>, <code>{}</code></td><td><code>&quot;map&quot;</code></td></tr><tr><td>struct</td><td><code>Point(x: 1, y: 2)</code></td><td><code>&quot;struct&quot;</code></td></tr><tr><td>nil</td><td><code>nil</code></td><td><code>&quot;nil&quot;</code></td></tr></tbody></table></div>
 <p><code>type(v)</code> hands back the type name as a string. It&#x27;s handy for dispatch and for the kind of debugging where you just need to know what you&#x27;re holding.</p>
 <h2 id="numbers-integers-vs-floats">Numbers: integers vs floats<a class="anchor" href="#numbers-integers-vs-floats" aria-label="link">#</a></h2>
 <p>Integer arithmetic stays integer, and <code>/</code> is integer division. Worth pausing on that:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">7</span> / <span class="n">2</span>)        <span class="c"># 3      (integer division - the remainder is dropped)</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="n">7</span> / <span class="n">2</span>)        <span class="c"># 3      (integer division - the remainder is dropped)</span>
 <span class="b">print</span>(<span class="n">7</span> % <span class="n">2</span>)        <span class="c"># 1      (modulo)</span>
 <span class="b">print</span>(<span class="n">7.0</span> / <span class="n">2.0</span>)    <span class="c"># 3.5    (any float operand makes the whole thing float)</span>
 <span class="b">print</span>(<span class="n">2</span> + <span class="n">3.0</span>)      <span class="c"># 5.0    (mixing promotes to float)</span></code></pre></div>
 <p>The arithmetic operators are <code>+ - <em> / %</code> and <code><strong></code> (exponent). A couple of things about <code></strong></code> are easy to trip on: it&#x27;s right-associative, and it binds tighter than <code></em> / %</code>:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">2</span> ** <span class="n">3</span> ** <span class="n">2</span>)  <span class="c"># 512    (right-associative: 2 ** (3 ** 2))</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="n">2</span> ** <span class="n">3</span> ** <span class="n">2</span>)  <span class="c"># 512    (right-associative: 2 ** (3 ** 2))</span>
 <span class="b">print</span>(-<span class="n">2</span> ** <span class="n">2</span>)      <span class="c"># -4     (** binds tighter than the unary minus)</span>
 <span class="b">print</span>(<span class="n">2</span> ** <span class="n">10</span>)      <span class="c"># 1024   (int ** non-negative int stays an integer)</span>
 <span class="b">print</span>(<span class="n">2</span> ** -<span class="n">1</span>)      <span class="c"># 0.5    (negative exponent, or any float, gives a float)</span></code></pre></div>
@@ -76,28 +80,28 @@
 <p><code>true</code> and <code>false</code> are the booleans. <code>nil</code> is the &quot;no value&quot; value: it&#x27;s what functions hand back when they don&#x27;t <code>return</code> anything, and what a failing standard-library lookup gives you.</p>
 <p>Lumen has <strong>strict truthiness</strong>. Anywhere a condition is expected (<code>if</code>, <code>while</code>, the ternary, <code>and</code>/<code>or</code> operands), the value has to be an actual bool. <code>if 5:</code> is an error, not a shortcut for &quot;5 is truthy.&quot; Write the comparison you actually mean: <code>if n != 0:</code>, <code>if name != nil:</code>. It&#x27;s a small cost up front, and it rules out a whole class of bugs in return.</p>
 <p>Combine booleans with <code>and</code>, <code>or</code>, and <code>not</code>. They require bool operands too, per that same strict-truthiness rule:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="k">true</span> <span class="k">and</span> <span class="k">false</span>)   <span class="c"># false</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="k">true</span> <span class="k">and</span> <span class="k">false</span>)   <span class="c"># false</span>
 <span class="b">print</span>(<span class="k">true</span> <span class="k">or</span> <span class="k">false</span>)    <span class="c"># true</span>
 <span class="b">print</span>(<span class="k">not</span> <span class="k">true</span>)         <span class="c"># false</span>
 <span class="k">if</span> <span class="n">0</span> &lt;= i <span class="k">and</span> i &lt; <span class="b">len</span>(xs):
     <span class="b">print</span>(xs[i])</code></pre></div>
 <h2 id="equality-and-comparison">Equality and comparison<a class="anchor" href="#equality-and-comparison" aria-label="link">#</a></h2>
 <p><code>==</code> and <code>!=</code> test value equality, and they work across int and float. The ordering operators <code>&lt; &lt;= &gt; &gt;=</code> work on numbers and strings. Strings compare lexicographically, byte by byte, so <code>&quot;apple&quot; &lt; &quot;banana&quot;</code>, and uppercase sorts before lowercase:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">1</span> == <span class="n">1.0</span>)         <span class="c"># true</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="n">1</span> == <span class="n">1.0</span>)         <span class="c"># true</span>
 <span class="b">print</span>(<span class="s">&quot;Dog&quot;</span> &lt; <span class="s">&quot;dog&quot;</span>)    <span class="c"># true   (uppercase &#x27;D&#x27; sorts before lowercase &#x27;d&#x27;)</span></code></pre></div>
 <h2 id="membership-in-not-in">Membership: <code>in</code> / <code>not in</code><a class="anchor" href="#membership-in-not-in" aria-label="link">#</a></h2>
 <p><code>x in container</code> returns a bool, and it means the natural thing for each type:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="n">3</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])     <span class="c"># true   (element of a list, by value)</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="n">3</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])     <span class="c"># true   (element of a list, by value)</span>
 <span class="b">print</span>(<span class="s">&quot;ell&quot;</span> <span class="k">in</span> <span class="s">&quot;hello&quot;</span>)   <span class="c"># true   (substring of a string)</span>
 <span class="b">print</span>(<span class="s">&quot;k&quot;</span> <span class="k">in</span> {<span class="s">&quot;k&quot;</span>: <span class="n">1</span>})    <span class="c"># true   (key of a map)</span>
 <span class="b">print</span>(<span class="n">9</span> <span class="k">not</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]) <span class="c"># true</span></code></pre></div>
 <h2 id="trailing-commas-are-fine">Trailing commas are fine<a class="anchor" href="#trailing-commas-are-fine" aria-label="link">#</a></h2>
 <p>Lists, maps, call arguments, and parameter lists all allow a trailing comma. It&#x27;s a small thing, but it keeps your diffs clean:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> xs = [
     <span class="n">1</span>,
     <span class="n">2</span>,
     <span class="n">3</span>,
-]</code></pre></div></article>
+]</code></pre></div><nav class="pager"><a class="pager-link prev" href="basics.html"><span class="pl">Previous</span><span class="pt">Basics</span></a><a class="pager-link next" href="variables.html"><span class="pl">Next</span><span class="pt">Variables</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#numbers-integers-vs-floats">Numbers: integers vs floats</a></li><li><a href="#booleans-and-nil">Booleans and nil</a></li><li><a href="#equality-and-comparison">Equality and comparison</a></li><li><a href="#membership-in-not-in">Membership: in / not in</a></li><li><a href="#trailing-commas-are-fine">Trailing commas are fine</a></li></ul></aside>
 </div>
@@ -105,6 +109,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,8 +59,8 @@
 <li><a href="stdlib.html" class="active">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="the-standard-library">The standard library</h1>
-<p>This is the reference for everything Lumen hands you out of the box. The global builtins and the string, list, and map methods need no import at all; the modules down at the bottom (<code>math</code>, <code>os</code>, <code>rand</code>, <code>time</code>, <code>json</code>, <code>cffi</code>) come in with an <code>import</code>. Whichever you reach for, every entry behaves identically under the interpreter and the compiled binary.</p>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Standard library</span></nav><h1 id="the-standard-library">The standard library</h1>
+<p>This is the reference for everything Lumen hands you out of the box. The global builtins and the string, list, and map methods need no import at all; the modules down at the bottom (<code>math</code>, <code>os</code>, <code>rand</code>, <code>time</code>, <code>json</code>, <code>net</code>, <code>cffi</code>) come in with an <code>import</code>. Whichever you reach for, every entry behaves identically under the interpreter and the compiled binary.</p>
 <h2 id="global-builtins">Global builtins<a class="anchor" href="#global-builtins" aria-label="link">#</a></h2>
 <div class="table-wrap"><table><thead><tr><th>Function</th><th>Does</th><th>Example → result</th></tr></thead><tbody><tr><td><code>print(...)</code></td><td>print values (space-separated) and a newline</td><td><code>print(1, &quot;x&quot;)</code> → <code>1 x</code></td></tr><tr><td><code>len(x)</code></td><td>length of a string, list, or map</td><td><code>len([1,2,3])</code> → <code>3</code></td></tr><tr><td><code>str(v)</code></td><td>value → its string form</td><td><code>str(3.5)</code> → <code>&quot;3.5&quot;</code></td></tr><tr><td><code>int(v)</code></td><td>float/string → integer (truncating)</td><td><code>int(3.9)</code> → <code>3</code></td></tr><tr><td><code>float(v)</code></td><td>int → float</td><td><code>float(2)</code> → <code>2.0</code></td></tr><tr><td><code>abs(n)</code></td><td>absolute value (int or float)</td><td><code>abs(-7)</code> → <code>7</code></td></tr><tr><td><code>min(list)</code></td><td>smallest numeric element</td><td><code>min([3,1,4])</code> → <code>1</code></td></tr><tr><td><code>max(list)</code></td><td>largest numeric element</td><td><code>max([3,1,4])</code> → <code>4</code></td></tr><tr><td><code>sum(list)</code></td><td>sum (int if all ints, else float)</td><td><code>sum([1,2,3])</code> → <code>6</code></td></tr><tr><td><code>range(n)</code></td><td>list of <code>0..n</code></td><td><code>range(4)</code> → <code>[0,1,2,3]</code></td></tr><tr><td><code>range(lo,hi)</code></td><td>list of <code>lo..hi</code></td><td><code>range(2,5)</code> → <code>[2,3,4]</code></td></tr><tr><td><code>type(v)</code></td><td>runtime type name as a string</td><td><code>type(3.5)</code> → <code>&quot;f64&quot;</code></td></tr><tr><td><code>assert(cond)</code></td><td>abort the program if <code>cond</code> is falsey</td><td><code>assert(x &gt; 0)</code></td><td>-</td></tr><tr><td><code>ord(c)</code></td><td>first byte of a string as a code</td><td><code>ord(&quot;A&quot;)</code> → <code>65</code></td></tr><tr><td><code>chr(n)</code></td><td>code → 1-character string</td><td><code>chr(65)</code> → <code>&quot;A&quot;</code></td></tr><tr><td><code>is_digit(c)</code></td><td>first char is <code>0</code>–<code>9</code>?</td><td><code>is_digit(&quot;7&quot;)</code> → <code>true</code></td></tr><tr><td><code>is_alpha(c)</code></td><td>first char is a letter?</td><td><code>is_alpha(&quot;x&quot;)</code> → <code>true</code></td></tr><tr><td><code>is_space(c)</code></td><td>first char is whitespace?</td><td><code>is_space(&quot; &quot;)</code> → <code>true</code></td></tr><tr><td><code>input(prompt?)</code></td><td>read a line (newline stripped); <code>nil</code> at EOF</td><td><code>input(&quot;name? &quot;)</code> → <code>&quot;Ada&quot;</code></td></tr><tr><td><code>drop(x)</code></td><td>release a heap value now (optional; no-op in interpreter)</td><td><code>drop(big_list)</code></td><td>-</td></tr></tbody></table></div>
 <h2 id="string-methods">String methods<a class="anchor" href="#string-methods" aria-label="link">#</a></h2>
@@ -72,7 +76,7 @@
 <p>---</p>
 <h2 id="the-math-module-import-math">The <code>math</code> module (<code>import math</code>)<a class="anchor" href="#the-math-module-import-math" aria-label="link">#</a></h2>
 <p>Trig works in radians, both in and out. Everything returns a float <strong>except</strong> <code>gcd</code>, <code>lcm</code>, and <code>factorial</code>, which hand back integers.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
 <span class="b">print</span>(<span class="b">math</span>.sqrt(<span class="n">2.0</span>))       <span class="c"># 1.4142135623730951</span>
 <span class="b">print</span>(<span class="b">math</span>.floor(<span class="n">3.7</span>))      <span class="c"># 3.0</span>
 <span class="b">print</span>(<span class="b">math</span>.pow(<span class="n">2.0</span>, <span class="n">10.0</span>))  <span class="c"># 1024.0</span></code></pre></div>
@@ -80,7 +84,7 @@
 <p>Constants are zero-arg functions, so remember to call them: <code>math.pi()</code>, <code>math.e()</code>, <code>math.tau()</code>, <code>math.inf()</code>.</p>
 <h2 id="the-os-module-import-os">The <code>os</code> module (<code>import os</code>)<a class="anchor" href="#the-os-module-import-os" aria-label="link">#</a></h2>
 <p>Files, environment, and process, all in one place. There&#x27;s a simple convention worth internalizing: reads (along with <code>getenv</code>/<code>cwd</code>) give you the value or <code>nil</code>, while mutating ops return a <code>bool</code>. Directory listings come back sorted, so results stay deterministic.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">os</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">os</span>
 <span class="b">os</span>.mkdir(<span class="s">&quot;out&quot;</span>)
 <span class="b">os</span>.write(<span class="s">&quot;out/log.txt&quot;</span>, <span class="s">&quot;hello\n&quot;</span>)        <span class="c"># overwrite → true</span>
 <span class="b">os</span>.append(<span class="s">&quot;out/log.txt&quot;</span>, <span class="s">&quot;world\n&quot;</span>)       <span class="c"># → true</span>
@@ -92,31 +96,55 @@
 <p><code>os.time/clock/getpid/cwd</code> and <code>os.system/exec</code> all depend on the environment, so they sit outside the byte-identical suite. Even so, both backends invoke the same platform shell, which means a given command behaves the same either way.</p>
 <h2 id="the-rand-module-import-rand">The <code>rand</code> module (<code>import rand</code>)<a class="anchor" href="#the-rand-module-import-rand" aria-label="link">#</a></h2>
 <p>A seedable, fully <strong>deterministic</strong> generator (SplitMix64). Same seed, same sequence, identical across both backends, which is exactly what makes seeded programs reproducible.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">rand</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">rand</span>
 <span class="b">rand</span>.seed(<span class="n">42</span>)
 <span class="b">print</span>(<span class="b">rand</span>.<span class="b">int</span>(<span class="n">1</span>, <span class="n">6</span>))   <span class="c"># a dice roll - same every run for this seed</span>
 <span class="b">print</span>(<span class="b">rand</span>.<span class="b">float</span>())     <span class="c"># 0.0 &lt;= x &lt; 1.0</span></code></pre></div>
 <p><code>rand.seed(n)</code>, <code>rand.int(lo, hi)</code> (inclusive), and <code>rand.float()</code> (<code>[0.0, 1.0)</code>). Want fresh variation from one run to the next? Seed from the clock: <code>rand.seed(os.time())</code>.</p>
 <h2 id="the-time-module-import-time">The <code>time</code> module (<code>import time</code>)<a class="anchor" href="#the-time-module-import-time" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">time</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">time</span>
 <span class="b">print</span>(<span class="b">time</span>.format(<span class="n">0</span>))   <span class="c"># &quot;1970-01-01 00:00:00&quot;  (UTC, deterministic)</span>
 <span class="b">time</span>.sleep(<span class="n">100</span>)         <span class="c"># pause 100 ms</span></code></pre></div>
 <p><code>time.now()</code> (epoch milliseconds, int), <code>time.format(secs)</code> (UTC <code>&quot;YYYY-MM-DD HH:MM:SS&quot;</code>), <code>time.sleep(ms)</code>.</p>
 <h2 id="the-json-module-import-json">The <code>json</code> module (<code>import json</code>)<a class="anchor" href="#the-json-module-import-json" aria-label="link">#</a></h2>
 <p>Compact, deterministic JSON. The output carries no spaces, and numbers print the same way <code>print</code> renders them, so both backends produce byte-for-byte identical strings.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">json</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">json</span>
 <span class="b">print</span>(<span class="b">json</span>.stringify({<span class="s">&quot;name&quot;</span>: <span class="s">&quot;lumen&quot;</span>, <span class="s">&quot;tags&quot;</span>: [<span class="s">&quot;fast&quot;</span>, <span class="s">&quot;small&quot;</span>]}))
 <span class="c"># -&gt; {&quot;name&quot;:&quot;lumen&quot;,&quot;tags&quot;:[&quot;fast&quot;,&quot;small&quot;]}</span>
 
 <span class="k">let</span> data = <span class="b">json</span>.parse(<span class="s">&quot;{\&quot;ok\&quot;:true,\&quot;n\&quot;:3}&quot;</span>)   <span class="c"># nil if invalid</span>
 <span class="b">print</span>(data[<span class="s">&quot;n&quot;</span>])                                  <span class="c"># 3</span></code></pre></div>
 <p><code>json.stringify(v)</code> (lists→arrays, maps→objects, <code>nil</code>→<code>null</code>, functions/structs →<code>null</code>) and <code>json.parse(s)</code> (objects→maps, arrays→lists, or <code>nil</code> if invalid).</p>
+<h2 id="the-net-module-import-net">The <code>net</code> module (<code>import net</code>)<a class="anchor" href="#the-net-module-import-net" aria-label="link">#</a></h2>
+<p>TCP and UDP sockets backed by the OS (Winsock2 on Windows). A socket is an <code>int</code> handle; functions that create one return <code>-1</code> on failure. <code>recv</code>/<code>recvfrom</code> return text (decoded like <code>os.read</code>); use the <code>cffi</code> module if you need raw binary framing. All <code>net</code> calls are Windows-only and raise on other platforms.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Does</th><th>Returns</th></tr></thead><tbody><tr><td><code>net.listen(host, port)</code></td><td>Open a TCP listening socket (<code>host=&quot;&quot;</code> = all interfaces, <code>port=0</code> = OS-assigned)</td><td>socket, or <code>-1</code></td></tr><tr><td><code>net.accept(sock)</code></td><td>Accept the next pending TCP connection (blocks)</td><td>connection socket, or <code>-1</code></td></tr><tr><td><code>net.connect(host, port)</code></td><td>Open a TCP connection to <code>host:port</code></td><td>socket, or <code>-1</code></td></tr><tr><td><code>net.udp(host, port)</code></td><td>Open a UDP socket; binds when <code>host</code>/<code>port</code> given (<code>port=0</code> = OS-assigned)</td><td>socket, or <code>-1</code></td></tr><tr><td><code>net.send(sock, data)</code></td><td>Send <code>data</code> (string) on a connected socket</td><td>bytes sent, or <code>-1</code></td></tr><tr><td><code>net.recv(sock, max)</code></td><td>Receive up to <code>max</code> bytes</td><td>text, or <code>nil</code> on error/timeout</td></tr><tr><td><code>net.sendto(sock, data, host, port)</code></td><td>Send a UDP datagram to <code>host:port</code></td><td>bytes sent, or <code>-1</code></td></tr><tr><td><code>net.recvfrom(sock, max)</code></td><td>Receive a UDP datagram</td><td><code>{data, host, port}</code>, or <code>nil</code></td></tr><tr><td><code>net.close(sock)</code></td><td>Close a socket</td><td><code>nil</code></td></tr><tr><td><code>net.shutdown(sock, how)</code></td><td>Shut down a connection (<code>0</code>=recv, <code>1</code>=send, <code>2</code>=both)</td><td><code>0</code>, or <code>-1</code></td></tr><tr><td><code>net.set_timeout(sock, ms)</code></td><td>Set send+recv timeout in milliseconds (<code>0</code> = block forever)</td><td><code>0</code>, or <code>-1</code></td></tr><tr><td><code>net.set_blocking(sock, on)</code></td><td>Set blocking (<code>1</code>) or non-blocking (<code>0</code>) mode</td><td><code>0</code>, or <code>-1</code></td></tr><tr><td><code>net.set_opt(sock, name, val)</code></td><td>Set a socket option (see below)</td><td><code>0</code>, or <code>-1</code></td></tr><tr><td><code>net.poll(sock, ms)</code></td><td>Wait up to <code>ms</code> (<code>-1</code> = forever) for readiness; bit <code>1</code>=readable, bit <code>2</code>=writable</td><td>bitmask, or <code>-1</code></td></tr><tr><td><code>net.resolve(host)</code></td><td>Resolve a hostname to a dotted IPv4 string</td><td>IP string, or <code>nil</code></td></tr><tr><td><code>net.local_port(sock)</code></td><td>The local port a socket is bound to (useful after <code>port=0</code>)</td><td>port, or <code>-1</code></td></tr><tr><td><code>net.errno()</code></td><td>The last socket error code (Winsock <code>WSAGetLastError</code>)</td><td>int</td></tr></tbody></table></div>
+<p><code>set_opt</code> names: <code>&quot;reuseaddr&quot;</code>, <code>&quot;keepalive&quot;</code>, <code>&quot;broadcast&quot;</code>, <code>&quot;sndbuf&quot;</code>, <code>&quot;rcvbuf&quot;</code> (socket level) and <code>&quot;nodelay&quot;</code> (TCP level, disables Nagle). Pass <code>1</code> to enable a flag, or a byte count for the buffer sizes.</p>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">net</span>
+
+<span class="k">fn</span> main():
+    <span class="c"># TCP echo round-trip over loopback</span>
+    <span class="k">let</span> srv = <span class="b">net</span>.listen(<span class="s">&quot;127.0.0.1&quot;</span>, <span class="n">0</span>)   <span class="c"># OS picks a free port</span>
+    <span class="k">let</span> port = <span class="b">net</span>.local_port(srv)
+    <span class="k">let</span> cli = <span class="b">net</span>.connect(<span class="s">&quot;127.0.0.1&quot;</span>, port)
+    <span class="k">let</span> conn = <span class="b">net</span>.accept(srv)
+
+    <span class="b">net</span>.send(cli, <span class="s">&quot;ping&quot;</span>)
+    <span class="b">print</span>(<span class="b">net</span>.recv(conn, <span class="n">1024</span>))            <span class="c"># ping</span>
+    <span class="b">net</span>.close(cli); <span class="b">net</span>.close(conn); <span class="b">net</span>.close(srv)
+
+    <span class="c"># UDP datagram</span>
+    <span class="k">let</span> a = <span class="b">net</span>.udp(<span class="s">&quot;127.0.0.1&quot;</span>, <span class="n">0</span>)
+    <span class="k">let</span> b = <span class="b">net</span>.udp(<span class="s">&quot;&quot;</span>, <span class="n">0</span>)
+    <span class="b">net</span>.sendto(b, <span class="s">&quot;hi&quot;</span>, <span class="s">&quot;127.0.0.1&quot;</span>, <span class="b">net</span>.local_port(a))
+    <span class="k">let</span> msg = <span class="b">net</span>.recvfrom(a, <span class="n">1024</span>)
+    <span class="b">print</span>(msg[<span class="s">&quot;data&quot;</span>] + <span class="s">&quot; from &quot;</span> + msg[<span class="s">&quot;host&quot;</span>])   <span class="c"># hi from 127.0.0.1</span></code></pre></div>
+<p>For blocking servers, set a recv timeout with <code>net.set_timeout</code> or switch to non-blocking mode with <code>net.set_blocking</code> and drive readiness via <code>net.poll</code>. Worked demo: <code>examples/19_net.lm</code>.</p>
 <h2 id="the-cffi-module-import-cffi">The <code>cffi</code> module (<code>import cffi</code>)<a class="anchor" href="#the-cffi-module-import-cffi" aria-label="link">#</a></h2>
 <p>Tools for calling C libraries and DLLs: raw buffers for C <strong>structs</strong> and <strong>out-parameters</strong>, <strong>COM</strong> method calls, and <strong>callbacks</strong>. The big-picture tour lives in <a href="ffi.html">the FFI page</a>; what follows here is the call list.</p>
 <p>A <code>cbuf</code> is a fixed-size byte buffer. You write typed fields at byte offsets, then hand it to an <code>extern</code> function, which receives its data pointer. Fields are little-endian, and out-of-range access raises a catchable error rather than corrupting anything.</p>
 <div class="table-wrap"><table><thead><tr><th>Call</th><th>Does</th></tr></thead><tbody><tr><td><code>cffi.cbuf(n)</code></td><td>allocate a zero-filled <code>n</code>-byte buffer</td></tr><tr><td><code>cffi.len(b)</code> / <code>cffi.addr(b)</code></td><td>size in bytes / raw data pointer as an int</td></tr><tr><td><code>cffi.set_i8/i16/i32/i64(b, off, v)</code></td><td>write a signed integer field</td></tr><tr><td><code>cffi.set_ptr(b, off, v)</code></td><td>write a 64-bit pointer/handle field</td></tr><tr><td><code>cffi.set_f32/f64(b, off, v)</code></td><td>write a float/double field</td></tr><tr><td><code>cffi.get_i8/i16/i32/i64(b, off)</code></td><td>read a signed integer field</td></tr><tr><td><code>cffi.get_ptr(b, off)</code> / <code>cffi.get_f32/f64(b, off)</code></td><td>read pointer / float field</td></tr><tr><td><code>cffi.peek_i64/i32(addr)</code></td><td>read an int through a raw pointer (e.g. a callback&#x27;s <code>lParam</code>)</td></tr><tr><td><code>cffi.poke_i64/i32(addr, v)</code></td><td>write an int through a raw pointer</td></tr><tr><td><code>cffi.str_ptr(s)</code></td><td>a Lumen string&#x27;s <code>char*</code>, as an int (to store in a struct field)</td></tr><tr><td><code>cffi.guid(s)</code></td><td>parse <code>&quot;xxxxxxxx-xxxx-…&quot;</code> into a 16-byte cbuf in Windows GUID layout</td></tr><tr><td><code>cffi.vcall(obj, slot, args, ret_kind)</code></td><td>call COM method <code>slot</code> on <code>obj</code> through its vtable</td></tr><tr><td><code>cffi.callback(fn)</code></td><td>turn a Lumen <code>fn</code> into a C function pointer (compiled programs only)</td></tr></tbody></table></div>
 <p>A note on <code>cffi.vcall</code>: <code>args</code> is a cbuf of 8-byte argument words (or <code>nil</code>), and <code>ret_kind</code> is <code>0</code> for an int/HRESULT/pointer return or <code>1</code> for <code>f64</code>. The <code>this</code> pointer is passed automatically. <code>IUnknown</code> always occupies slots <code>0</code>=QueryInterface, <code>1</code>=AddRef, <code>2</code>=Release; an interface&#x27;s own methods begin at slot <code>3</code>.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">cffi</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">cffi</span>
 <span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">from</span> <span class="s">&quot;kernel32.dll&quot;</span>:
     <span class="k">fn</span> GetSystemTime(p: i64) -&gt; i64       <span class="c"># fills a SYSTEMTIME struct via pointer</span>
 
@@ -132,14 +160,26 @@
 <p>  reach for floats: <code>7.0 / 2.0 == 3.5</code>.</p>
 <ul><li><code>sum</code>/<code>min</code>/<code>max</code> operate on numeric lists; <code>sum</code> stays an integer when every</li></ul>
 <p>  element is an integer, and otherwise promotes to float.</p>
-<ul><li>Comparisons and equality cross the int/float line freely (<code>1 == 1.0</code> is <code>true</code>).</li><li>Strings compare lexicographically by byte, and uppercase sorts before lowercase.</li><li>Integers are <a href="values.html#integers-are-48-bit">48-bit and wrap on overflow</a>.</li></ul></article>
+<ul><li>Comparisons and equality cross the int/float line freely (<code>1 == 1.0</code> is <code>true</code>).</li><li>Strings compare lexicographically by byte, and uppercase sorts before lowercase.</li><li>Integers are <a href="values.html#integers-are-48-bit">48-bit and wrap on overflow</a>.</li></ul><nav class="pager"><a class="pager-link prev" href="imports.html"><span class="pl">Previous</span><span class="pt">Imports</span></a><span></span></nav></article>
   </main>
-  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#global-builtins">Global builtins</a></li><li><a href="#string-methods">String methods</a></li><li><a href="#list-methods">List methods</a></li><li><a href="#map-dictionary-methods">Map (dictionary) methods</a></li><li><a href="#the-math-module-import-math">The math module (import math)</a></li><li><a href="#the-os-module-import-os">The os module (import os)</a></li><li><a href="#the-rand-module-import-rand">The rand module (import rand)</a></li><li><a href="#the-time-module-import-time">The time module (import time)</a></li><li><a href="#the-json-module-import-json">The json module (import json)</a></li><li><a href="#the-cffi-module-import-cffi">The cffi module (import cffi)</a></li><li><a href="#numeric-semantics-in-one-place">Numeric semantics, in one place</a></li></ul></aside>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#global-builtins">Global builtins</a></li><li><a href="#string-methods">String methods</a></li><li><a href="#list-methods">List methods</a></li><li><a href="#map-dictionary-methods">Map (dictionary) methods</a></li><li><a href="#the-math-module-import-math">The math module (import math)</a></li><li><a href="#the-os-module-import-os">The os module (import os)</a></li><li><a href="#the-rand-module-import-rand">The rand module (import rand)</a></li><li><a href="#the-time-module-import-time">The time module (import time)</a></li><li><a href="#the-json-module-import-json">The json module (import json)</a></li><li><a href="#the-net-module-import-net">The net module (import net)</a></li><li><a href="#the-cffi-module-import-cffi">The cffi module (import cffi)</a></li><li><a href="#numeric-semantics-in-one-place">Numeric semantics, in one place</a></li></ul></aside>
 </div>
 <footer class="footer">
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

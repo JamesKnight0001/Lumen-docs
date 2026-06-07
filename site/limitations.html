@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,7 +59,7 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="what-it-cant-do-yet">What it can&#x27;t do yet</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Language guide</span><span>/</span><span class="cur">Limitations</span></nav><h1 id="what-it-cant-do-yet">What it can&#x27;t do yet</h1>
 <p>Here&#x27;s the honest list. None of these are secret traps waiting to bite you; they&#x27;re the known edges of a language that&#x27;s kept small on purpose, written down so you hit them on the page instead of at 2am.</p>
 <h2 id="integers-are-48-bit">Integers are 48-bit<a class="anchor" href="#integers-are-48-bit" aria-label="link">#</a></h2>
 <p>Because every value is packed into one 64-bit word, integers get a 48-bit payload: exact in roughly ±1.4×10¹⁴, and <strong>wrapping</strong> (not trapping) on overflow. The wrap is identical in both backends, so it&#x27;s at least predictable. For larger magnitudes, use floats. See <a href="values.html#integers-are-48-bit">values</a>.</p>
@@ -73,7 +77,7 @@
 <ul><li>COM and callback support is shaped for the common Windows cases (which is</li></ul>
 <p>  enough to reach DirectX). Exotic calling conventions or very large struct   returns may need new primitives.</p>
 <p>---</p>
-<p>Everything <em>not</em> on this list, every <a href="../syntax/">syntax</a> feature and the whole <a href="stdlib.html">standard library</a>, is pinned down by the interp-vs-native test suite and behaves identically on both backends. That&#x27;s the deal.</p></article>
+<p>Everything <em>not</em> on this list, every <a href="../syntax/">syntax</a> feature and the whole <a href="stdlib.html">standard library</a>, is pinned down by the interp-vs-native test suite and behaves identically on both backends. That&#x27;s the deal.</p><nav class="pager"><a class="pager-link prev" href="ffi.html"><span class="pl">Previous</span><span class="pt">C FFI</span></a><a class="pager-link next" href="basics.html"><span class="pl">Next</span><span class="pt">Basics</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#integers-are-48-bit">Integers are 48-bit</a></li><li><a href="#no-user-defined-generics">No user-defined generics</a></li><li><a href="#imports-share-one-global-namespace">Imports share one global namespace</a></li><li><a href="#no-incremental-compilation">No incremental compilation</a></li><li><a href="#ffi-callbacks-are-compiled-only">FFI callbacks are compiled-only</a></li><li><a href="#the-ffis-other-edges">The FFI&#x27;s other edges</a></li></ul></aside>
 </div>
@@ -81,6 +85,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

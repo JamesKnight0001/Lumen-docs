@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,21 +59,21 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="lists">Lists</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Lists</span></nav><h1 id="lists">Lists</h1>
 <p>A list is an ordered, growable sequence. The elements can be any type, and they don&#x27;t have to agree with each other, so mixing numbers and strings in one list is perfectly fine.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>]
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>]
 <span class="b">print</span>(xs[<span class="n">0</span>])          <span class="c"># 3      (index access)</span>
 <span class="b">print</span>(xs.<span class="b">len</span>())       <span class="c"># 3</span>
 <span class="b">print</span>([<span class="n">1</span>, <span class="s">&quot;two&quot;</span>, <span class="n">3.0</span>]) <span class="c"># mixed types are fine</span></code></pre></div>
 <h2 id="growing-and-shrinking-these-mutate-the-list">Growing and shrinking (these mutate the list)<a class="anchor" href="#growing-and-shrinking-these-mutate-the-list" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>]
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>]
 xs.push(<span class="n">1</span>)            <span class="c"># [3, 1, 4, 1]</span>
 <span class="k">let</span> last = xs.pop()   <span class="c"># last == 1; xs is back to [3, 1, 4]</span>
 xs.insert(<span class="n">0</span>, <span class="n">99</span>)      <span class="c"># [99, 3, 1, 4]</span>
 xs.sort()             <span class="c"># ascending numeric sort, in place</span>
 xs.reverse()          <span class="c"># reverse, in place</span></code></pre></div>
 <h2 id="asking-questions">Asking questions<a class="anchor" href="#asking-questions" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">20</span>]
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">20</span>]
 <span class="b">print</span>(xs.<span class="b">len</span>())          <span class="c"># 4</span>
 <span class="b">print</span>(xs.contains(<span class="n">20</span>))   <span class="c"># true</span>
 <span class="b">print</span>(xs.index(<span class="n">20</span>))      <span class="c"># 1     (first match, or -1)</span>
@@ -80,7 +84,7 @@ xs.reverse()          <span class="c"># reverse, in place</span></code></pre></d
 <span class="b">print</span>([<span class="s">&quot;a&quot;</span>,<span class="s">&quot;b&quot;</span>].join(<span class="s">&quot;-&quot;</span>)) <span class="c"># &quot;a-b&quot;  (string elements only)</span></code></pre></div>
 <h2 id="transforming-with-functions">Transforming with functions<a class="anchor" href="#transforming-with-functions" aria-label="link">#</a></h2>
 <p><code>map</code> and <code>filter</code> each take a <a href="functions.html">function value</a> and hand you back a fresh list. The original is never touched, which is exactly what you want when you&#x27;re chaining transforms together:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> double(x): <span class="k">return</span> x * <span class="n">2</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> double(x): <span class="k">return</span> x * <span class="n">2</span>
 <span class="k">fn</span> is_even(x): <span class="k">return</span> x % <span class="n">2</span> == <span class="n">0</span>
 
 <span class="b">print</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].map(double))         <span class="c"># [2, 4, 6]</span>
@@ -91,7 +95,7 @@ xs.reverse()          <span class="c"># reverse, in place</span></code></pre></d
 <span class="b">print</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].map(sq))             <span class="c"># [1, 4, 9]</span></code></pre></div>
 <h2 id="slicing">Slicing<a class="anchor" href="#slicing" aria-label="link">#</a></h2>
 <p><code>xs[lo:hi]</code> returns a half-open slice: it includes <code>lo</code> and excludes <code>hi</code>. The nice part is that slicing never blows up on you. Bounds clamp to the length, negative indices count back from the end, and either bound can be left off entirely.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>, <span class="n">50</span>]
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>, <span class="n">50</span>]
 <span class="b">print</span>(xs[<span class="n">1</span>:<span class="n">3</span>])     <span class="c"># [20, 30]</span>
 <span class="b">print</span>(xs[-<span class="n">2</span>:])     <span class="c"># [40, 50]   (negative start)</span>
 <span class="b">print</span>(xs[<span class="n">2</span>:<span class="n">100</span>])   <span class="c"># [30, 40, 50]  (clamped)</span>
@@ -99,14 +103,14 @@ xs.reverse()          <span class="c"># reverse, in place</span></code></pre></d
 <span class="b">print</span>(xs[:])       <span class="c"># a full copy</span></code></pre></div>
 <h2 id="list-comprehensions">List comprehensions<a class="anchor" href="#list-comprehensions" aria-label="link">#</a></h2>
 <p>Build a whole list from any iterable in a single expression:</p>
-<div class="codewrap"><pre class="code"><code>[element <span class="k">for</span> var <span class="k">in</span> iterable]
+<div class="codewrap" data-lang="lumen"><pre class="code"><code>[element <span class="k">for</span> var <span class="k">in</span> iterable]
 [element <span class="k">for</span> var <span class="k">in</span> iterable <span class="k">if</span> condition]</code></pre></div>
 <p>The iterable can be a range, a list, or a string. The element and the condition can each be any expression you like, a <a href="control-flow.html#the-ternary-expression">ternary</a> included. And don&#x27;t worry about the loop variable: it&#x27;s scoped to the comprehension and never leaks out into the surrounding code.</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>([x * x <span class="k">for</span> x <span class="k">in</span> <span class="n">0..6</span>])              <span class="c"># [0, 1, 4, 9, 16, 25]</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>([x * x <span class="k">for</span> x <span class="k">in</span> <span class="n">0..6</span>])              <span class="c"># [0, 1, 4, 9, 16, 25]</span>
 <span class="b">print</span>([n <span class="k">for</span> n <span class="k">in</span> <span class="n">0..10</span> <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span>])   <span class="c"># [0, 2, 4, 6, 8]</span>
 <span class="b">print</span>([c <span class="k">for</span> c <span class="k">in</span> <span class="s">&quot;lumen&quot;</span>])               <span class="c"># [&quot;l&quot;, &quot;u&quot;, &quot;m&quot;, &quot;e&quot;, &quot;n&quot;]</span>
 <span class="b">print</span>([<span class="s">&quot;even&quot;</span> <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> <span class="s">&quot;odd&quot;</span> <span class="k">for</span> n <span class="k">in</span> <span class="n">0..3</span>])</code></pre></div>
-<p>Want the complete roster of methods? It&#x27;s all on <a href="stdlib.html#list-methods">the standard library page</a>.</p></article>
+<p>Want the complete roster of methods? It&#x27;s all on <a href="stdlib.html#list-methods">the standard library page</a>.</p><nav class="pager"><a class="pager-link prev" href="strings.html"><span class="pl">Previous</span><span class="pt">Strings</span></a><a class="pager-link next" href="maps.html"><span class="pl">Next</span><span class="pt">Maps</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#growing-and-shrinking-these-mutate-the-list">Growing and shrinking (these mutate the list)</a></li><li><a href="#asking-questions">Asking questions</a></li><li><a href="#transforming-with-functions">Transforming with functions</a></li><li><a href="#slicing">Slicing</a></li><li><a href="#list-comprehensions">List comprehensions</a></li></ul></aside>
 </div>
@@ -114,6 +118,18 @@ xs.reverse()          <span class="c"># reverse, in place</span></code></pre></d
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

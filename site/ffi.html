@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,12 +59,12 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="calling-c-libraries-and-dlls-ffi">Calling C libraries and DLLs (FFI)</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Language guide</span><span>/</span><span class="cur">C FFI</span></nav><h1 id="calling-c-libraries-and-dlls-ffi">Calling C libraries and DLLs (FFI)</h1>
 <p>Lumen can reach outside itself and call C-ABI functions in any shared library: a <code>.dll</code> on Windows, the system C library, your own compiled C. This is how a small language does big things: play sounds, open windows, draw with the GPU, talk to the OS. On Windows it scales all the way up to <strong>COM and DirectX</strong>.</p>
 <p>This page is the conceptual tour. For the exact <code>cffi</code> calls, see <a href="stdlib.html#the-cffi-module">the stdlib reference</a>.</p>
 <h2 id="the-simplest-case-a-flat-function">The simplest case: a flat function<a class="anchor" href="#the-simplest-case-a-flat-function" aria-label="link">#</a></h2>
 <p>Declare what you&#x27;re calling in an <code>extern</code> block, then call it like any Lumen function:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">from</span> <span class="s">&quot;kernel32.dll&quot;</span>:
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">from</span> <span class="s">&quot;kernel32.dll&quot;</span>:
     <span class="k">fn</span> Beep(freq: i64, dur: i64) -&gt; i64
 
 <span class="k">fn</span> main():
@@ -83,7 +87,7 @@
 <h2 id="the-payoff">The payoff<a class="anchor" href="#the-payoff" aria-label="link">#</a></h2>
 <p>Put those together and you can open a real GPU-accelerated window and draw to it, entirely in Lumen. See <code>examples/DirectX/</code>. Nothing to install: the DLLs (<code>d2d1.dll</code>, <code>user32.dll</code>, and friends) ship with Windows; you just name them in <code>extern</code> blocks. Smaller demos live in <code>examples/win32ui/</code> (native dialogs), <code>examples/com/</code> (COM calls), and <code>examples/callback/</code> (a callback fired by the OS).</p>
 <h2 id="a-reassurance">A reassurance<a class="anchor" href="#a-reassurance" aria-label="link">#</a></h2>
-<p>None of this slows your code down. The FFI machinery sits entirely on the cold path; the <a href="performance.html">fast numeric codegen</a> is untouched by it.</p></article>
+<p>None of this slows your code down. The FFI machinery sits entirely on the cold path; the <a href="performance.html">fast numeric codegen</a> is untouched by it.</p><nav class="pager"><a class="pager-link prev" href="performance.html"><span class="pl">Previous</span><span class="pt">Performance</span></a><a class="pager-link next" href="limitations.html"><span class="pl">Next</span><span class="pt">Limitations</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#the-simplest-case-a-flat-function">The simplest case: a flat function</a></li><li><a href="#types-cross-the-boundary-by-what-you-declare">Types cross the boundary by what you declare</a></li><li><a href="#four-building-blocks-and-what-they-unlock">Four building blocks, and what they unlock</a></li><li><a href="#the-payoff">The payoff</a></li><li><a href="#a-reassurance">A reassurance</a></li></ul></aside>
 </div>
@@ -91,6 +95,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,26 +59,26 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="strings">Strings</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Strings</span></nav><h1 id="strings">Strings</h1>
 <p>A string is text in double quotes. Indexing into one gives you a one-character string back; there&#x27;s no separate character type to worry about.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> s = <span class="s">&quot;hello&quot;</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> s = <span class="s">&quot;hello&quot;</span>
 <span class="b">print</span>(s.<span class="b">len</span>())        <span class="c"># 5</span>
 <span class="b">print</span>(s[<span class="n">0</span>])           <span class="c"># &quot;h&quot;   (a 1-character string)</span>
 <span class="b">print</span>(s[<span class="n">1</span>:<span class="n">4</span>])         <span class="c"># &quot;ell&quot; (a slice - see below)</span></code></pre></div>
 <h2 id="f-strings-interpolation">f-strings: interpolation<a class="anchor" href="#f-strings-interpolation" aria-label="link">#</a></h2>
 <p>Prefix a string with <code>f</code> and drop any expression inside <code>{...}</code>:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> name = <span class="s">&quot;World&quot;</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> name = <span class="s">&quot;World&quot;</span>
 <span class="k">let</span> a = <span class="n">3</span>
 <span class="k">let</span> b = <span class="n">4</span>
 <span class="b">print</span>(<span class="s">f&quot;Hello, {name}!&quot;</span>)        <span class="c"># Hello, World!</span>
 <span class="b">print</span>(<span class="s">f&quot;{a} + {b} = {a + b}&quot;</span>)   <span class="c"># 3 + 4 = 7</span></code></pre></div>
 <h2 id="building-and-combining">Building and combining<a class="anchor" href="#building-and-combining" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;ab&quot;</span> + <span class="s">&quot;cd&quot;</span>)              <span class="c"># abcd          (concatenation)</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;ab&quot;</span> + <span class="s">&quot;cd&quot;</span>)              <span class="c"># abcd          (concatenation)</span>
 <span class="b">print</span>(<span class="s">&quot;ab&quot;</span>.repeat(<span class="n">3</span>))           <span class="c"># ababab</span>
 <span class="b">print</span>(<span class="s">&quot;,&quot;</span>.join([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>])) <span class="c"># a,b,c        (glue a list with this string)</span>
 <span class="k">let</span> parts = <span class="s">&quot;a,b,c&quot;</span>.split(<span class="s">&quot;,&quot;</span>)   <span class="c"># [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</span></code></pre></div>
 <h2 id="inspecting-and-transforming">Inspecting and transforming<a class="anchor" href="#inspecting-and-transforming" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;Hello&quot;</span>.upper())              <span class="c"># HELLO</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;Hello&quot;</span>.upper())              <span class="c"># HELLO</span>
 <span class="b">print</span>(<span class="s">&quot;Hello&quot;</span>.lower())              <span class="c"># hello</span>
 <span class="b">print</span>(<span class="s">&quot;hi there&quot;</span>.title())          <span class="c"># Hi There</span>
 <span class="b">print</span>(<span class="s">&quot;hello&quot;</span>.contains(<span class="s">&quot;ell&quot;</span>))     <span class="c"># true</span>
@@ -85,7 +89,7 @@
 <span class="b">print</span>(<span class="s">&quot;  hi  &quot;</span>.trim())             <span class="c"># &quot;hi&quot;  (also: lstrip / rstrip)</span></code></pre></div>
 <h2 id="slicing">Slicing<a class="anchor" href="#slicing" aria-label="link">#</a></h2>
 <p><code>s[lo:hi]</code> returns the half-open slice: it includes <code>lo</code> and excludes <code>hi</code>. Two nice touches here: bounds are clamped to the length, and negative indices count from the end, so a slice never goes out of range. Either bound can be omitted.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> s = <span class="s">&quot;hello&quot;</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> s = <span class="s">&quot;hello&quot;</span>
 <span class="b">print</span>(s[<span class="n">0</span>:<span class="n">2</span>])     <span class="c"># &quot;he&quot;</span>
 <span class="b">print</span>(s[<span class="n">1</span>:])      <span class="c"># &quot;ello&quot;  (open end → to the end)</span>
 <span class="b">print</span>(s[:<span class="n">3</span>])      <span class="c"># &quot;hel&quot;   (open start → from 0)</span>
@@ -93,20 +97,20 @@
 <span class="b">print</span>(s[:])       <span class="c"># &quot;hello&quot; (a full copy)</span></code></pre></div>
 <p>(Slicing works the same way on <a href="lists.html#slicing">lists</a>.)</p>
 <h2 id="characters-and-codes">Characters and codes<a class="anchor" href="#characters-and-codes" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="b">ord</span>(<span class="s">&quot;A&quot;</span>))        <span class="c"># 65    (first byte as an integer code)</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="b">ord</span>(<span class="s">&quot;A&quot;</span>))        <span class="c"># 65    (first byte as an integer code)</span>
 <span class="b">print</span>(<span class="b">chr</span>(<span class="n">66</span>))         <span class="c"># &quot;B&quot;   (code back to a 1-char string)</span>
 <span class="b">print</span>(<span class="b">is_digit</span>(<span class="s">&quot;7&quot;</span>))   <span class="c"># true</span>
 <span class="b">print</span>(<span class="b">is_alpha</span>(<span class="s">&quot;x&quot;</span>))   <span class="c"># true</span>
 <span class="b">print</span>(<span class="b">is_space</span>(<span class="s">&quot; &quot;</span>))   <span class="c"># true</span></code></pre></div>
 <h2 id="ordering">Ordering<a class="anchor" href="#ordering" aria-label="link">#</a></h2>
 <p>Strings compare lexicographically, byte by byte, so uppercase sorts before lowercase:</p>
-<div class="codewrap"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;apple&quot;</span> &lt; <span class="s">&quot;banana&quot;</span>)   <span class="c"># true</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="b">print</span>(<span class="s">&quot;apple&quot;</span> &lt; <span class="s">&quot;banana&quot;</span>)   <span class="c"># true</span>
 <span class="b">print</span>(<span class="s">&quot;Dog&quot;</span> &lt; <span class="s">&quot;dog&quot;</span>)        <span class="c"># true</span></code></pre></div>
 <h2 id="reading-input">Reading input<a class="anchor" href="#reading-input" aria-label="link">#</a></h2>
 <p><code>input(prompt?)</code> reads one line from standard input, strips the trailing newline, and returns it. At end of file it returns <code>nil</code> instead. Pass a prompt and it prints that first:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> name = <span class="b">input</span>(<span class="s">&quot;What is your name? &quot;</span>)
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> name = <span class="b">input</span>(<span class="s">&quot;What is your name? &quot;</span>)
 <span class="b">print</span>(<span class="s">f&quot;Hello, {name}!&quot;</span>)</code></pre></div>
-<p>There&#x27;s a full method list, with examples and results, over on <a href="stdlib.html#string-methods">the standard library page</a>.</p></article>
+<p>There&#x27;s a full method list, with examples and results, over on <a href="stdlib.html#string-methods">the standard library page</a>.</p><nav class="pager"><a class="pager-link prev" href="errors.html"><span class="pl">Previous</span><span class="pt">Errors</span></a><a class="pager-link next" href="lists.html"><span class="pl">Next</span><span class="pt">Lists</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#f-strings-interpolation">f-strings: interpolation</a></li><li><a href="#building-and-combining">Building and combining</a></li><li><a href="#inspecting-and-transforming">Inspecting and transforming</a></li><li><a href="#slicing">Slicing</a></li><li><a href="#characters-and-codes">Characters and codes</a></li><li><a href="#ordering">Ordering</a></li><li><a href="#reading-input">Reading input</a></li></ul></aside>
 </div>
@@ -114,6 +118,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

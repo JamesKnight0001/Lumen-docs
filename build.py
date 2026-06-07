@@ -7,6 +7,7 @@ GitHub Pages. No external dependencies: the markdown + Lumen highlighter are
 hand-rolled below.
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -65,6 +66,14 @@ for _sec, items in NAV:
             MD_TO_SLUG[src] = slug
             MD_TO_SLUG[os.path.basename(src)] = slug
 
+# Flat ordered page list (for prev/next) + slug -> section label map.
+FLAT = []
+SECTION_OF = {}
+for _sec, items in NAV:
+    for _title, _src, _slug in items:
+        FLAT.append((_title, _slug))
+        SECTION_OF[_slug] = _sec
+
 # ---------------------------------------------------------------------------
 # Lumen syntax highlighter (token-based, good enough for doc snippets).
 # ---------------------------------------------------------------------------
@@ -78,7 +87,7 @@ KEYWORDS = {
 BUILTINS = {
     "print", "len", "str", "int", "float", "type", "input", "range", "sum",
     "min", "max", "abs", "ord", "chr", "is_digit", "is_alpha", "is_space",
-    "assert", "drop", "math", "os", "rand", "time", "json", "cffi",
+    "assert", "drop", "math", "os", "rand", "time", "json", "net", "cffi",
 }
 
 def highlight_lumen(code):
@@ -176,6 +185,16 @@ def slugify(s):
     s = re.sub(r"[^\w\s-]", "", s).strip().lower()
     return re.sub(r"[\s]+", "-", s)
 
+# Plain-text excerpt of a markdown page for the search index: strip code fences,
+# markup, and headings down to prose, then cap the length.
+def _search_text(md):
+    md = re.sub(r"```.*?```", " ", md, flags=re.S)
+    md = re.sub(r"`[^`]*`", " ", md)
+    md = re.sub(r"[#>*_|\-\[\]()]", " ", md)
+    md = re.sub(r"https?://\S+", " ", md)
+    md = re.sub(r"\s+", " ", md).strip()
+    return md[:600]
+
 def md_to_html(md):
     lines = md.split("\n")
     out = []
@@ -198,7 +217,10 @@ def md_to_html(md):
                 body = highlight_lumen(code)
             else:
                 body = html.escape(code)
-            out.append(f'<div class="codewrap"><pre class="code"><code>{body}</code></pre></div>')
+            label = {"lm": "lumen", "lumen": "lumen", "sh": "shell",
+                     "bash": "shell", "console": "shell"}.get(lang, lang)
+            attr = f' data-lang="{html.escape(label)}"' if label else ""
+            out.append(f'<div class="codewrap"{attr}><pre class="code"><code>{body}</code></pre></div>')
             continue
         # headings
         m = re.match(r"^(#{1,6})\s+(.*)$", line)
@@ -282,6 +304,37 @@ def page(active_slug, title, body, toc=None):
     if toc:
         items = "".join(f'<li><a href="#{sid}">{txt}</a></li>' for sid, txt in toc)
         toc_html = f'<aside class="toc"><div class="toc-title">On this page</div><ul>{items}</ul></aside>'
+
+    # breadcrumb + prev/next pager (skip on the landing page)
+    crumb_html = ""
+    pager_html = ""
+    if active_slug != "index":
+        section = SECTION_OF.get(active_slug, "")
+        crumb_html = (
+            '<nav class="crumbs">'
+            '<a href="index.html">Home</a><span>/</span>'
+            f'<span>{html.escape(section)}</span><span>/</span>'
+            f'<span class="cur">{html.escape(title)}</span></nav>'
+        )
+        slugs = [s for _t, s in FLAT]
+        idx = slugs.index(active_slug) if active_slug in slugs else -1
+        prev_a = next_a = ""
+        if idx > 0:
+            pt, ps = FLAT[idx - 1]
+            prev_a = (f'<a class="pager-link prev" href="{page_file(ps)}">'
+                      f'<span class="pl">Previous</span>'
+                      f'<span class="pt">{html.escape(pt)}</span></a>')
+        else:
+            prev_a = "<span></span>"
+        if 0 <= idx < len(FLAT) - 1:
+            nt, ns = FLAT[idx + 1]
+            next_a = (f'<a class="pager-link next" href="{page_file(ns)}">'
+                      f'<span class="pl">Next</span>'
+                      f'<span class="pt">{html.escape(nt)}</span></a>')
+        else:
+            next_a = "<span></span>"
+        pager_html = f'<nav class="pager">{prev_a}{next_a}</nav>'
+
     full_title = f"{title} - {SITE_TITLE}" if title != SITE_TITLE else f"{SITE_TITLE} - docs"
     return f"""<!doctype html>
 <html lang="en">
@@ -295,12 +348,16 @@ def page(active_slug, title, body, toc=None):
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -312,7 +369,7 @@ def page(active_slug, title, body, toc=None):
 <div class="layout">
   <nav class="sidebar" id="sidebar">{render_nav(active_slug)}</nav>
   <main class="content">
-    <article class="doc">{body}</article>
+    <article class="doc">{crumb_html}{body}{pager_html}</article>
   </main>
   {toc_html}
 </div>
@@ -320,6 +377,18 @@ def page(active_slug, title, body, toc=None):
   <span>Lumen - MIT licensed.</span>
   <a href="{GITHUB}" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
@@ -356,18 +425,28 @@ def build():
             shutil.copy2(src, os.path.join(OUT, fn))
 
     built = []
+    index = []
     for section, items in NAV:
         for title, src, slug in items:
             if slug == "index":
                 html_doc = page("index", SITE_TITLE, LANDING, toc=None)
+                index.append({"t": "Introduction", "s": section,
+                              "u": page_file(slug), "x": TAGLINE})
             else:
                 path = os.path.join(DOCS, src)
                 md = open(path, encoding="utf-8").read()
                 body, toc = md_to_html(md)
                 html_doc = page(slug, title, body, toc)
+                index.append({"t": title, "s": section, "u": page_file(slug),
+                              "x": _search_text(md), "h": toc})
             with open(os.path.join(OUT, page_file(slug)), "w", encoding="utf-8") as f:
                 f.write(html_doc)
             built.append(page_file(slug))
+
+    # search index consumed by app.js (assigned to a global to dodge CORS on file://)
+    with open(os.path.join(OUT, "search-index.js"), "w", encoding="utf-8") as f:
+        f.write("window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";")
+
     print(f"built {len(built)} pages into {OUT}")
     for b in built:
         print("  ", b)

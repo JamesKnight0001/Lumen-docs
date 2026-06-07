@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,20 +59,20 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="structs-and-methods">Structs and methods</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Structs</span></nav><h1 id="structs-and-methods">Structs and methods</h1>
 <p>A <code>struct</code> groups named fields into a type of your own. Each field declaration names a type (<code>f64</code>, say), which documents your intent and gives the compiler something to work with.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">struct</span> Vec2:
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">struct</span> Vec2:
     x: f64
     y: f64</code></pre></div>
 <h2 id="constructing-and-reading">Constructing and reading<a class="anchor" href="#constructing-and-reading" aria-label="link">#</a></h2>
 <p>Build a struct with named fields, in the form <code>Type(field: value, ...)</code>:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> v = Vec2(x: <span class="n">3.0</span>, y: <span class="n">4.0</span>)
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> v = Vec2(x: <span class="n">3.0</span>, y: <span class="n">4.0</span>)
 <span class="b">print</span>(v.x)        <span class="c"># 3.0</span>
 <span class="b">print</span>(v.y)        <span class="c"># 4.0</span></code></pre></div>
 <p>When you print a struct, its fields come out in declaration order, so the output is predictable every time.</p>
 <h2 id="methods-impl">Methods: <code>impl</code><a class="anchor" href="#methods-impl" aria-label="link">#</a></h2>
 <p>Behavior goes in an <code>impl</code> block. Methods take <code>self</code> as their first parameter and are called with the usual dot syntax. A method can return a brand-new struct, and that&#x27;s what makes fluent, value-style APIs feel so natural here:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> <span class="b">math</span>
 
 <span class="k">struct</span> Vec2:
     x: f64
@@ -92,7 +96,7 @@
 <ul><li><code>type(v)</code> on a struct value returns <code>&quot;struct&quot;</code>.</li><li>Structs are heap objects (like lists and maps) and are</li></ul>
 <p>  <a href="memory.html">garbage-collected</a> when unreachable.</p>
 <ul><li>Need a C struct to hand to a DLL? That&#x27;s an entirely different beast: a raw byte</li></ul>
-<p>  buffer via the <a href="stdlib.html#the-cffi-module"><code>cffi</code> module</a>, not a Lumen <code>struct</code>.</p></article>
+<p>  buffer via the <a href="stdlib.html#the-cffi-module"><code>cffi</code> module</a>, not a Lumen <code>struct</code>.</p><nav class="pager"><a class="pager-link prev" href="maps.html"><span class="pl">Previous</span><span class="pt">Maps</span></a><a class="pager-link next" href="imports.html"><span class="pl">Next</span><span class="pt">Imports</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#constructing-and-reading">Constructing and reading</a></li><li><a href="#methods-impl">Methods: impl</a></li><li><a href="#how-structs-relate-to-the-rest">How structs relate to the rest</a></li></ul></aside>
 </div>
@@ -100,6 +104,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

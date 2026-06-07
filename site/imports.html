@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,17 +59,17 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="imports-and-multi-file-programs">Imports and multi-file programs</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Imports</span></nav><h1 id="imports-and-multi-file-programs">Imports and multi-file programs</h1>
 <p><code>import</code> pulls another file&#x27;s definitions into your program. A module is nothing fancy: it&#x27;s just a <code>.lm</code> file full of definitions, usually with no <code>main</code> of its own.</p>
 <h2 id="a-module">A module<a class="anchor" href="#a-module" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="c"># greet.lm - definitions, no main()</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="c"># greet.lm - definitions, no main()</span>
 <span class="k">fn</span> greeting(name):
     <span class="k">return</span> <span class="s">f&quot;Hello, {name}!&quot;</span>
 
 <span class="k">fn</span> shout(s):
     <span class="k">return</span> s.upper()</code></pre></div>
 <h2 id="the-four-ways-to-import-it">The four ways to import it<a class="anchor" href="#the-four-ways-to-import-it" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">import</span> greet                  <span class="c"># qualified:  greet.greeting(&quot;x&quot;)</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">import</span> greet                  <span class="c"># qualified:  greet.greeting(&quot;x&quot;)</span>
 <span class="k">import</span> greet <span class="k">as</span> g             <span class="c"># aliased:    g.greeting(&quot;x&quot;)</span>
 <span class="k">import</span> pkg.util               <span class="c"># nested dir: util.foo(...)   (loads pkg/util.lm)</span>
 <span class="k">from</span> greet <span class="k">import</span> shout       <span class="c"># selective:  shout(&quot;x&quot;)      (unqualified)</span>
@@ -74,7 +78,9 @@
 <ul><li>A plain name resolves to <code>&lt;name&gt;.lm</code> **in the same directory as the importing</li></ul>
 <p>  file**.</p>
 <ul><li>A dotted path maps onto nested directories: <code>import pkg.util</code> loads <code>pkg/util.lm</code>.</li><li>The same syntax brings in the built-in modules, <code>math</code>, <code>os</code>, <code>rand</code>, <code>json</code>,</li></ul>
-<p>  <code>time</code>, <code>cffi</code>, that the runtime provides. See   <a href="stdlib.html">the standard library</a>.</p>
+<p>  <code>time</code>, <code>net</code>, <code>cffi</code>, that the runtime provides. See   <a href="stdlib.html">the standard library</a>.</p>
+<ul><li>A plain name that is <strong>not</strong> a sibling file or a builtin is looked up in the</li></ul>
+<p>  package directory <code>lumen_modules/</code> (see <a href="#packages-and-environments">Packages</a>).</p>
 <h2 id="what-import-does-and-doesnt-do">What import does and doesn&#x27;t do<a class="anchor" href="#what-import-does-and-doesnt-do" aria-label="link">#</a></h2>
 <ul><li>It brings in the module&#x27;s <strong>functions, structs, and <code>extern</code> blocks</strong>.</li><li>It does <strong>not</strong> run the module&#x27;s top-level statements; only the definitions are</li></ul>
 <p>  pulled in. So a module that happens to define a <code>main</code> won&#x27;t run it on import.</p>
@@ -86,14 +92,48 @@
 <p>Because that merge happens just once at parse time, the interpreter and the native binary compile the <em>identical</em> combined program. That&#x27;s what keeps the two <a href="two-backends.html">byte-identical</a>.</p>
 <h2 id="the-one-gotcha">The one gotcha<a class="anchor" href="#the-one-gotcha" aria-label="link">#</a></h2>
 <p>There&#x27;s one thing to watch out for. Imported names currently share <strong>one global namespace</strong>, so two modules that each define a top-level <code>foo</code> will collide. The fix is simple: keep top-level names distinct across modules, and lean on qualified calls (<code>greet.greeting(...)</code>), which read more clearly anyway. Per-module isolation is on the roadmap. See <a href="limitations.html#imports-share-one-global-namespace">limitations</a>.</p>
-<p>For working multi-file code, see <code>examples/09_imports.lm</code> and the runnable <code>examples/project/</code>.</p></article>
+<p>For working multi-file code, see <code>examples/09_imports.lm</code> and the runnable <code>examples/project/</code>.</p>
+<h2 id="packages-and-environments">Packages and environments<a class="anchor" href="#packages-and-environments" aria-label="link">#</a></h2>
+<p>Beyond sibling files, Lumen can install packages - single <code>.lm</code> modules fetched over HTTP into a <code>lumen_modules/</code> directory that the import resolver searches after siblings and builtins.</p>
+<div class="codewrap"><pre class="code"><code>lumen install https://example.com/rng/rng.lm   <span class="c"># install one package by URL</span>
+lumen install rng                              <span class="c"># by name, via the registry</span>
+lumen install                                  <span class="c"># install everything in lumen.pkg</span></code></pre></div>
+<p>Resolution order for a plain <code>import name</code>:</p>
+<ol><li>a sibling <code>./name.lm</code> next to the importing file (unchanged behavior);</li><li>the active virtual env&#x27;s <code>lumen_modules/</code> (if <code>LUMEN_VENV</code> is set);</li><li>a project-local <code>lumen_modules/</code>.</li></ol>
+<h3 id="the-manifest-lumenpkg">The manifest (<code>lumen.pkg</code>)<a class="anchor" href="#the-manifest-lumenpkg" aria-label="link">#</a></h3>
+<p>Installing by name or URL records the dependency under a <code>[deps]</code> section so a later bare <code>lumen install</code> is reproducible:</p>
+<div class="codewrap"><pre class="code"><code>name = app
+version = <span class="n">0.1.0</span>
+
+[deps]
+rng = https://example.com/rng/rng.lm</code></pre></div>
+<p>A package can declare its own transitive dependencies with a <code>#!dep &lt;name&gt; &lt;source&gt;</code> comment line near its top; <code>lumen install</code> follows them, de-duplicating so diamonds and cycles terminate.</p>
+<h3 id="virtual-environments">Virtual environments<a class="anchor" href="#virtual-environments" aria-label="link">#</a></h3>
+<div class="codewrap"><pre class="code"><code>lumen venv ./venv          <span class="c"># create an isolated lumen_modules/</span>
+<span class="k">export</span> LUMEN_VENV=...       <span class="c"># activate it (printed by `lumen venv`)</span></code></pre></div>
+<p>With a venv active, <code>lumen install</code> installs into it and <code>lumen run</code>/<code>lumen build</code> resolve imports from it - keeping a project&#x27;s dependencies separate.</p>
+<h3 id="registry">Registry<a class="anchor" href="#registry" aria-label="link">#</a></h3>
+<p>Bare-name installs resolve to <code>&lt;registry&gt;/&lt;name&gt;/&lt;name&gt;.lm</code>. The default registry is overridable with the <code>LUMEN_REGISTRY</code> environment variable.</p>
+<blockquote>Package downloads use an internal WinHTTP-backed client, so <code>install</code>/<code>update</code> are Windows-only today.</blockquote><nav class="pager"><a class="pager-link prev" href="structs.html"><span class="pl">Previous</span><span class="pt">Structs</span></a><a class="pager-link next" href="stdlib.html"><span class="pl">Next</span><span class="pt">Standard library</span></a></nav></article>
   </main>
-  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#a-module">A module</a></li><li><a href="#the-four-ways-to-import-it">The four ways to import it</a></li><li><a href="#what-import-does-and-doesnt-do">What import does and doesn&#x27;t do</a></li><li><a href="#building-a-multi-file-project">Building a multi-file project</a></li><li><a href="#the-one-gotcha">The one gotcha</a></li></ul></aside>
+  <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#a-module">A module</a></li><li><a href="#the-four-ways-to-import-it">The four ways to import it</a></li><li><a href="#what-import-does-and-doesnt-do">What import does and doesn&#x27;t do</a></li><li><a href="#building-a-multi-file-project">Building a multi-file project</a></li><li><a href="#the-one-gotcha">The one gotcha</a></li><li><a href="#packages-and-environments">Packages and environments</a></li></ul></aside>
 </div>
 <footer class="footer">
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

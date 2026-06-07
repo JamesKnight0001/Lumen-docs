@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,14 +59,14 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="variables">Variables</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Variables</span></nav><h1 id="variables">Variables</h1>
 <p><code>let</code> introduces a new name. Plain assignment updates one that already exists. Two jobs, two pieces of syntax.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> x = <span class="n">10</span>        <span class="c"># bind a new name</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> x = <span class="n">10</span>        <span class="c"># bind a new name</span>
 x = x + <span class="n">1</span>         <span class="c"># reassign the existing name</span></code></pre></div>
 <p>The split is deliberate. <code>let</code> says &quot;I&#x27;m making something new&quot;; bare <code>=</code> says &quot;I&#x27;m changing something that&#x27;s already here.&quot; That distinction keeps typos honest: assigning to a name you never <code>let</code> is an error, not a silently created global that bites you three functions later.</p>
 <h2 id="compound-assignment">Compound assignment<a class="anchor" href="#compound-assignment" aria-label="link">#</a></h2>
 <p>The usual shorthands are all here, and they mean exactly what they look like:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> total = <span class="n">0</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> total = <span class="n">0</span>
 total += <span class="n">5</span>        <span class="c"># total = total + 5</span>
 total -= <span class="n">2</span>        <span class="c"># total = total - 2</span>
 total *= <span class="n">3</span>        <span class="c"># total = total * 3</span>
@@ -70,14 +74,14 @@ total /= <span class="n">2</span>        <span class="c"># total = total / 2</sp
 <p><code>x OP= e</code> is just sugar for <code>x = x OP e</code>, nothing more.</p>
 <h2 id="scope">Scope<a class="anchor" href="#scope" aria-label="link">#</a></h2>
 <p>Names live in the block that introduced them, plus any blocks nested inside that one. Function parameters are local to the function. The loop variable in a <code>for</code> or a <a href="lists.html#list-comprehensions">list comprehension</a> is scoped to that loop and doesn&#x27;t leak out once the loop ends.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> main():
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> main():
     <span class="k">let</span> n = <span class="n">3</span>
     <span class="k">for</span> i <span class="k">in</span> <span class="n">0..</span>n:
         <span class="k">let</span> sq = i * i
         <span class="b">print</span>(sq)
     <span class="c"># i and sq are not visible here</span></code></pre></div>
 <h2 id="a-note-for-the-curious">A note for the curious<a class="anchor" href="#a-note-for-the-curious" aria-label="link">#</a></h2>
-<p>Whether a variable ends up as a fast unboxed machine integer or float, or as a boxed value, is decided by the compiler&#x27;s analysis, not by you. You just write <code>let</code> and move on. If you&#x27;re curious what&#x27;s happening underneath, see <a href="performance.html">how it runs fast</a>. It never changes behavior, only speed.</p></article>
+<p>Whether a variable ends up as a fast unboxed machine integer or float, or as a boxed value, is decided by the compiler&#x27;s analysis, not by you. You just write <code>let</code> and move on. If you&#x27;re curious what&#x27;s happening underneath, see <a href="performance.html">how it runs fast</a>. It never changes behavior, only speed.</p><nav class="pager"><a class="pager-link prev" href="values.html"><span class="pl">Previous</span><span class="pt">Values &amp; types</span></a><a class="pager-link next" href="control-flow.html"><span class="pl">Next</span><span class="pt">Control flow</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#compound-assignment">Compound assignment</a></li><li><a href="#scope">Scope</a></li><li><a href="#a-note-for-the-curious">A note for the curious</a></li></ul></aside>
 </div>
@@ -85,6 +89,18 @@ total /= <span class="n">2</span>        <span class="c"># total = total / 2</sp
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

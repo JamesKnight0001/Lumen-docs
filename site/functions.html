@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,21 +59,21 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="functions">Functions</h1>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> add(a, b):
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Functions</span></nav><h1 id="functions">Functions</h1>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> add(a, b):
     <span class="k">return</span> a + b</code></pre></div>
 <p>Define with <code>fn</code>, take some parameters, <code>return</code> a value. Or don&#x27;t: a function that falls off the end just returns <code>nil</code>. You can call a function from anywhere in the file, because <strong>declaration order doesn&#x27;t matter</strong>, so mutually recursive functions are no trouble at all.</p>
 <h2 id="expression-bodied-form">Expression-bodied form<a class="anchor" href="#expression-bodied-form" aria-label="link">#</a></h2>
 <p>When the whole body is a single expression, you can skip the block entirely:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> square(n) = n * n
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> square(n) = n * n
 <span class="k">fn</span> greet(name) = <span class="s">f&quot;Hello, {name}!&quot;</span></code></pre></div>
 <h2 id="any-number-of-parameters">Any number of parameters<a class="anchor" href="#any-number-of-parameters" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> sum6(a, b, c, d, e, f):
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> sum6(a, b, c, d, e, f):
     <span class="k">return</span> a + b + c + d + e + f</code></pre></div>
 <p>There&#x27;s no special limit to keep in mind. Pass as many as you like.</p>
 <h2 id="functions-are-values">Functions are values<a class="anchor" href="#functions-are-values" aria-label="link">#</a></h2>
 <p>A bare function name (no parentheses) <em>is</em> a value. You can pass functions to other functions, stash them in lists and maps, return them, and call them indirectly. This is the foundation everything else builds on: <code>map</code>/<code>filter</code>, dispatch tables, the lot.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> add(a, b): <span class="k">return</span> a + b
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> add(a, b): <span class="k">return</span> a + b
 <span class="k">fn</span> mul(a, b): <span class="k">return</span> a * b
 
 <span class="k">fn</span> apply(f, x, y):
@@ -86,7 +90,7 @@
 <p>Write a function inline with <code>fn(params): expr</code> (a single expression) or with an indented block body. The interesting part is that anonymous functions <strong>capture</strong> the variables around them:</p>
 <ul><li><strong>by value</strong> if the captured variable is never reassigned, or</li><li><strong>by reference</strong> (shared, mutable) if it is,</li></ul>
 <p>which means stateful closures behave the way you&#x27;d hope they would:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">fn</span> make_counter():
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">fn</span> make_counter():
     <span class="k">let</span> count = <span class="n">0</span>
     <span class="k">return</span> <span class="k">fn</span>():
         count = count + <span class="n">1</span>
@@ -98,11 +102,11 @@
     <span class="b">print</span>(c())     <span class="c"># 2</span>
     <span class="k">let</span> d = make_counter()
     <span class="b">print</span>(d())     <span class="c"># 1   (each counter keeps its own independent count)</span></code></pre></div>
-<p>Pair closures with <a href="lists.html"><code>list.map</code> and <code>list.filter</code></a> for compact transformations s- the <code>fn(...)</code> literal can go straight into the method call:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> evens = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>].filter(<span class="k">fn</span>(v): v % <span class="n">2</span> == <span class="n">0</span>)   <span class="c"># [2, 4, 6]</span>
+<p>Pair closures with <a href="lists.html"><code>list.map</code> and <code>list.filter</code></a> for compact transformations  the <code>fn(...)</code> literal can go straight into the method call:</p>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> evens = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>].filter(<span class="k">fn</span>(v): v % <span class="n">2</span> == <span class="n">0</span>)   <span class="c"># [2, 4, 6]</span>
 <span class="k">let</span> squares = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>].map(<span class="k">fn</span>(v): v * v)               <span class="c"># [1, 4, 9, 16]</span></code></pre></div>
 <h2 id="a-small-ffi-footnote">A small FFI footnote<a class="anchor" href="#a-small-ffi-footnote" aria-label="link">#</a></h2>
-<p>Handing a Lumen function to the operating system as a <em>callback</em> (a <code>WndProc</code>, say) requires a compiled program. See <a href="ffi.html">FFI</a> for the details. Ordinary Lumen-to-Lumen calls have no such restriction.</p></article>
+<p>Handing a Lumen function to the operating system as a <em>callback</em> (a <code>WndProc</code>, say) requires a compiled program. See <a href="ffi.html">FFI</a> for the details. Ordinary Lumen-to-Lumen calls have no such restriction.</p><nav class="pager"><a class="pager-link prev" href="control-flow.html"><span class="pl">Previous</span><span class="pt">Control flow</span></a><a class="pager-link next" href="errors.html"><span class="pl">Next</span><span class="pt">Errors</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#expression-bodied-form">Expression-bodied form</a></li><li><a href="#any-number-of-parameters">Any number of parameters</a></li><li><a href="#functions-are-values">Functions are values</a></li><li><a href="#anonymous-functions-and-closures">Anonymous functions and closures</a></li><li><a href="#a-small-ffi-footnote">A small FFI footnote</a></li></ul></aside>
 </div>
@@ -110,6 +114,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

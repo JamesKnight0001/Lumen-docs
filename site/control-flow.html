@@ -10,12 +10,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="38" height="38"> Lumen</a>
+  <a class="brand" href="index.html"><img class="logo" src="icon.png" alt="" width="34" height="34"> Lumen</a>
+  <button id="search-btn" class="search-trigger" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search docs</span><kbd>&#8984;K</kbd>
+  </button>
   <button id="menu-btn" aria-label="Toggle menu">&#9776;</button>
   <nav class="topnav">
     <a href="overview.html">Docs</a>
@@ -55,9 +59,9 @@
 <li><a href="stdlib.html">Standard library</a></li>
 </ul></nav>
   <main class="content">
-    <article class="doc"><h1 id="control-flow">Control flow</h1>
+    <article class="doc"><nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Syntax reference</span><span>/</span><span class="cur">Control flow</span></nav><h1 id="control-flow">Control flow</h1>
 <h2 id="if-elif-else"><code>if</code> / <code>elif</code> / <code>else</code><a class="anchor" href="#if-elif-else" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">if</span> score &gt;= <span class="n">90</span>:
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">if</span> score &gt;= <span class="n">90</span>:
     <span class="b">print</span>(<span class="s">&quot;A&quot;</span>)
 <span class="k">elif</span> score &gt;= <span class="n">80</span>:
     <span class="b">print</span>(<span class="s">&quot;B&quot;</span>)
@@ -65,13 +69,13 @@
     <span class="b">print</span>(<span class="s">&quot;C&quot;</span>)</code></pre></div>
 <p><code>elif</code> and <code>else</code> are both optional. The condition has to be a <strong>bool</strong>: Lumen has strict truthiness, so <code>if 5:</code> is an error, not a stand-in for &quot;5 is truthy.&quot; Write the comparison you actually mean (<code>if count != 0:</code>, <code>if name != nil:</code>). It feels picky for about a day, then it quietly catches a whole class of bugs that truthy/falsy languages happily let slip through.</p>
 <h2 id="while"><code>while</code><a class="anchor" href="#while" aria-label="link">#</a></h2>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> i = <span class="n">0</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> i = <span class="n">0</span>
 <span class="k">while</span> i &lt; <span class="n">5</span>:
     <span class="b">print</span>(i)
     i += <span class="n">1</span></code></pre></div>
 <h2 id="for"><code>for</code><a class="anchor" href="#for" aria-label="link">#</a></h2>
 <p><code>for</code> walks anything iterable: a range, a list, a string, or a map.</p>
-<div class="codewrap"><pre class="code"><code><span class="c"># a half-open range: lo..hi includes lo, excludes hi</span>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="c"># a half-open range: lo..hi includes lo, excludes hi</span>
 <span class="k">for</span> i <span class="k">in</span> <span class="n">0..10</span>:
     <span class="b">print</span>(i)              <span class="c"># 0 through 9</span>
 
@@ -89,7 +93,7 @@
 <p><code>range(n)</code> is the same as <code>0..n</code>, and <code>range(lo, hi)</code> the same as <code>lo..hi</code>. Both forms also produce a real list you can store and reuse.</p>
 <h2 id="break-and-continue"><code>break</code> and <code>continue</code><a class="anchor" href="#break-and-continue" aria-label="link">#</a></h2>
 <p>Both work in <code>while</code> and <code>for</code>. <code>break</code> leaves the loop entirely; <code>continue</code> skips to the next iteration.</p>
-<div class="codewrap"><pre class="code"><code><span class="k">for</span> n <span class="k">in</span> <span class="n">0..100</span>:
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">for</span> n <span class="k">in</span> <span class="n">0..100</span>:
     <span class="k">if</span> n % <span class="n">2</span> == <span class="n">1</span>:
         <span class="k">continue</span>          <span class="c"># skip odd numbers</span>
     <span class="k">if</span> n &gt; <span class="n">10</span>:
@@ -97,10 +101,10 @@
     <span class="b">print</span>(n)              <span class="c"># 0 2 4 6 8 10</span></code></pre></div>
 <h2 id="the-ternary-expression">The ternary expression<a class="anchor" href="#the-ternary-expression" aria-label="link">#</a></h2>
 <p><code>value if cond else other</code> is an <em>expression</em>: it evaluates to one of two values, and only the chosen branch ever runs. It&#x27;s the right tool for small inline decisions:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> label = <span class="s">&quot;even&quot;</span> <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> <span class="s">&quot;odd&quot;</span></code></pre></div>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> label = <span class="s">&quot;even&quot;</span> <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> <span class="s">&quot;odd&quot;</span></code></pre></div>
 <p>It chains right-to-left, and the result reads like a little decision table:</p>
-<div class="codewrap"><pre class="code"><code><span class="k">let</span> grade = <span class="s">&quot;A&quot;</span> <span class="k">if</span> score &gt;= <span class="n">90</span> <span class="k">else</span> <span class="s">&quot;B&quot;</span> <span class="k">if</span> score &gt;= <span class="n">80</span> <span class="k">else</span> <span class="s">&quot;C&quot;</span></code></pre></div>
-<p>For building lists conditionally, reach for <a href="lists.html#list-comprehensions">list comprehensions</a>. For bailing out on errors, see <a href="errors.html">errors</a>.</p></article>
+<div class="codewrap" data-lang="lumen"><pre class="code"><code><span class="k">let</span> grade = <span class="s">&quot;A&quot;</span> <span class="k">if</span> score &gt;= <span class="n">90</span> <span class="k">else</span> <span class="s">&quot;B&quot;</span> <span class="k">if</span> score &gt;= <span class="n">80</span> <span class="k">else</span> <span class="s">&quot;C&quot;</span></code></pre></div>
+<p>For building lists conditionally, reach for <a href="lists.html#list-comprehensions">list comprehensions</a>. For bailing out on errors, see <a href="errors.html">errors</a>.</p><nav class="pager"><a class="pager-link prev" href="variables.html"><span class="pl">Previous</span><span class="pt">Variables</span></a><a class="pager-link next" href="functions.html"><span class="pl">Next</span><span class="pt">Functions</span></a></nav></article>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><ul><li><a href="#if-elif-else">if / elif / else</a></li><li><a href="#while">while</a></li><li><a href="#for">for</a></li><li><a href="#break-and-continue">break and continue</a></li><li><a href="#the-ternary-expression">The ternary expression</a></li></ul></aside>
 </div>
@@ -108,6 +112,18 @@
   <span>Lumen - MIT licensed.</span>
   <a href="https://github.com/JamesKnight0001/Lumen" target="_blank" rel="noopener">JamesKnight0001/Lumen</a>
 </footer>
+<div id="search-overlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search docs">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search the docs&#8230;" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>No matches.</div>
+  </div>
+</div>
+<script src="search-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
