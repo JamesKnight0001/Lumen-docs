@@ -1,3 +1,6 @@
+## info
+This shit is AI generated, im too lazy to make a docs site.
+
 # Lumen documentation website
 
 A static documentation site for [Lumen](https://github.com/JamesKnight0001/Lumen),
