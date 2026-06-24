@@ -250,6 +250,84 @@
   opacity: 0.7;
 }
 
+/* Drifting brand orbs behind the hero. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.12);
+  }
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.25;
+  will-change: transform;
+}
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  background: var(--color-brand);
+  top: -120px;
+  left: 8%;
+  animation: drift 14s ease-in-out infinite;
+}
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: #ff9d3c;
+  top: -60px;
+  right: 10%;
+  opacity: 0.16;
+  animation: drift 18s ease-in-out infinite reverse;
+}
+
+/* Animated gradient sweep on the hero accent word. */
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-brand) 30%,
+    #fff 50%,
+    var(--color-brand) 70%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Card hover-lift helper (paired with optional tilt). */
+.lift {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+/* Blinking terminal caret. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1rem;
+  background: var(--color-brand);
+  vertical-align: text-bottom;
+  animation: blink 1.1s step-end infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .reveal {
@@ -257,6 +335,16 @@
     transition: none;
     opacity: 1;
     transform: none;
+  }
+  .orb,
+  .shimmer,
+  .caret {
+    animation: none;
+  }
+  .shimmer {
+    background: none;
+    color: var(--color-brand);
+    -webkit-text-fill-color: var(--color-brand);
   }
   html {
     scroll-behavior: auto;

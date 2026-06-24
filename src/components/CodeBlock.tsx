@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { highlightLumen } from "../lib/highlight";
 import { Check, Copy } from "lucide-react";
-import { useState } from "react";
 
-// A Lumen code block with copy button. `code` is raw source.
-export function CodeBlock({ code, lang }: { code: string; lang?: string }) {
+// A Lumen/shell code block with copy button. `code` is raw source.
+// `dots` shows macOS-style window dots (nice for the hero).
+export function CodeBlock({ code, lang, dots }: { code: string; lang?: string; dots?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -25,15 +25,33 @@ export function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   }
 
   return (
-    <div className="group relative my-5 overflow-hidden rounded-xl border border-border bg-bg-soft">
+    <div className="group relative my-5 overflow-hidden rounded-xl border border-border bg-bg-soft transition hover:border-border/80 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.6)]">
       <div className="flex items-center justify-between border-b border-border-soft px-4 py-2">
-        <span className="text-xs font-medium text-fg-dim">{lang || "lumen"}</span>
+        <div className="flex items-center gap-2">
+          {dots && (
+            <div className="mr-1 flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            </div>
+          )}
+          <span className="text-xs font-medium text-fg-dim">{lang || "lumen"}</span>
+        </div>
         <button
           onClick={copy}
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-fg-muted transition hover:bg-white/5 hover:text-fg"
           aria-label="Copy code"
         >
-          {copied ? <Check size={13} className="text-brand" /> : <Copy size={13} />}
+          <span className="relative inline-flex h-[13px] w-[13px] items-center justify-center">
+            <Copy
+              size={13}
+              className={`absolute transition-all duration-200 ${copied ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
+            />
+            <Check
+              size={13}
+              className={`absolute text-brand transition-all duration-200 ${copied ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+            />
+          </span>
           {copied ? "Copied" : "Copy"}
         </button>
       </div>

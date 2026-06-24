@@ -14,6 +14,8 @@ import {
 import { CodeBlock } from "../components/CodeBlock";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
+import { Tilt } from "../components/Tilt";
+import { PerfTable } from "../components/PerfTable";
 
 const GITHUB = "https://github.com/JamesKnight0001/Lumen";
 const INSTALLER = "https://github.com/JamesKnight0001/Lumen_installer";
@@ -40,13 +42,6 @@ const FEATURES = [
   { icon: Terminal, title: "Native C FFI", body: "Call into C with extern. Build real executables with lumen build, or iterate fast with lumen run." },
 ];
 
-const PERF = [
-  ["fib(35) recursion", "57 ms", "22 ms", "30 ms", "177 ms", "1212 ms"],
-  ["float reduce, 5e7", "56 ms", "54 ms", "56 ms", "111 ms", "4684 ms"],
-  ["int loop + modulo, 5e7", "60 ms", "56 ms", "58 ms", "168 ms", "4900 ms"],
-  ["hash-map, 1e6", "57 ms", "15 ms", "46 ms", "111 ms", "170 ms"],
-];
-
 function Eyebrow({ children }: { children: string }) {
   return (
     <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand">{children}</p>
@@ -55,9 +50,13 @@ function Eyebrow({ children }: { children: string }) {
 
 export function Landing() {
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] grid-bg" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] glow" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px]">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+      </div>
 
       {/* Hero */}
       <section className="relative mx-auto max-w-5xl px-6 pb-20 pt-20 text-center sm:pt-28">
@@ -76,9 +75,7 @@ export function Landing() {
           A small, fast language
           <br />
           that compiles to{" "}
-          <span className="text-brand" style={{ textShadow: "0 0 30px color-mix(in srgb, var(--color-brand) 50%, transparent)" }}>
-            native
-          </span>
+          <span className="shimmer">native</span>
         </h1>
 
         <p className="fade-up mx-auto mt-6 max-w-2xl text-pretty text-lg text-fg-muted">
@@ -105,7 +102,7 @@ export function Landing() {
         </div>
 
         <div className="fade-up mx-auto mt-14 max-w-2xl text-left">
-          <CodeBlock code={SAMPLE} lang="lumen" />
+          <CodeBlock code={SAMPLE} lang="lumen" dots />
         </div>
       </section>
 
@@ -158,13 +155,15 @@ export function Landing() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 3) * 80}>
-              <div className="group h-full rounded-xl border border-border-soft bg-bg-soft p-5 transition hover:-translate-y-0.5 hover:border-brand/30">
-                <div className="mb-3 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand transition group-hover:scale-105">
-                  <f.icon size={20} />
+              <Tilt className="h-full">
+                <div className="group h-full rounded-xl border border-border-soft bg-bg-soft p-5 hover:border-brand/30 hover:shadow-[0_8px_30px_-12px_rgba(255,224,0,0.25)]">
+                  <div className="mb-3 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand transition group-hover:scale-105">
+                    <f.icon size={20} />
+                  </div>
+                  <h3 className="mb-1.5 font-semibold text-white">{f.title}</h3>
+                  <p className="text-sm leading-relaxed text-fg-muted">{f.body}</p>
                 </div>
-                <h3 className="mb-1.5 font-semibold text-white">{f.title}</h3>
-                <p className="text-sm leading-relaxed text-fg-muted">{f.body}</p>
-              </div>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -181,41 +180,7 @@ export function Landing() {
           </p>
         </Reveal>
         <Reveal>
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-bg-soft text-left">
-                  {["Workload", "Lumen", "C", "Rust", "Node", "Python"].map((h, i) => (
-                    <th
-                      key={h}
-                      className={`px-4 py-3 font-semibold ${i === 1 ? "text-brand" : "text-white"}`}
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="font-mono text-[0.82rem]">
-                {PERF.map((row) => (
-                  <tr
-                    key={row[0]}
-                    className="border-b border-border-soft transition last:border-0 hover:bg-white/[0.02]"
-                  >
-                    {row.map((cell, i) => (
-                      <td
-                        key={i}
-                        className={`px-4 py-2.5 ${i === 0 ? "font-sans text-fg" : "tabular-nums"} ${
-                          i === 1 ? "font-semibold text-brand" : "text-fg-muted"
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <PerfTable />
           <p className="mt-4 text-center text-xs text-fg-dim">
             LLVM/clang 21, gcc 16, rustc 1.96, OpenJDK 25, Node 24, CPython 3.14.
           </p>

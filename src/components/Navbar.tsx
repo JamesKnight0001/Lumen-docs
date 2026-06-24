@@ -1,18 +1,20 @@
-import { Link, useLocation } from "react-router-dom";
-import { Github, Search, Menu } from "lucide-react";
+import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Github, Search, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 
 const GITHUB = "https://github.com/JamesKnight0001/Lumen";
 
-export function Navbar({
-  onSearch,
-  onMenu,
-}: {
-  onSearch: () => void;
-  onMenu: () => void;
-}) {
+const LINKS = [
+  { to: "/docs/overview", label: "Docs", match: "/docs" },
+  { to: "/docs/performance", label: "Performance" },
+  { to: "/docs/stdlib", label: "Stdlib" },
+];
+
+export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () => void }) {
   const { pathname } = useLocation();
   const onDocs = pathname.startsWith("/docs");
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border-soft bg-bg/80 backdrop-blur-xl">
@@ -20,8 +22,8 @@ export function Navbar({
         {onDocs && (
           <button
             onClick={onMenu}
-            className="rounded-md p-1.5 text-fg-muted hover:bg-white/5 lg:hidden"
-            aria-label="Menu"
+            className="rounded-md p-1.5 text-fg-muted transition hover:bg-white/5 lg:hidden"
+            aria-label="Toggle sidebar"
           >
             <Menu size={20} />
           </button>
@@ -29,26 +31,20 @@ export function Navbar({
         <Logo />
 
         <nav className="ml-4 hidden items-center gap-1 text-sm md:flex">
-          <Link
-            to="/docs/overview"
-            className={`rounded-md px-3 py-1.5 transition hover:text-white ${
-              onDocs ? "text-white" : "text-fg-muted"
-            }`}
-          >
-            Docs
-          </Link>
-          <Link
-            to="/docs/performance"
-            className="rounded-md px-3 py-1.5 text-fg-muted transition hover:text-white"
-          >
-            Performance
-          </Link>
-          <Link
-            to="/docs/stdlib"
-            className="rounded-md px-3 py-1.5 text-fg-muted transition hover:text-white"
-          >
-            Stdlib
-          </Link>
+          {LINKS.map((l) => {
+            const active = l.match ? pathname.startsWith(l.match) : pathname === l.to;
+            return (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`rounded-md px-3 py-1.5 transition hover:text-white ${
+                  active ? "text-white" : "text-fg-muted"
+                }`}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -71,8 +67,34 @@ export function Navbar({
           >
             <Github size={19} />
           </a>
+          {/* Mobile menu toggle (landing has no sidebar). */}
+          {!onDocs && (
+            <button
+              onClick={() => setOpen((o) => !o)}
+              className="rounded-md p-1.5 text-fg-muted transition hover:bg-white/5 md:hidden"
+              aria-label="Menu"
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Mobile dropdown for the landing page. */}
+      {!onDocs && open && (
+        <nav className="border-t border-border-soft bg-bg px-4 py-3 md:hidden">
+          {LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              onClick={() => setOpen(false)}
+              className="block rounded-md px-3 py-2.5 text-sm text-fg-muted transition hover:bg-white/5 hover:text-white"
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
