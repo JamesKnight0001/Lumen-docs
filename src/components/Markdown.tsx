@@ -27,8 +27,28 @@ export function Markdown({ source }: { source: string }) {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
-        h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
-        h3: ({ children }) => <h3 id={slugify(textOf(children))}>{children}</h3>,
+        h2: ({ children }) => {
+          const id = slugify(textOf(children));
+          return (
+            <h2 id={id}>
+              <a href={`#${id}`} className="anchor" aria-label="Link to section">
+                #
+              </a>
+              {children}
+            </h2>
+          );
+        },
+        h3: ({ children }) => {
+          const id = slugify(textOf(children));
+          return (
+            <h3 id={id}>
+              <a href={`#${id}`} className="anchor" aria-label="Link to section">
+                #
+              </a>
+              {children}
+            </h3>
+          );
+        },
         a: ({ href, children }) => {
           const h = href ?? "";
           if (h.startsWith("/")) return <Link to={h}>{children}</Link>;

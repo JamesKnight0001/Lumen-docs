@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Sidebar } from "./components/Sidebar";
 import { CommandPalette } from "./components/CommandPalette";
+import { ScrollProgress } from "./components/ScrollProgress";
 import { Landing } from "./pages/Landing";
 import { DocsPage } from "./pages/DocsPage";
 import { NotFound } from "./pages/NotFound";
@@ -31,15 +32,18 @@ export default function App() {
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
 
       {onDocs ? (
-        <div className="mx-auto flex max-w-7xl">
-          <Sidebar open={menu} onNav={() => setMenu(false)} />
-          <main className="min-w-0 flex-1">
-            <Routes>
-              <Route path="/docs/:slug" element={<DocsPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-        </div>
+        <>
+          <ScrollProgress />
+          <div className="mx-auto flex max-w-7xl">
+            <Sidebar open={menu} onNav={() => setMenu(false)} />
+            <main className="min-w-0 flex-1">
+              <Routes>
+                <Route path="/docs/:slug" element={<DocsPage />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+          </div>
+        </>
       ) : (
         <Routes>
           <Route path="/" element={<Landing />} />

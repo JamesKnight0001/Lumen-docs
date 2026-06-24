@@ -8,9 +8,12 @@ import {
   ShieldCheck,
   Terminal,
   Github,
+  Play,
+  Hammer,
 } from "lucide-react";
 import { CodeBlock } from "../components/CodeBlock";
 import { Footer } from "../components/Footer";
+import { Reveal } from "../components/Reveal";
 
 const GITHUB = "https://github.com/JamesKnight0001/Lumen";
 const INSTALLER = "https://github.com/JamesKnight0001/Lumen_installer";
@@ -44,6 +47,12 @@ const PERF = [
   ["hash-map, 1e6", "57 ms", "15 ms", "46 ms", "111 ms", "170 ms"],
 ];
 
+function Eyebrow({ children }: { children: string }) {
+  return (
+    <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand">{children}</p>
+  );
+}
+
 export function Landing() {
   return (
     <div className="relative">
@@ -58,7 +67,7 @@ export function Landing() {
           rel="noreferrer"
           className="fade-up inline-flex items-center gap-2 rounded-full border border-border bg-bg-soft px-3 py-1 text-xs text-fg-muted transition hover:border-brand/40 hover:text-fg"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" style={{ boxShadow: "0 0 8px var(--color-brand)" }} />
           Lumen BETA v0.78 is out
           <ArrowRight size={12} />
         </a>
@@ -100,96 +109,147 @@ export function Landing() {
         </div>
       </section>
 
+      {/* Two ways to run */}
+      <section className="mx-auto max-w-5xl px-6 py-16">
+        <Reveal className="mb-10 text-center">
+          <Eyebrow>One language, two modes</Eyebrow>
+          <h2 className="text-3xl font-bold tracking-tight text-white">Interpret, then compile</h2>
+          <p className="mx-auto mt-3 max-w-xl text-fg-muted">
+            The same source runs under the interpreter or compiles to a native
+            binary, and a differential suite proves they agree to the byte.
+          </p>
+        </Reveal>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Reveal delay={0}>
+            <div className="h-full rounded-2xl border border-border-soft bg-bg-soft p-6">
+              <div className="mb-4 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand">
+                <Play size={20} />
+              </div>
+              <h3 className="mb-1.5 text-lg font-semibold text-white">lumen run</h3>
+              <p className="mb-4 text-sm leading-relaxed text-fg-muted">
+                Instant feedback. Interpret a file, drop into a REPL, or run inline
+                source with no build step.
+              </p>
+              <CodeBlock code={`lumen run app.lm\nlumen repl`} lang="sh" />
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="h-full rounded-2xl border border-border-soft bg-bg-soft p-6">
+              <div className="mb-4 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand">
+                <Hammer size={20} />
+              </div>
+              <h3 className="mb-1.5 text-lg font-semibold text-white">lumen build</h3>
+              <p className="mb-4 text-sm leading-relaxed text-fg-muted">
+                Ship a standalone executable. LLVM by default, gcc fallback, same
+                output either way.
+              </p>
+              <CodeBlock code={`lumen build app.lm -o app.exe\n./app.exe`} lang="sh" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Features */}
       <section className="mx-auto max-w-6xl px-6 py-16">
+        <Reveal className="mb-10 text-center">
+          <Eyebrow>Why Lumen</Eyebrow>
+          <h2 className="text-3xl font-bold tracking-tight text-white">Small core, real power</h2>
+        </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div
-              key={f.title}
-              className="group rounded-xl border border-border-soft bg-bg-soft p-5 transition hover:border-brand/30"
-            >
-              <div className="mb-3 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand transition group-hover:scale-105">
-                <f.icon size={20} />
+          {FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={(i % 3) * 80}>
+              <div className="group h-full rounded-xl border border-border-soft bg-bg-soft p-5 transition hover:-translate-y-0.5 hover:border-brand/30">
+                <div className="mb-3 inline-flex rounded-lg border border-border bg-bg p-2.5 text-brand transition group-hover:scale-105">
+                  <f.icon size={20} />
+                </div>
+                <h3 className="mb-1.5 font-semibold text-white">{f.title}</h3>
+                <p className="text-sm leading-relaxed text-fg-muted">{f.body}</p>
               </div>
-              <h3 className="mb-1.5 font-semibold text-white">{f.title}</h3>
-              <p className="text-sm leading-relaxed text-fg-muted">{f.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Performance */}
       <section className="mx-auto max-w-5xl px-6 py-16">
-        <div className="mb-8 text-center">
+        <Reveal className="mb-8 text-center">
+          <Eyebrow>Benchmarks</Eyebrow>
           <h2 className="text-3xl font-bold tracking-tight text-white">Built for speed</h2>
           <p className="mx-auto mt-3 max-w-xl text-fg-muted">
             Best-of-5 wall-clock, identical output across every language. Tied with C
             on tight loops, far ahead of every interpreter.
           </p>
-        </div>
-        <div className="overflow-hidden rounded-xl border border-border">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border bg-bg-soft text-left">
-                {["Workload", "Lumen", "C", "Rust", "Node", "Python"].map((h, i) => (
-                  <th
-                    key={h}
-                    className={`px-4 py-3 font-semibold ${i === 1 ? "text-brand" : "text-white"}`}
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="font-mono text-[0.82rem]">
-              {PERF.map((row) => (
-                <tr key={row[0]} className="border-b border-border-soft last:border-0">
-                  {row.map((cell, i) => (
-                    <td
-                      key={i}
-                      className={`px-4 py-2.5 ${i === 0 ? "font-sans text-fg" : "tabular-nums"} ${
-                        i === 1 ? "font-semibold text-brand" : "text-fg-muted"
-                      }`}
+        </Reveal>
+        <Reveal>
+          <div className="overflow-hidden rounded-xl border border-border">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border bg-bg-soft text-left">
+                  {["Workload", "Lumen", "C", "Rust", "Node", "Python"].map((h, i) => (
+                    <th
+                      key={h}
+                      className={`px-4 py-3 font-semibold ${i === 1 ? "text-brand" : "text-white"}`}
                     >
-                      {cell}
-                    </td>
+                      {h}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-center text-xs text-fg-dim">
-          LLVM/clang 21, gcc 16, rustc 1.96, OpenJDK 25, Node 24, CPython 3.14.
-        </p>
+              </thead>
+              <tbody className="font-mono text-[0.82rem]">
+                {PERF.map((row) => (
+                  <tr
+                    key={row[0]}
+                    className="border-b border-border-soft transition last:border-0 hover:bg-white/[0.02]"
+                  >
+                    {row.map((cell, i) => (
+                      <td
+                        key={i}
+                        className={`px-4 py-2.5 ${i === 0 ? "font-sans text-fg" : "tabular-nums"} ${
+                          i === 1 ? "font-semibold text-brand" : "text-fg-muted"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-center text-xs text-fg-dim">
+            LLVM/clang 21, gcc 16, rustc 1.96, OpenJDK 25, Node 24, CPython 3.14.
+          </p>
+        </Reveal>
       </section>
 
       {/* CTA */}
       <section className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-white">Ready in two commands</h2>
-        <div className="mx-auto mt-8 max-w-xl text-left">
-          <CodeBlock
-            code={`lumen run hello.lm
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight text-white">Ready in two commands</h2>
+          <div className="mx-auto mt-8 max-w-xl text-left">
+            <CodeBlock
+              code={`lumen run hello.lm
 lumen build hello.lm -o hello.exe`}
-            lang="sh"
-          />
-        </div>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link
-            to="/docs/running"
-            className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-110"
-          >
-            Read the docs
-          </Link>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 rounded-lg border border-border bg-bg-soft px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg-dim/60"
-          >
-            <Github size={16} /> Star on GitHub
-          </a>
-        </div>
+              lang="sh"
+            />
+          </div>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link
+              to="/docs/running"
+              className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-110"
+            >
+              Read the docs
+            </Link>
+            <a
+              href={GITHUB}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 rounded-lg border border-border bg-bg-soft px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg-dim/60"
+            >
+              <Github size={16} /> Star on GitHub
+            </a>
+          </div>
+        </Reveal>
       </section>
 
       <Footer />
