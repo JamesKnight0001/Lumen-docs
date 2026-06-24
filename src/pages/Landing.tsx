@@ -67,7 +67,7 @@ export function Landing() {
           className="fade-up inline-flex items-center gap-2 rounded-full border border-border bg-bg-soft px-3 py-1 text-xs text-fg-muted transition hover:border-brand/40 hover:text-fg"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-brand" style={{ boxShadow: "0 0 8px var(--color-brand)" }} />
-          Lumen BETA v0.78 is out
+          Lumen BETA v0.79 is out
           <ArrowRight size={12} />
         </a>
 
