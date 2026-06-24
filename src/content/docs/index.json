@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "overview",
+    "title": "What Lumen is"
+  },
+  {
+    "slug": "running",
+    "title": "Running and building a program"
+  },
+  {
+    "slug": "two-backends",
+    "title": "The two backends (and the byte-identical contract)"
+  },
+  {
+    "slug": "performance",
+    "title": "How it runs fast"
+  },
+  {
+    "slug": "memory",
+    "title": "How memory works"
+  },
+  {
+    "slug": "ffi",
+    "title": "Calling C libraries and DLLs (FFI)"
+  },
+  {
+    "slug": "limitations",
+    "title": "What it can't do yet"
+  },
+  {
+    "slug": "basics",
+    "title": "The basics: layout, comments, `main`"
+  },
+  {
+    "slug": "values",
+    "title": "Values and types"
+  },
+  {
+    "slug": "variables",
+    "title": "Variables"
+  },
+  {
+    "slug": "control-flow",
+    "title": "Control flow"
+  },
+  {
+    "slug": "functions",
+    "title": "Functions"
+  },
+  {
+    "slug": "strings",
+    "title": "Strings"
+  },
+  {
+    "slug": "lists",
+    "title": "Lists"
+  },
+  {
+    "slug": "maps",
+    "title": "Maps"
+  },
+  {
+    "slug": "structs",
+    "title": "Structs and methods"
+  },
+  {
+    "slug": "errors",
+    "title": "Errors: `try` / `catch` / `raise`"
+  },
+  {
+    "slug": "imports",
+    "title": "Imports and multi-file programs"
+  },
+  {
+    "slug": "stdlib",
+    "title": "The standard library"
+  }
+]

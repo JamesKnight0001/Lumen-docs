@@ -1,0 +1,49 @@
+import index from "../content/docs/index.json";
+
+// Eagerly bundle every synced doc as raw text. Keyed by slug.
+const files = import.meta.glob("../content/docs/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+export type DocMeta = { slug: string; title: string };
+
+export const docMetas: DocMeta[] = index;
+
+export function docBody(slug: string): string | null {
+  const key = `../content/docs/${slug}.md`;
+  return files[key] ?? null;
+}
+
+// Sidebar groups. Slugs map into docMetas for the live title.
+export const navGroups: { label: string; slugs: string[] }[] = [
+  {
+    label: "Guide",
+    slugs: ["overview", "running", "two-backends", "performance", "memory", "ffi", "limitations"],
+  },
+  {
+    label: "Language",
+    slugs: [
+      "basics",
+      "values",
+      "variables",
+      "control-flow",
+      "functions",
+      "strings",
+      "lists",
+      "maps",
+      "structs",
+      "errors",
+      "imports",
+      "stdlib",
+    ],
+  },
+];
+
+export function titleOf(slug: string): string {
+  return docMetas.find((d) => d.slug === slug)?.title ?? slug;
+}
+
+// Flat ordered slug list for prev/next paging.
+export const orderedSlugs: string[] = navGroups.flatMap((g) => g.slugs);
