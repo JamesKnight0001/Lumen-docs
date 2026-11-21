@@ -9,11 +9,15 @@
   },
   {
     "slug": "two-backends",
-    "title": "The two backends (and the byte-identical contract)"
+    "title": "The Two Native Backends (and the Byte-Identical Contract)"
+  },
+  {
+    "slug": "toolchain",
+    "title": "Toolchains, pins, and reproducible outputs"
   },
   {
     "slug": "performance",
-    "title": "How it runs fast"
+    "title": "How It Runs Fast"
   },
   {
     "slug": "memory",
@@ -24,8 +28,20 @@
     "title": "Calling C libraries and DLLs (FFI)"
   },
   {
+    "slug": "dlls",
+    "title": "Building and calling a Windows library (ABI v2)"
+  },
+  {
+    "slug": "drivers-and-kernels",
+    "title": "Bare-Metal Kernels and Windows Kernel Drivers"
+  },
+  {
+    "slug": "diagnostics",
+    "title": "Diagnostics and stack traces"
+  },
+  {
     "slug": "limitations",
-    "title": "What it can't do yet"
+    "title": "Current Boundaries and Design Trade-Offs"
   },
   {
     "slug": "basics",
@@ -62,6 +78,10 @@
   {
     "slug": "structs",
     "title": "Structs and methods"
+  },
+  {
+    "slug": "systems-and-memory",
+    "title": "Systems Programming, Raw Memory, and Pointers"
   },
   {
     "slug": "errors",

@@ -13,10 +13,10 @@ function Ms({ value, accent }: { value: number; accent?: boolean }) {
 type Row = { label: string; cells: number[] };
 const COLS = ["Lumen", "C", "Rust", "Node", "Python"];
 const ROWS: Row[] = [
-  { label: "fib(35) recursion", cells: [57, 22, 30, 177, 1212] },
-  { label: "float reduce, 5e7", cells: [56, 54, 56, 111, 4684] },
-  { label: "int loop + modulo, 5e7", cells: [60, 56, 58, 168, 4900] },
-  { label: "hash-map, 1e6", cells: [57, 15, 46, 111, 170] },
+  { label: "fib(35) recursion", cells: [35, 22, 30, 177, 1212] },
+  { label: "float reduce, 5e7", cells: [54, 54, 56, 111, 4684] },
+  { label: "int loop + modulo, 5e7", cells: [56, 56, 58, 168, 4900] },
+  { label: "hash-map, 1e6", cells: [19, 15, 46, 111, 170] },
 ];
 
 export function PerfTable() {

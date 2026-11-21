@@ -20,7 +20,19 @@ export function docBody(slug: string): string | null {
 export const navGroups: { label: string; slugs: string[] }[] = [
   {
     label: "Guide",
-    slugs: ["overview", "running", "two-backends", "performance", "memory", "ffi", "limitations"],
+    slugs: [
+      "overview",
+      "running",
+      "two-backends",
+      "toolchain",
+      "performance",
+      "memory",
+      "ffi",
+      "dlls",
+      "drivers-and-kernels",
+      "diagnostics",
+      "limitations",
+    ],
   },
   {
     label: "Language",
@@ -34,6 +46,7 @@ export const navGroups: { label: string; slugs: string[] }[] = [
       "lists",
       "maps",
       "structs",
+      "systems-and-memory",
       "errors",
       "imports",
       "stdlib",

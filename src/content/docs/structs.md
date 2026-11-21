@@ -53,11 +53,10 @@ The `-> f64` on `length` is an optional return-type annotation. Leave it off (as
 
 ## How structs relate to the rest
 
-- `type(v)` on a struct value returns `"struct"`.
-- Structs are heap objects (like lists and maps) and are
+- `type(v)` on a managed struct value returns `"struct"`.
+- Managed structs are heap objects (like lists and maps) and are
   [garbage-collected](/docs/memory) when unreachable.
-- Need a C struct to hand to a DLL? That's different: a raw byte buffer via the
-  [`cffi` module](/docs/stdlib#the-cffi-module), not a Lumen `struct`.
+- For C-compatible memory layout, raw pointers (`*T`), inline fixed arrays (`[T; N]`), `volatile` MMIO fields, and byte-packed hardware structures, mark the struct `repr(C)` or `repr(C, packed)` - see [Systems programming, raw memory, and pointers](/docs/systems-and-memory).
 
 ## Enums
 

@@ -1,11 +1,15 @@
 // Minimal Lumen highlighter -> HTML spans. Keyword set mirrors the real lexer.
 const KW = new Set([
-  "let", "mut", "fn", "if", "elif", "else", "for", "in", "while", "return",
-  "match", "case", "struct", "impl", "import", "from", "as", "extern", "and",
+  "let", "mut", "const", "fn", "if", "elif", "else", "for", "in", "while", "return",
+  "match", "case", "struct", "enum", "impl", "import", "from", "as", "extern", "and",
   "or", "not", "true", "false", "nil", "break", "continue", "try", "catch",
-  "raise", "self",
+  "raise", "self", "volatile", "unsafe", "export",
 ]);
-const TYPES = new Set(["i64", "f64", "int", "float", "str", "bool", "list", "map"]);
+const TYPES = new Set([
+  "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "usize", "isize",
+  "f32", "f64", "int", "float", "str", "bool", "list", "map", "ptr", "void",
+  "cstr", "raw", "c_int", "c_void", "c_char",
+]);
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
