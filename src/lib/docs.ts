@@ -21,6 +21,7 @@ export const navGroups: { label: string; slugs: string[] }[] = [
   {
     label: "Guide",
     slugs: [
+      "start",
       "overview",
       "running",
       "two-backends",
@@ -51,6 +52,10 @@ export const navGroups: { label: string; slugs: string[] }[] = [
       "imports",
       "stdlib",
     ],
+  },
+  {
+    label: "AI guides",
+    slugs: ["writing-lumen", "compiler", "verification"],
   },
 ];
 

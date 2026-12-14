@@ -1,5 +1,9 @@
 [
   {
+    "slug": "start",
+    "title": "Lumen documentation"
+  },
+  {
     "slug": "overview",
     "title": "What Lumen is"
   },
@@ -9,15 +13,15 @@
   },
   {
     "slug": "two-backends",
-    "title": "The Two Native Backends (and the Byte-Identical Contract)"
+    "title": "The interpreter and native backends"
   },
   {
     "slug": "toolchain",
-    "title": "Toolchains, pins, and reproducible outputs"
+    "title": "Native toolchains and reproducible builds"
   },
   {
     "slug": "performance",
-    "title": "How It Runs Fast"
+    "title": "How native Lumen runs"
   },
   {
     "slug": "memory",
@@ -25,15 +29,15 @@
   },
   {
     "slug": "ffi",
-    "title": "Calling C libraries and DLLs (FFI)"
+    "title": "Calling C libraries and DLLs"
   },
   {
     "slug": "dlls",
-    "title": "Building and calling a Windows library (ABI v2)"
+    "title": "Building and calling a Windows library"
   },
   {
     "slug": "drivers-and-kernels",
-    "title": "Bare-Metal Kernels and Windows Kernel Drivers"
+    "title": "Freestanding kernels and Windows driver images"
   },
   {
     "slug": "diagnostics",
@@ -41,7 +45,7 @@
   },
   {
     "slug": "limitations",
-    "title": "Current Boundaries and Design Trade-Offs"
+    "title": "Execution limits and portability"
   },
   {
     "slug": "basics",
@@ -94,5 +98,17 @@
   {
     "slug": "stdlib",
     "title": "The standard library"
+  },
+  {
+    "slug": "writing-lumen",
+    "title": "Writing Lumen programs"
+  },
+  {
+    "slug": "compiler",
+    "title": "Changing the Lumen compiler"
+  },
+  {
+    "slug": "verification",
+    "title": "Verifying Lumen changes"
   }
 ]

@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 const GITHUB = "https://github.com/JamesKnight0001/Lumen";
 
 const LINKS = [
-  { to: "/docs/overview", label: "Docs", match: "/docs" },
+  { to: "/docs/start", label: "Docs", match: "/docs" },
   { to: "/docs/performance", label: "Performance" },
   { to: "/docs/stdlib", label: "Stdlib" },
 ];

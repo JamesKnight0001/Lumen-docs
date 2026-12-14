@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useLocation, useParams, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { docBody, titleOf, orderedSlugs } from "../lib/docs";
 import { Markdown } from "../components/Markdown";
@@ -7,23 +7,23 @@ import { Toc } from "../components/Toc";
 
 export function DocsPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { hash } = useLocation();
   const body = slug ? docBody(slug) : null;
 
   // Deep-link to a heading once the body is on the page.
   useEffect(() => {
-    if (window.location.hash) {
-      const el = document.getElementById(window.location.hash.slice(1));
-      if (el) setTimeout(() => el.scrollIntoView(), 0);
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
-  }, [slug]);
+  }, [slug, hash]);
 
-  if (!slug) return <Navigate to="/docs/overview" replace />;
+  if (!slug) return <Navigate to="/docs/start" replace />;
   if (body == null)
     return (
       <div className="px-8 py-16 text-fg-muted">
-        Page not found. <Link to="/docs/overview" className="text-brand">Back to docs</Link>.
+        Page not found. <Link to="/docs/start" className="text-brand">Back to docs</Link>.
       </div>
     );
 

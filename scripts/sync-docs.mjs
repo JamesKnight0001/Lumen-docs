@@ -1,7 +1,7 @@
 // Vendor Lumen's own docs markdown into src/content so the site never drifts
 // and Vercel builds without the sibling repo. Synced files are committed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, unlinkSync } from "node:fs";
+import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -11,6 +11,7 @@ const out = join(root, "src", "content", "docs");
 
 // slug -> source md, relative to Lumen/docs. Order = sidebar order.
 const pages = [
+  ["start", "README.md"],
   ["overview", "lumen/overview.md"],
   ["running", "lumen/running.md"],
   ["two-backends", "lumen/two-backends.md"],
@@ -35,19 +36,29 @@ const pages = [
   ["errors", "syntax/errors.md"],
   ["imports", "syntax/imports.md"],
   ["stdlib", "syntax/stdlib.md"],
+  ["writing-lumen", "ai/WRITING_LUMEN.md"],
+  ["compiler", "ai/COMPILER.md"],
+  ["verification", "ai/VERIFICATION.md"],
 ];
 
-const known = new Set(pages.map(([s]) => s));
+const slugByPath = new Map(pages.map(([slug, file]) => [file, slug]));
+const repository = "https://github.com/JamesKnight0001/Lumen";
 
-// Rewrite doc-relative links: ./foo.md, ../lumen/foo.md#a -> /docs/foo#a.
-function fixLinks(md) {
-  return md.replace(/\]\(([^)]+)\)/g, (whole, target) => {
-    if (/^(https?:|mailto:|#)/.test(target)) return whole;
+// Preserve fenced examples and inline code, including calls such as fs[0](n).
+function fixLinks(md, source) {
+  return md.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*\r?$|`[^`\n]+`|\]\(([^()\s]+)\)/gm, (whole, target) => {
+    if (!target || /^(?:[a-z][\w+.-]*:|[\/#])/i.test(target)) return whole;
     const [path, hash] = target.split("#");
-    const base = path.replace(/^.*\//, "").replace(/\.md$/, "");
-    if (!base) return hash ? `](#${hash})` : whole;
-    if (!known.has(base)) return whole;
-    return `](/docs/${base}${hash ? "#" + hash : ""})`;
+    const relative = posix.join(posix.dirname(source), path);
+    const suffix = hash ? `#${hash}` : "";
+    const slug = slugByPath.get(relative);
+    if (slug) return `](/docs/${slug}${suffix})`;
+
+    const file = join(docs, relative);
+    const repoPath = posix.join("docs", relative);
+    if (repoPath === ".." || repoPath.startsWith("../") || !existsSync(file)) return whole;
+    const kind = statSync(file).isDirectory() ? "tree" : "blob";
+    return `](${repository}/${kind}/main/${repoPath}${suffix})`;
   });
 }
 
@@ -59,21 +70,31 @@ function splitTitle(md, fallback) {
   return { title, body };
 }
 
-if (existsSync(out)) rmSync(out, { recursive: true });
-mkdirSync(out, { recursive: true });
-
-const index = [];
-for (const [slug, rel] of pages) {
-  const src = join(docs, rel);
-  if (!existsSync(src)) {
-    console.warn("missing doc:", rel);
-    continue;
+const indexPath = join(out, "index.json");
+if (!existsSync(docs)) {
+  const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : [];
+  const available = new Set(index.map(({ slug }) => slug));
+  for (const [slug] of pages) {
+    if (!available.has(slug) || !existsSync(join(out, `${slug}.md`))) {
+      throw new Error(`Missing vendored page "${slug}". Run sync with the Lumen checkout beside Lumen_web.`);
+    }
   }
-  const raw = readFileSync(src, "utf8");
-  const { title, body } = splitTitle(fixLinks(raw), slug);
-  writeFileSync(join(out, `${slug}.md`), body);
-  index.push({ slug, title });
+  console.log(`using ${pages.length} vendored docs`);
+  process.exit(0);
 }
 
-writeFileSync(join(out, "index.json"), JSON.stringify(index, null, 2));
+const articles = pages.map(([slug, rel]) => {
+  const raw = readFileSync(join(docs, rel), "utf8");
+  return { slug, ...splitTitle(fixLinks(raw, rel), slug) };
+});
+mkdirSync(out, { recursive: true });
+for (const { slug, body } of articles) {
+  writeFileSync(join(out, `${slug}.md`), body);
+}
+const index = articles.map(({ slug, title }) => ({ slug, title }));
+writeFileSync(indexPath, JSON.stringify(index, null, 2));
+const published = new Set(articles.map(({ slug }) => `${slug}.md`));
+for (const file of readdirSync(out)) {
+  if (file.endsWith(".md") && !published.has(file)) unlinkSync(join(out, file));
+}
 console.log(`synced ${index.length} docs`);

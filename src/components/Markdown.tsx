@@ -52,6 +52,7 @@ export function Markdown({ source }: { source: string }) {
         a: ({ href, children }) => {
           const h = href ?? "";
           if (h.startsWith("/")) return <Link to={h}>{children}</Link>;
+          if (h.startsWith("#")) return <a href={h}>{children}</a>;
           return (
             <a href={h} target="_blank" rel="noreferrer">
               {children}

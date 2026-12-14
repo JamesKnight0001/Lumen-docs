@@ -3,15 +3,19 @@
 Marketing + documentation site for [Lumen](https://github.com/JamesKnight0001/Lumen).
 Vite + React + TypeScript + Tailwind v4. Dark themed. Deploys to Vercel.
 
-The docs are vendored from the Lumen repo's own `docs/` markdown by
-`scripts/sync-docs.mjs` (run automatically before `dev`/`build`), so the site
-never drifts from the language.
+The documentation opens at `/docs/`. The sidebar and search include the user reference and the AI guides for writing Lumen, changing the compiler, and verifying behavior.
+
+## Edit the documentation
+
+With `Lumen/` and `Lumen_web/` checked out side by side, edit the canonical Markdown under `Lumen/docs/`. Run `npm run sync` from this website repository to regenerate `src/content/docs/`. The sync maps guide links to website routes and source-file links to the Lumen repository. [Canonical documentation](https://github.com/JamesKnight0001/Lumen/tree/main/docs)
+
+New guide routes are listed in `scripts/sync-docs.mjs` and grouped in `src/lib/docs.ts`. The generated Markdown and page index travel with this repository so a standalone checkout can build the same documentation.
 
 ## Develop
 
 ```sh
-npm install
-npm run dev      # syncs docs, starts Vite
+npm ci
+npm run dev
 ```
 
 ## Build
@@ -23,5 +27,4 @@ npm run preview
 
 ## Deploy
 
-Vercel: framework preset Vite, build `npm run build`, output `dist`.
-`vercel.json` rewrites all routes to `index.html` for client-side routing.
+Vercel runs `vite build` on the vendored pages and serves `dist/`. Deep links such as `/docs/writing-lumen` use the SPA rewrite in `vercel.json`.

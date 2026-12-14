@@ -34,11 +34,11 @@ fn main():
     print("ell" in "hello")`;
 
 const FEATURES = [
-  { icon: Zap, title: "Tied with C on hot loops", body: "A whole-program pass proves int/float locals and keeps them unboxed. Tight numeric loops land within ~3% of C." },
-  { icon: Cpu, title: "Two native backends", body: "LLVM by default (clang + lld), a hand-written x86-64 backend as fallback. Byte-identical output, guaranteed." },
+  { icon: Zap, title: "Numeric loops", body: "The compiler can keep integer and floating-point locals unboxed and lower arithmetic directly to native instructions." },
+  { icon: Cpu, title: "Two native backends", body: "Build with LLVM using clang and lld, or choose the x86-64 assembly backend with --backend asm." },
   { icon: Feather, title: "Python-like syntax", body: "Indentation blocks, f-strings, closures, comprehensions. A Lua-sized core you can read in an afternoon." },
   { icon: Boxes, title: "Batteries included", body: "Structs, modules, relative imports, default args, a package manager, and math / os / json / rand / time / net." },
-  { icon: ShieldCheck, title: "Safe by construction", body: "NaN-boxed values, a precise GC, and non-escaping collections arena-allocated off the heap." },
+  { icon: ShieldCheck, title: "Hosted memory management", body: "Compiled programs use a garbage collector for managed objects and per-call arenas for eligible temporary collections." },
   { icon: Terminal, title: "Native C FFI", body: "Call into C with extern. Build real executables with lumen build, or iterate fast with lumen run." },
 ];
 
@@ -79,13 +79,13 @@ export function Landing() {
         </h1>
 
         <p className="fade-up mx-auto mt-6 max-w-2xl text-pretty text-lg text-fg-muted">
-          Python-like syntax, a Lua-sized core, and two native backends that emit
-          byte-identical x86-64. Interpret to iterate, compile to ship.
+          Write a Lumen script, run it in the interpreter, or compile it to a
+          native Windows executable with LLVM or x86-64 assembly.
         </p>
 
         <div className="fade-up mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
-            to="/docs/overview"
+            to="/docs/start"
             className="group flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-110"
           >
             Get started

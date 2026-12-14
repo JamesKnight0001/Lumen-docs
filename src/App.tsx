@@ -38,7 +38,7 @@ export default function App() {
             <Sidebar open={menu} onNav={() => setMenu(false)} />
             <main className="min-w-0 flex-1">
               <Routes>
-                <Route path="/docs/:slug" element={<DocsPage />} />
+                <Route path="/docs/:slug?" element={<DocsPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
