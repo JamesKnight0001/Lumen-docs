@@ -204,6 +204,15 @@ the memory field is 64 bits wide.
 | `mem.virtual_alloc(size, prot)` / `virtual_free(p, size)` | `(i64, i64) -> ptr` | OS virtual page allocation (`RW=1`, `RX=2`, `RWX=3`, `RO=4`) |
 | `mem.protect(p, size, prot)` | `(ptr, i64, i64) -> bool` | Change page protection (`VirtualProtect` / `mprotect`) |
 | `mem.zero(dst, n)` / `ptr_add(p, n)` / `ptr_sub(a, b)` | — | Zero memory block or perform byte pointer arithmetic |
+| `mem.mmap_ro(path)` / `mmap_rw(path, bytes)` | `-> ptr` | Memory-map an existing file read-only or create/map read-write |
+| `mem.mmap_size(p)` / `munmap(p)` | — | Query mapped byte length or unmap a `mem.mmap_*` view |
+
+### Bump Arena (`import arena`) & IEEE-754 `bits.*`
+
+- **`arena.new(bytes) -> ptr`**, **`arena.alloc(a, size) -> ptr`** (16-byte aligned, returns `0` when full), **`arena.reset(a)`**, **`arena.used(a) -> i64`**, and **`arena.free(a)`** provide deterministic O(1) arena allocation for VM heaps, parsers, and scratch buffers.
+- **`bits.*` IEEE-754 & Half-Precision**: `bits.f64_to_u64`/`u64_to_f64` (full 64-bit bitcast in `@nogc`), lossless 32-bit `bits.f64_hi32`/`f64_lo32`/`f64_from_parts`/`f32_to_u32`/`u32_to_f32`, plus round-to-nearest-even `bits.f32_to_f16`/`f16_to_f32` and `bits.f32_to_bf16`/`bf16_to_f32`.
+- **`@nogc` Switch Jump Tables, Hints & Dispatch**: chains of 3+ `var == const_int` checks lower to LLVM `switch` jump tables; `likely(c)`/`unlikely(c)` lower to `@llvm.expect.i1`; `[fn(...) -> ...; N]` arrays support `table[idx](...)` dispatch.
+- **`pub import` & `[native]` Manifest**: re-export symbols cleanly across library crates with `pub import` / `pub from ... import ...`, and declare `link_libs`, `lib_dirs`, and `c_sources` in `lumen.toml`'s `[native]` section.
 
 ---
 
@@ -220,7 +229,7 @@ assembly.
 - **`parallel.for_range(lo, hi, &worker, ctx)` & `parallel for i in lo..hi:`**: Persistent work-stealing/fork-join thread pool over raw integer ranges (including first-class `parallel for` loop syntax).
 - **`@nogc` Slices (`[]T`) & Portable SIMD Vector Types (`f32x4`, `f32x8`, `f64x4`, `i32x4`, `i32x8`, `i64x4`)**: Pass fat-pointer slices via `slice(ptr, len)` (`.ptr`, `.len`, `len(s)`, `s[i]`) and compute directly on LLVM hardware vectors with `+`, `-`, `*`, `/`, plus `simd.splat_*`, `load_*`, `store_*`, `fma_*`, and `hsum_*`. Use `@inline`, `@cold`, and `@align(N)` to guide optimization.
 - **`simd.*`, `tensor.*`, & `--native` / `--fast-math` / `--lto` / `--pgo`**: Cache-blocked multi-core AVX2+FMA `gemm_f32` plus `dot_f32`/`dot_f64`/`sum_f32`/`axpy_f32`/`add_f32`/`mul_f32`/`relu_f32`, aligned `32`-byte `f32` `tensor.*` engine (`zeros`, `ones`, `full`, `from_list`, `to_list`, `free`, `rows`, `cols`, `numel`, `data_ptr`, `get`, `set`, `add`, `sub`, `mul`, `scale`, `matmul`, `transpose`, `relu`, `sigmoid`, `softmax`, `sum`, `mean`, `dot`, `argmax`), ThinLTO bitcode linking (`--lto`), PGO (`--pgo-gen` / `--pgo-use`), and host auto-vectorization via `--native` (`-march=native`) and `@fastmath` / `--fast-math`.
-- **`@gpu fn` & `gpu.*`**: Functions marked `@gpu` (using `restrict *T` pointers, `gpu.thread_x`/`block_x`/`block_dim_x`, shared memory `gpu.shared_f32`/`shared_i32`/`shared_f64`, warp/shuffle/atomic intrinsics `gpu.lane_id`/`warp_size`/`sync_warp`/`shfl_down_f32`/`shfl_xor_f32`/`atomic_add_f32`/`atomic_add_i32`, and GPU `math.exp`/`log`/`sin`/`cos`/`min`/`max`) compile to NVIDIA PTX (`--gpu-arch sm_75`), embed directly into the host executable, and launch via `nvcuda.dll` (`gpu.init`, `gpu.alloc`, `gpu.copy_h2d`/`d2h`, `gpu.arg_*`, `gpu.launch`, `gpu.sync`, and CUDA streams `gpu.stream_create`/`stream_destroy`/`stream_sync`/`set_stream`).
+- **`@gpu fn` & `gpu.*`**: Functions marked `@gpu` (supporting native `f16`/`bf16`/`f32`/`f64` scalars and pointers, `restrict *T`, `gpu.thread_x`/`block_x`/`block_dim_x`, static/dynamic shared memory `gpu.shared_f32`/`shared_i32`/`shared_f64`/`shared_f16`/`shared_bf16` and `gpu.dynamic_shared_f32`/`f16`/`bf16`/`i32`/`u8`, inline PTX `asm(...)`, warp/shuffle/atomic intrinsics `gpu.lane_id`/`warp_size`/`sync_warp`/`shfl_down_f32`/`shfl_xor_f32`/`atomic_add_f32`/`atomic_add_i32`, and GPU `math.exp`/`log`/`sin`/`cos`/`tanh`/`pow`/`rsqrt`/`sqrt`/`floor`/`ceil`/`fma`/`abs`/`min`/`max`) compile to NVIDIA PTX (`--gpu-arch sm_75`), embed directly into the host executable, and launch via `nvcuda.dll` (`gpu.init`, `gpu.alloc`, `gpu.alloc_pinned`, `gpu.copy_h2d`/`d2h`/`copy_h2d_async`/`copy_d2h_async`, `gpu.arg_*`, `gpu.set_shared_mem`, `gpu.load_ptx`/`unload_module`/`set_module`, `gpu.launch`, `gpu.sync`, and CUDA streams `gpu.stream_create`/`stream_destroy`/`stream_sync`/`set_stream`). See [FlashAttention + RoPE](https://github.com/JamesKnight0001/Lumen/blob/main/examples/flash_attention_rope.lm).
 
 Freestanding builds provide typed memory operations and bare-metal `io`,
 `cpu`, and `atomic` intrinsics without a hosted GC heap. See
