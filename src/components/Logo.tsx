@@ -1,18 +1,17 @@
 import { Link } from "react-router-dom";
 
-export function Logo({ size = 30, withText = true }: { size?: number; withText?: boolean }) {
+export function Logo({ size = 28, withText = true }: { size?: number; withText?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5 group">
+    <Link to="/" className="group flex items-center gap-2.5" aria-label="Lumen home">
       <img
         src="/logo.png"
-        alt="Lumen"
+        alt=""
         width={size}
         height={size}
-        className="transition-transform duration-300 group-hover:scale-110"
-        style={{ filter: "drop-shadow(0 0 10px color-mix(in srgb, var(--color-brand) 45%, transparent))" }}
+        className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:rotate-[20deg] group-hover:scale-110"
       />
       {withText && (
-        <span className="text-[1.05rem] font-semibold tracking-tight text-white">Lumen</span>
+        <span className="text-[1.05rem] font-bold tracking-tight text-fg-strong">Lumen</span>
       )}
     </Link>
   );

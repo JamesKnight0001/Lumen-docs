@@ -63,5 +63,10 @@ export function titleOf(slug: string): string {
   return docMetas.find((d) => d.slug === slug)?.title ?? slug;
 }
 
+// Sidebar group label for a slug, used in the breadcrumb.
+export function groupOf(slug: string): string {
+  return navGroups.find((g) => g.slugs.includes(slug))?.label ?? "Docs";
+}
+
 // Flat ordered slug list for prev/next paging.
 export const orderedSlugs: string[] = navGroups.flatMap((g) => g.slugs);

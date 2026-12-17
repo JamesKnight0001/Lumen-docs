@@ -1,21 +1,30 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, FileText, Hash } from "lucide-react";
-import { search } from "../lib/search";
+import { Search, FileText, Hash, CornerDownLeft, ArrowUp, ArrowDown, Sparkles } from "lucide-react";
+import { search, type Hit } from "../lib/search";
+import { titleOf } from "../lib/docs";
+
+// Shown before the reader types anything.
+const QUICK: Hit[] = ["start", "basics", "functions", "structs", "stdlib", "running", "ffi", "performance"].map(
+  (slug) => ({ slug, title: titleOf(slug) }),
+);
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const nav = useNavigate();
-  const hits = useMemo(() => search(q), [q]);
+  const list = useRef<HTMLDivElement>(null);
+  const hits = useMemo(() => (q.trim() ? search(q) : QUICK), [q]);
 
-  useEffect(() => {
-    setSel(0);
-  }, [q]);
-
+  useEffect(() => setSel(0), [q]);
   useEffect(() => {
     if (!open) setQ("");
   }, [open]);
+
+  // Keep the selected row visible while arrowing through results.
+  useEffect(() => {
+    list.current?.querySelector<HTMLElement>(`[data-i="${sel}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [sel]);
 
   function go(i: number) {
     const h = hits[i];
@@ -42,49 +51,78 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fade fixed inset-0 z-[70] flex items-start justify-center bg-black/55 px-4 pt-[12vh]"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search documentation"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-bg-soft shadow-2xl"
+        className="pop w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-border-soft px-4">
-          <Search size={18} className="text-fg-dim" />
+        <div className="flex items-center gap-3 border-b border-line px-4">
+          <Search size={18} className="text-brand-ink" />
           <input
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Search the docs..."
-            className="w-full bg-transparent py-4 text-sm text-fg outline-none placeholder:text-fg-dim"
+            placeholder="Search pages and headings…"
+            className="w-full bg-transparent py-4 text-[0.95rem] text-fg-strong outline-none placeholder:text-fg-dim"
+            aria-label="Search"
           />
-          <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-fg-dim">
+          <button
+            onClick={onClose}
+            className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim hover:text-fg"
+          >
             ESC
-          </kbd>
+          </button>
         </div>
-        <div className="max-h-[50vh] overflow-y-auto p-2">
-          {q && hits.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-fg-dim">No results.</p>
+
+        <div ref={list} className="max-h-[52vh] overflow-y-auto p-2">
+          {!q.trim() && (
+            <p className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-widest text-fg-dim">
+              <Sparkles size={12} /> Popular pages
+            </p>
+          )}
+          {q.trim() && hits.length === 0 && (
+            <div className="px-3 py-10 text-center">
+              <p className="text-sm text-fg-muted">No results for “{q}”.</p>
+              <p className="mt-1 text-xs text-fg-dim">Try a keyword like “closure”, “map” or “build”.</p>
+            </div>
           )}
           {hits.map((h, i) => (
             <button
               key={`${h.slug}-${h.hash ?? "top"}-${i}`}
-              onMouseEnter={() => setSel(i)}
+              data-i={i}
+              onMouseMove={() => setSel(i)}
               onClick={() => go(i)}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                i === sel ? "bg-brand/10 text-white" : "text-fg-muted"
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors duration-150 ${
+                i === sel ? "bg-brand text-on-brand" : "text-fg-muted"
               }`}
             >
               {h.heading ? (
-                <Hash size={15} className="shrink-0 text-fg-dim" />
+                <Hash size={15} className="shrink-0 opacity-60" />
               ) : (
-                <FileText size={15} className="shrink-0 text-brand" />
+                <FileText size={15} className="shrink-0 opacity-80" />
               )}
-              <span className="truncate">{h.heading ?? h.title}</span>
-              {h.heading && <span className="ml-auto truncate text-xs text-fg-dim">{h.title}</span>}
+              <span className="truncate font-medium">{h.heading ?? h.title}</span>
+              {h.heading && <span className="ml-auto truncate text-xs opacity-60">{h.title}</span>}
+              {i === sel && !h.heading && <CornerDownLeft size={14} className="ml-auto shrink-0 opacity-70" />}
             </button>
           ))}
+        </div>
+
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-[11px] text-fg-dim">
+          <span className="flex items-center gap-1">
+            <ArrowUp size={12} />
+            <ArrowDown size={12} /> move
+          </span>
+          <span className="flex items-center gap-1">
+            <CornerDownLeft size={12} /> open
+          </span>
+          <span>esc close</span>
         </div>
       </div>
     </div>

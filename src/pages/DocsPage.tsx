@@ -1,29 +1,44 @@
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { docBody, titleOf, orderedSlugs } from "../lib/docs";
+import { ArrowLeft, ArrowRight, ChevronRight, Clock, Github, Link2, Check } from "lucide-react";
+import { docBody, titleOf, orderedSlugs, groupOf } from "../lib/docs";
 import { Markdown } from "../components/Markdown";
 import { Toc } from "../components/Toc";
+import { GITHUB } from "../lib/site";
 
 export function DocsPage() {
   const { slug } = useParams<{ slug: string }>();
   const { hash } = useLocation();
   const body = slug ? docBody(slug) : null;
+  const [copied, setCopied] = useState(false);
 
   // Deep-link to a heading once the body is on the page.
   useEffect(() => {
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
   }, [slug, hash]);
 
+  useEffect(() => {
+    document.title = slug ? `${titleOf(slug)} · Lumen docs` : "Lumen docs";
+  }, [slug]);
+
+  const minutes = useMemo(() => {
+    const words = (body ?? "").replace(/```[\s\S]*?```/g, "").split(/\s+/).length;
+    return Math.max(1, Math.round(words / 220));
+  }, [body]);
+
   if (!slug) return <Navigate to="/docs/start" replace />;
   if (body == null)
     return (
-      <div className="px-8 py-16 text-fg-muted">
-        Page not found. <Link to="/docs/start" className="text-brand">Back to docs</Link>.
+      <div className="page-enter px-8 py-20 text-center">
+        <p className="text-5xl font-black text-fg-strong">Page not found</p>
+        <p className="mt-3 text-fg-muted">This doc page doesn't exist. Try search with Ctrl K.</p>
+        <Link to="/docs/start" className="press mt-8 inline-block rounded-xl bg-brand px-5 py-2.5 font-semibold text-on-brand">
+          Back to docs
+        </Link>
       </div>
     );
 
@@ -31,50 +46,84 @@ export function DocsPage() {
   const prev = i > 0 ? orderedSlugs[i - 1] : null;
   const next = i >= 0 && i < orderedSlugs.length - 1 ? orderedSlugs[i + 1] : null;
 
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href.split("#")[0]).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  }
+
   return (
-    <div className="mx-auto flex max-w-5xl gap-10 px-6 py-10 lg:px-10">
+    <div key={slug} className="page-enter mx-auto flex max-w-6xl gap-12 px-5 py-10 sm:px-8 lg:px-12">
       <article className="min-w-0 flex-1">
-        <p className="mb-2 text-sm font-medium text-brand">Documentation</p>
-        <h1 className="mb-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          {titleOf(slug)}
-        </h1>
-        <div className="prose max-w-none">
+        <nav className="mb-5 flex items-center gap-1 text-sm text-fg-dim" aria-label="Breadcrumb">
+          <Link to="/docs/start" className="hover:text-fg">
+            Docs
+          </Link>
+          <ChevronRight size={14} />
+          <span>{groupOf(slug)}</span>
+          <ChevronRight size={14} />
+          <span className="truncate font-medium text-fg">{titleOf(slug)}</span>
+        </nav>
+
+        <h1 className="text-balance text-4xl font-black tracking-tight text-fg-strong sm:text-5xl">{titleOf(slug)}</h1>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+          <span className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-fg-muted">
+            <Clock size={13} /> {minutes} min read
+          </span>
+          <button
+            onClick={copyLink}
+            className={`press flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors ${
+              copied ? "bg-brand text-on-brand" : "bg-surface-2 text-fg-muted hover:text-fg-strong"
+            }`}
+          >
+            {copied ? <Check size={13} /> : <Link2 size={13} />} {copied ? "Link copied" : "Copy link"}
+          </button>
+          <a
+            href={`${GITHUB}/tree/main/docs`}
+            target="_blank"
+            rel="noreferrer"
+            className="press flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-fg-muted hover:text-fg-strong"
+          >
+            <Github size={13} /> Source
+          </a>
+        </div>
+
+        <div className="prose mt-8 max-w-none">
           <Markdown source={body} />
         </div>
 
-        <nav className="mt-12 grid grid-cols-2 gap-4 border-t border-border-soft pt-6">
-          {prev ? (
-            <Link
-              to={`/docs/${prev}`}
-              className="group rounded-xl border border-border-soft p-4 transition hover:border-brand/40"
-            >
-              <span className="flex items-center gap-1 text-xs text-fg-dim">
-                <ArrowLeft size={13} /> Previous
-              </span>
-              <span className="mt-1 block font-medium text-fg group-hover:text-brand">
-                {titleOf(prev)}
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link
-              to={`/docs/${next}`}
-              className="group rounded-xl border border-border-soft p-4 text-right transition hover:border-brand/40"
-            >
-              <span className="flex items-center justify-end gap-1 text-xs text-fg-dim">
-                Next <ArrowRight size={13} />
-              </span>
-              <span className="mt-1 block font-medium text-fg group-hover:text-brand">
-                {titleOf(next)}
-              </span>
-            </Link>
-          )}
+        <nav className="mt-16 grid gap-4 sm:grid-cols-2">
+          {prev ? <Pager slug={prev} dir="prev" /> : <span className="hidden sm:block" />}
+          {next && <Pager slug={next} dir="next" />}
         </nav>
       </article>
 
       <Toc source={body} />
     </div>
+  );
+}
+
+function Pager({ slug, dir }: { slug: string; dir: "prev" | "next" }) {
+  const isNext = dir === "next";
+  return (
+    <Link
+      to={`/docs/${slug}`}
+      className={`press group rounded-2xl border border-line p-5 transition-colors duration-300 hover:border-brand hover:bg-brand ${
+        isNext ? "text-right" : ""
+      }`}
+    >
+      <span
+        className={`flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-fg-dim group-hover:text-on-brand/70 ${
+          isNext ? "justify-end" : ""
+        }`}
+      >
+        {!isNext && <ArrowLeft size={13} className="transition-transform duration-300 group-hover:-translate-x-1" />}
+        {isNext ? "Next" : "Previous"}
+        {isNext && <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />}
+      </span>
+      <span className="mt-1.5 block text-lg font-bold text-fg-strong group-hover:text-on-brand">{titleOf(slug)}</span>
+    </Link>
   );
 }

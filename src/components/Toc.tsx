@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AlignLeft } from "lucide-react";
 
 type Item = { id: string; text: string; level: number };
 
@@ -10,10 +11,13 @@ function slugify(s: string): string {
     .replace(/\s+/g, "-");
 }
 
-// On-page table of contents from the rendered body's H2/H3, with scroll-spy.
+// On-page table of contents from the body's H2/H3, with a scroll-spy marker
+// that slides to the current section.
 export function Toc({ source }: { source: string }) {
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState("");
+  const listRef = useRef<HTMLUListElement>(null);
+  const [marker, setMarker] = useState<{ top: number; height: number } | null>(null);
 
   useEffect(() => {
     const out: Item[] = [];
@@ -28,6 +32,7 @@ export function Toc({ source }: { source: string }) {
       }
     }
     setItems(out);
+    setActive(out[0]?.id ?? "");
   }, [source]);
 
   useEffect(() => {
@@ -45,24 +50,30 @@ export function Toc({ source }: { source: string }) {
     return () => obs.disconnect();
   }, [items]);
 
+  useEffect(() => {
+    const el = listRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(active)}"]`);
+    setMarker(el ? { top: el.offsetTop, height: el.offsetHeight } : null);
+  }, [active, items]);
+
   if (items.length < 2) return null;
   return (
     <aside className="hidden w-56 shrink-0 xl:block">
-      <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto py-2">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-fg-dim">
-          On this page
+      <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6">
+        <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-fg-dim">
+          <AlignLeft size={13} /> On this page
         </p>
-        <ul className="space-y-1 border-l border-border-soft text-sm">
+        <ul ref={listRef} className="relative space-y-0.5 border-l-2 border-line text-sm">
+          <span
+            aria-hidden
+            className="absolute -left-[2px] w-[2px] rounded bg-brand transition-all duration-300 ease-[var(--ease-out-expo)]"
+            style={{ top: marker?.top ?? 0, height: marker?.height ?? 0, opacity: marker ? 1 : 0 }}
+          />
           {items.map((i) => (
-            <li key={i.id}>
+            <li key={i.id} data-id={i.id}>
               <a
                 href={`#${i.id}`}
-                className={`-ml-px block border-l-2 py-1 transition ${
-                  i.level === 3 ? "pl-6" : "pl-3"
-                } ${
-                  active === i.id
-                    ? "border-brand text-brand"
-                    : "border-transparent text-fg-dim hover:text-fg"
+                className={`block py-1 leading-snug transition-colors ${i.level === 3 ? "pl-6" : "pl-4"} ${
+                  active === i.id ? "font-medium text-fg-strong" : "text-fg-dim hover:text-fg"
                 }`}
               >
                 {i.text}
