@@ -1,4 +1,4 @@
-Start with a program you can run in both hosted modes. From the Lumen repository root, `lumen run examples/01_hello.lm` prints `Hello from Lumen!`. On Windows, `lumen build examples/01_hello.lm -o hello.exe` builds an executable that prints the same line. If you are building the compiler from source, the project README gives the PowerShell commands for the local binary. [Build the compiler](https://github.com/JamesKnight0001/Lumen/blob/main/README.md#run-your-first-program) · [Run a program](/docs/running)
+Start with a program you can run in both hosted modes. From the Lumen repository root, `lumen run examples/01_hello.lm` prints `Hello from Lumen!`. On Windows, `lumen build examples/01_hello.lm -o hello.exe` builds an executable that prints the same line; on Linux, `lumen build examples/01_hello.lm -o hello` builds a native ELF executable via `--backend llvm`. If you are building the compiler from source, see the project README and the Linux guide. [Build the compiler](https://github.com/JamesKnight0001/Lumen/blob/main/README.md#run-your-first-program) · [Linux guide](https://github.com/JamesKnight0001/Lumen/blob/main/README-linux.md) · [Run a program](/docs/running)
 
 ## Learn by running a program
 
@@ -20,7 +20,7 @@ Start with a program you can run in both hosted modes. From the Lumen repository
 ## Execution and interop
 
 - **Running and diagnosing code** — [Overview](/docs/overview) · [CLI commands](/docs/running) · [Diagnostics and stack traces](/docs/diagnostics)
-- **Choosing a target** — [Interpreter and native backends](/docs/two-backends) · [Toolchain selection and reproducible builds](/docs/toolchain) · [Current limitations](/docs/limitations)
+- **Choosing a target** — [Interpreter and native backends](/docs/two-backends) · [Toolchain selection and reproducible builds](/docs/toolchain) · [Linux support](https://github.com/JamesKnight0001/Lumen/blob/main/README-linux.md) · [Current limitations](/docs/limitations)
 - **Understanding runtime behavior** — [Memory management](/docs/memory) · [Performance measurements](/docs/performance)
 - **Crossing the native boundary** — [Calling C](/docs/ffi) · [Exporting a Windows library](/docs/dlls) · [Freestanding kernels and drivers](/docs/drivers-and-kernels)
 
