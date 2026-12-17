@@ -18,7 +18,7 @@ import { Tilt } from "../components/Tilt";
 import { PerfTable } from "../components/PerfTable";
 
 const GITHUB = "https://github.com/JamesKnight0001/Lumen";
-const INSTALLER = "https://github.com/JamesKnight0001/Lumen_installer";
+const INSTALLER = "https://github.com/JamesKnight0001/Lumen_installer/releases/latest";
 
 const SAMPLE = `fn make_counter():
     let count = 0
@@ -67,7 +67,7 @@ export function Landing() {
           className="fade-up inline-flex items-center gap-2 rounded-full border border-border bg-bg-soft px-3 py-1 text-xs text-fg-muted transition hover:border-brand/40 hover:text-fg"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-brand" style={{ boxShadow: "0 0 8px var(--color-brand)" }} />
-          Lumen BETA v0.79 is out
+          Lumen v0.88.0 is out (Windows &amp; Linux)
           <ArrowRight size={12} />
         </a>
 
@@ -80,7 +80,7 @@ export function Landing() {
 
         <p className="fade-up mx-auto mt-6 max-w-2xl text-pretty text-lg text-fg-muted">
           Write a Lumen script, run it in the interpreter, or compile it to a
-          native Windows executable with LLVM or x86-64 assembly.
+          native Windows or Linux executable with LLVM or x86-64 assembly.
         </p>
 
         <div className="fade-up mt-9 flex flex-wrap items-center justify-center gap-3">
