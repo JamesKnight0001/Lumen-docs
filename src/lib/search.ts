@@ -36,8 +36,8 @@ export function search(q: string): Hit[] {
   const terms = query.split(/\s+/);
   const scored: { hit: Hit; score: number }[] = [];
   for (const hit of entries) {
-    const hay = `${hit.title} ${hit.heading ?? ""}`.toLowerCase();
-    let score = 0;
+    const hay = `${hit.title} ${hit.heading ?? ""} ${hit.slug}`.toLowerCase();
+    let score = !hit.heading && hit.slug === query ? 5 : 0;
     for (const t of terms) {
       const at = hay.indexOf(t);
       if (at < 0) {

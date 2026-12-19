@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Download, Monitor, Terminal as TermIcon, Wrench } from "lucide-react";
+import { hello } from "./Terminal";
 import { CodeBlock } from "../CodeBlock";
-import { INSTALLER } from "../../lib/site";
+import { GITHUB, INSTALLER } from "../../lib/site";
 
 const TABS = [
   { id: "windows", label: "Windows", icon: Monitor },
@@ -17,20 +18,20 @@ export function InstallTabs() {
 
   return (
     <div className="rounded-3xl border border-line bg-surface p-5 sm:p-8">
-      <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl bg-surface-2 p-1.5" role="tablist" aria-label="Platform">
+      <div className="mb-6 grid grid-cols-3 gap-0 sm:gap-2 rounded-2xl bg-surface-2 p-1.5" role="tablist" aria-label="Platform">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`press flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold ${
+            className={`press flex items-center justify-center gap-2 rounded-xl sm:px-3 py-2.5 text-sm font-semibold ${
               tab === t.id ? "bg-bg text-fg-strong" : "text-fg-muted hover:text-fg-strong"
             }`}
           >
-            <t.icon size={15} />
+            <t.icon size={15} className="hidden min-[380px]:block" />
             <span className="hidden sm:inline">{t.label}</span>
-            <span className="sm:hidden">{t.label.split(" ")[0]}</span>
+            <span className="sm:hidden">{t.id === "source" ? "Source" : t.label}</span>
           </button>
         ))}
       </div>
@@ -51,7 +52,9 @@ export function InstallTabs() {
               <Download size={18} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               Download the latest installer
             </a>
-            <Step n={2} title="Check your toolchain and run a program" />
+            <Step n={2} title="Save this program as hello.lm" />
+            <CodeBlock lang="lumen" title="hello.lm" code={hello} />
+            <Step n={3} title="Run the script and build an executable" />
             <CodeBlock lang="powershell" code={`lumen doctor\nlumen run hello.lm\nlumen build hello.lm -o hello.exe`} />
           </>
         )}
@@ -63,7 +66,7 @@ export function InstallTabs() {
               code={`sudo apt update && sudo apt install -y clang lld   # Debian / Ubuntu\nsudo dnf install -y clang lld                      # Fedora\nsudo pacman -S clang lld                           # Arch`}
             />
             <Step n={2} title="Install Lumen">
-              From the repository root. The script links <code className="rounded bg-surface-2 px-1.5 font-mono text-[0.85em]">lumen</code> into ~/.local/bin.
+              From the <a className="text-brand-ink underline" href={GITHUB}>Lumen repository</a> root, run the script to link <code className="rounded bg-surface-2 px-1.5 font-mono text-[0.85em]">lumen</code> into ~/.local/bin.
             </Step>
             <CodeBlock lang="sh" code={`sh ./install-linux.sh`} />
             <Step n={3} title="Check your toolchain and run a program" />
@@ -72,7 +75,7 @@ export function InstallTabs() {
         )}
         {tab === "source" && (
           <>
-            <Step n={1} title="Build the compiler with Cargo">From the Lumen repository root.</Step>
+            <Step n={1} title="Build the compiler with Cargo">Run these commands in PowerShell from the <a className="text-brand-ink underline" href={GITHUB}>Lumen repository</a> root.</Step>
             <CodeBlock
               lang="powershell"
               code={`cargo build --release --manifest-path .\\compiler\\Cargo.toml\n$lumen = (Resolve-Path .\\compiler\\target\\release\\lumen.exe).Path\n& $lumen run .\\examples\\01_hello.lm`}
