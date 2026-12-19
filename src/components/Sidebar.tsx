@@ -23,7 +23,7 @@ export function Sidebar({ open, onNav }: { open: boolean; onNav: () => void }) {
   const groups = navGroups
     .map((g) => ({
       ...g,
-      slugs: g.slugs.filter((s) => !needle || titleOf(s).toLowerCase().includes(needle)),
+      slugs: g.slugs.filter((s) => !needle || s.includes(needle) || titleOf(s).toLowerCase().includes(needle)),
     }))
     .filter((g) => g.slugs.length > 0);
 
@@ -37,7 +37,7 @@ export function Sidebar({ open, onNav }: { open: boolean; onNav: () => void }) {
       />
       <aside
         className={`fixed left-0 top-0 z-50 h-screen w-72 shrink-0 overflow-y-auto border-r border-line bg-bg px-4 pb-10 pt-5 transition-transform duration-500 ease-[var(--ease-out-expo)] lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-4rem)] lg:translate-x-0 lg:pt-8 ${
-          open ? "translate-x-0" : "-translate-x-full"
+          open ? "translate-x-0" : "-translate-x-full invisible lg:visible"
         }`}
         aria-label="Documentation"
       >
@@ -96,7 +96,7 @@ export function Sidebar({ open, onNav }: { open: boolean; onNav: () => void }) {
                           onClick={onNav}
                           className={`group relative flex items-center rounded-xl px-3 py-2 text-sm transition-all duration-200 ${
                             active
-                              ? "bg-brand font-semibold text-on-brand"
+                              ? "bg-brand/15 font-semibold text-brand-ink"
                               : "text-fg-muted hover:bg-surface-2 hover:pl-4 hover:text-fg-strong"
                           }`}
                         >

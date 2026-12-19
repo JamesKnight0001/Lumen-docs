@@ -9,11 +9,11 @@ const files = import.meta.glob("../content/docs/*.md", {
 
 export type DocMeta = { slug: string; title: string };
 
-export const docMetas: DocMeta[] = index;
+export const docMetas: DocMeta[] = index.map(({ slug, title }) => ({ slug, title: title.replace(/`/g, "") }));
 
 export function docBody(slug: string): string | null {
   const key = `../content/docs/${slug}.md`;
-  return files[key] ?? null;
+  return files[key]?.replace(/\r\n/g, "\n") ?? null;
 }
 
 // Sidebar groups. Slugs map into docMetas for the live title.

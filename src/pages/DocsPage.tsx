@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ChevronRight, Clock, Github, Link2, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, Clock, Code2, Gauge, Download, Github, Link2, Check } from "lucide-react";
 import { docBody, titleOf, orderedSlugs, groupOf } from "../lib/docs";
 import { Markdown } from "../components/Markdown";
 import { Toc } from "../components/Toc";
@@ -17,7 +17,7 @@ export function DocsPage() {
     if (hash) {
       document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, [slug, hash]);
 
@@ -66,9 +66,9 @@ export function DocsPage() {
           <span className="truncate font-medium text-fg">{titleOf(slug)}</span>
         </nav>
 
-        <h1 className="text-balance text-4xl font-black tracking-tight text-fg-strong sm:text-5xl">{titleOf(slug)}</h1>
+        <h1 className="text-balance text-4xl font-semibold tracking-[-.05em] text-fg-strong sm:text-5xl">{titleOf(slug)}</h1>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-fg-muted">
             <Clock size={13} /> {minutes} min read
           </span>
@@ -89,6 +89,22 @@ export function DocsPage() {
             <Github size={13} /> Source
           </a>
         </div>
+
+        {slug === "start" && (
+          <nav aria-label="Quick start" className="mt-8 grid gap-3 sm:grid-cols-3">
+            {[
+              { icon: Download, to: "/#install", title: "Install Lumen" },
+              { icon: Code2, to: "/docs/basics", title: "Learn the basics" },
+              { icon: Gauge, to: "/#performance", title: "Benchmarks" },
+            ].map(({ icon: Icon, to, title }, index) => (
+              <Link key={to} to={to} className="quick-guide group" style={{ animationDelay: index * 70 + "ms" }}>
+                <Icon size={20} />
+                <span>{title}</span>
+                <ArrowRight size={15} className="ml-auto transition-transform group-hover:translate-x-1" />
+              </Link>
+            ))}
+          </nav>
+        )}
 
         <div className="prose mt-8 max-w-none">
           <Markdown source={body} />

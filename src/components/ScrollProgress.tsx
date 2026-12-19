@@ -36,8 +36,9 @@ export function ScrollProgress() {
         style={{ transform: `scaleX(${pct / 100})`, width: "100%" }}
       />
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
         aria-label="Back to top"
+        disabled={pct <= 6}
         className={`press fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full bg-surface text-fg-muted transition-all duration-500 ease-[var(--ease-out-expo)] hover:text-fg-strong ${
           pct > 6 ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
         }`}

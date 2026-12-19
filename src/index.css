@@ -3,56 +3,52 @@
 /* Dark mode follows the data-theme attribute set by the theme toggle. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/*
- * Flat design tokens. Colors live in CSS variables so the light and dark
- * themes swap at runtime; Tailwind utilities (bg-bg, text-fg, ...) read them.
- */
 :root {
-  --bg: #0b0b0c;
-  --surface: #141416;
-  --surface-2: #1c1c1f;
-  --line: #26262a;
-  --line-soft: #1c1c20;
-  --fg: #ececee;
-  --fg-strong: #ffffff;
-  --fg-muted: #a1a1aa;
-  --fg-dim: #6c6c75;
-  --brand: #ffe000;
-  --brand-ink: #ffe000;
-  --on-brand: #0b0b0c;
-  --code-bg: #111113;
+  --bg: #06070d;
+  --surface: #10111b;
+  --surface-2: #1c1d2a;
+  --line: #2c2e3c;
+  --line-soft: #20222e;
+  --fg: #e2e3ef;
+  --fg-strong: #fafaff;
+  --fg-muted: #b7bacd;
+  --fg-dim: #9498af;
+  --brand: #ad9bff;
+  --brand-ink: #bbadff;
+  --on-brand: #100929;
+  --code-bg: #0d0f19;
 
-  --tok-kw: #ff8bd1;
-  --tok-fn: #fff170;
-  --tok-str: #9be07a;
-  --tok-num: #f0a868;
-  --tok-com: #6c6c75;
-  --tok-type: #7ac6ff;
-  --tok-op: #c0c0c8;
+  --tok-kw: #d6a1ff;
+  --tok-fn: #84caff;
+  --tok-str: #8be4c3;
+  --tok-num: #ffb494;
+  --tok-com: #959ab3;
+  --tok-type: #f7a9d1;
+  --tok-op: #b5b8d1;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #fafaf7;
+  --bg: #f9faff;
   --surface: #ffffff;
-  --surface-2: #f1f1ec;
-  --line: #e2e2dc;
-  --line-soft: #ecece6;
-  --fg: #26262b;
-  --fg-strong: #0b0b0c;
-  --fg-muted: #5d5d66;
-  --fg-dim: #8d8d96;
-  --brand: #ffe000;
-  --brand-ink: #7a6200;
-  --on-brand: #0b0b0c;
-  --code-bg: #f6f6f1;
+  --surface-2: #edeff8;
+  --line: #dcdeea;
+  --line-soft: #e8eaf3;
+  --fg: #303345;
+  --fg-strong: #0d1021;
+  --fg-muted: #4c5068;
+  --fg-dim: #636881;
+  --brand: #6143d6;
+  --brand-ink: #5534bf;
+  --on-brand: #fff;
+  --code-bg: #f4f5fc;
 
-  --tok-kw: #b5177a;
-  --tok-fn: #7a5a00;
-  --tok-str: #2f7d12;
-  --tok-num: #b0510b;
-  --tok-com: #8d8d96;
-  --tok-type: #0a64b0;
+  --tok-kw: #8520a5;
+  --tok-fn: #065fa3;
+  --tok-str: #097052;
+  --tok-num: #a2450a;
+  --tok-com: #636881;
+  --tok-type: #b02962;
   --tok-op: #4a4a52;
   color-scheme: light;
 }
@@ -117,18 +113,31 @@
   }
 }
 
-/* ---------------------------------------------------------------- Backdrops */
-
-/* Flat dot grid behind the hero. Fades out toward the bottom. */
-.dot-grid {
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-}
+button:not(:disabled) { cursor: pointer; }
 
 /* ---------------------------------------------------------------- Prose */
 
+.quick-guide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px 4px;
+  color: var(--fg-strong);
+  background: linear-gradient(125deg, #847aff14, transparent), var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 18px;
+  font-size: 14px;
+  font-weight: 550;
+  animation: rise .6s var(--ease-out-expo) backwards;
+  transition: border-color .25s, transform .25s;
+}
+.quick-guide svg { color: var(--brand-ink); }
+.quick-guide svg:first-child { grid-column: 1 / -1; }
+.quick-guide:hover { transform: translateY(-2px); border-color: var(--brand); }
+@media (max-width: 640px) {
+  .quick-guide { display: flex; gap: 12px; padding: 14px; }
+}
 .prose {
   color: var(--fg);
   line-height: 1.75;
@@ -138,7 +147,7 @@
 .prose h2,
 .prose h3,
 .prose h4 {
-  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--fg-strong);
@@ -147,15 +156,17 @@
 .prose h2 {
   font-size: 1.5rem;
   margin: 2.8rem 0 1rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+  letter-spacing: -.035em;
 }
-.prose h2::before {
-  content: "";
-  display: block;
-  width: 2rem;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--brand);
-  margin-bottom: 0.9rem;
+.prose :is(p, li, td) { overflow-wrap: anywhere; }
+.prose :is(h2, h3):target {
+  animation: spotlight 1.6s ease both;
+}
+@keyframes spotlight {
+  from { color: var(--brand-ink); transform: translateX(6px); }
+  to { color: var(--fg-strong); }
 }
 .prose h3 {
   font-size: 1.15rem;
@@ -202,20 +213,16 @@
   font-weight: 600;
 }
 .prose a {
-  color: var(--fg-strong);
-  font-weight: 550;
-  text-decoration: none;
-  background-image: linear-gradient(var(--brand), var(--brand));
-  background-size: 100% 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition:
-    background-size 0.3s var(--ease-out-expo),
-    color 0.2s;
+  color: var(--brand-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand) 38%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color .2s, color .2s;
 }
 .prose a:hover {
-  background-size: 100% 100%;
-  color: var(--on-brand);
+  color: var(--fg-strong);
+  text-decoration-color: var(--brand);
 }
 .prose strong {
   color: var(--fg-strong);
@@ -337,16 +344,6 @@
     transform: none;
   }
 }
-@keyframes word-in {
-  from {
-    opacity: 0;
-    transform: translateY(105%) rotate(4deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes pop {
   0% {
     transform: scale(0.94);
@@ -365,21 +362,6 @@
     opacity: 1;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes float {
   0%,
   100% {
@@ -387,14 +369,6 @@
   }
   50% {
     transform: translateY(-10px);
-  }
-}
-@keyframes highlight {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 @keyframes line-in {
@@ -418,33 +392,6 @@
   animation: fade 0.25s ease both;
 }
 
-/* Word-by-word headline: each .word clips a rising .word-inner. */
-.word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.word-inner {
-  display: inline-block;
-  animation: word-in 0.9s var(--ease-out-expo) both;
-}
-
-/* Rotating word: slots stacked vertically, translated by --i. */
-.rotator {
-  display: inline-grid;
-  overflow: hidden;
-  height: 1lh;
-  vertical-align: top;
-}
-.rotator > span {
-  grid-area: 1 / 1;
-  transition:
-    transform 0.7s var(--ease-out-expo),
-    opacity 0.5s;
-}
-
 /* Scroll-in reveal: hidden until .in is added by the observer. */
 .reveal {
   opacity: 0;
@@ -461,29 +408,10 @@
   transform: scale(0.96) translateY(20px);
 }
 
-.marquee-track {
-  animation: marquee 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  background: var(--brand);
-  vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
-}
-
 .code-line {
   animation: line-in 0.45s var(--ease-out-expo) both;
 }
 
-.spin-slow {
-  animation: spin-slow 18s linear infinite;
-}
 .float {
   animation: float 5s ease-in-out infinite;
 }
@@ -522,6 +450,8 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

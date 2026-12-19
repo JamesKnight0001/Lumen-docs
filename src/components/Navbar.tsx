@@ -2,24 +2,23 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Github, Search, Moon, Sun, PanelLeft, Download } from "lucide-react";
 import { Logo } from "./Logo";
-import { GITHUB, INSTALLER } from "../lib/site";
+import { GITHUB } from "../lib/site";
 import { useTheme } from "../lib/theme";
 
 const LINKS = [
-  { to: "/docs/start", label: "Get started", match: ["/docs/start", "/docs/running", "/docs/toolchain"] },
-  { to: "/docs/basics", label: "Language", match: ["/docs/basics"] },
-  { to: "/docs/stdlib", label: "Stdlib", match: ["/docs/stdlib"] },
-  { to: "/docs/performance", label: "Performance", match: ["/docs/performance"] },
+  { to: "/docs/start", label: "Docs", match: ["/docs"] },
+  { to: "/#examples", label: "Examples", match: [] },
+  { to: "/#performance", label: "Benchmarks", match: [] },
 ];
 
 export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () => void }) {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   const onDocs = pathname.startsWith("/docs");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggle } = useTheme();
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [key]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -36,7 +35,7 @@ export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
         scrolled || onDocs ? "border-b border-line bg-bg/85 backdrop-blur-md" : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
         {onDocs && (
           <IconButton onClick={onMenu} label="Open docs menu" className="lg:hidden">
             <PanelLeft size={19} />
@@ -53,7 +52,7 @@ export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
             aria-label="Search the docs"
           >
             <Search size={15} className="transition-transform duration-300 group-hover:scale-110" />
-            <span className="hidden sm:inline">Search docs</span>
+            <span className="hidden lg:inline">Search docs</span>
             <kbd className="hidden rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-fg-muted sm:inline">
               Ctrl K
             </kbd>
@@ -82,14 +81,11 @@ export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
             <Github size={19} />
           </a>
 
-          <a
-            href={INSTALLER}
-            target="_blank"
-            rel="noreferrer"
-            className="press ml-1 hidden items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-fg-strong hover:text-bg lg:flex"
+          <Link to="/#install"
+            className="press ml-1 hidden items-center gap-2 rounded-full bg-fg-strong px-4 py-2 text-sm font-semibold text-bg hover:bg-brand hover:text-on-brand lg:flex"
           >
             <Download size={15} /> Install
-          </a>
+          </Link>
 
           {!onDocs && (
             <button
@@ -132,14 +128,11 @@ export function Navbar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
                   {l.label}
                 </Link>
               ))}
-              <a
-                href={INSTALLER}
-                target="_blank"
-                rel="noreferrer"
+              <Link to="/#install"
                 className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 font-semibold text-on-brand"
               >
-                <Download size={16} /> Download installer
-              </a>
+                <Download size={16} /> Install Lumen
+              </Link>
             </div>
           </nav>
         </div>
@@ -162,7 +155,7 @@ function NavPills({ activeIndex }: { activeIndex: number }) {
   }, [target]);
 
   return (
-    <nav className="relative ml-6 hidden items-center text-sm md:flex" onMouseLeave={() => setHover(null)}>
+    <nav className="relative ml-3 hidden lg:ml-7 items-center text-sm md:flex" onBlur={() => setHover(null)} onMouseLeave={() => setHover(null)}>
       <span
         aria-hidden
         className="absolute top-0 h-full rounded-xl bg-surface-2 transition-all duration-300 ease-[var(--ease-out-expo)]"

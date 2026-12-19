@@ -2,85 +2,76 @@ import { useState } from "react";
 import { useInView } from "../../lib/useInView";
 import { useCountUp } from "../../lib/useCountUp";
 
-// Recorded Windows x86-64 best-of-five wall-clock results, from
-// Lumen/docs/lumen/performance.md ("Historical benchmark results").
-const LANGS = ["Lumen", "C -O2", "Rust -O", "Java", "Node", "Python"] as const;
-const WORKLOADS = [
-  { id: "fib", label: "fib(35)", detail: "Recursive calls", ms: [35, 21, 29, 96, 178, 1244] },
-  { id: "float", label: "Float reduce", detail: "50 million iterations", ms: [54, 53, 53, 184, 110, 4684] },
-  { id: "int", label: "Int loop", detail: "Loop and modulo, 50 million iterations", ms: [56, 54, 57, 133, 164, 4900] },
-  { id: "map", label: "Map", detail: "1M updates over 100k keys, then 100k lookups", ms: [19, 12, 28, 115, 109, 170] },
+// Historical wall-clock results from /docs/performance, in milliseconds.
+const LANGS = ["Lumen LLVM", "C -O2", "Rust -O", "Java", "Node", "CPython"];
+export const WORKLOADS = [
+  { label: "Floats", detail: "50 million iterations of a floating-point reduction", ms: [54, 53, 53, 184, 110, 4684] },
+  { label: "Integers", detail: "50 million integer loop iterations with modulo", ms: [56, 54, 57, 133, 164, 4900] },
+  { label: "Recursion", detail: "Recursive Fibonacci at n = 35", ms: [35, 21, 29, 96, 178, 1244] },
+  { label: "Maps", detail: "1 million updates across 100,000 keys, then 100,000 lookups", ms: [19, 12, 28, 115, 109, 170] },
 ];
 
-// Bars use a log scale so 20 ms and 5,000 ms both stay readable.
-function widthFor(ms: number, max: number) {
-  const lo = Math.log10(5);
-  return Math.max(4, ((Math.log10(ms) - lo) / (Math.log10(max) - lo)) * 100);
-}
-
 export function PerfBars() {
-  const [w, setW] = useState(0);
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
-  const work = WORKLOADS[w];
+  const [work, setWork] = useState(WORKLOADS[0]);
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const [lumen, c, , , , python] = work.ms;
   const max = Math.max(...work.ms);
 
   return (
-    <div ref={ref} className="rounded-3xl border border-line bg-surface p-5 sm:p-8">
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Benchmark workload">
-        {WORKLOADS.map((x, i) => (
+    <div ref={ref} className="overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="choices" role="group" aria-label="Benchmark workload">
+        {WORKLOADS.map((item) => (
           <button
-            key={x.id}
-            role="tab"
-            aria-selected={i === w}
-            onClick={() => setW(i)}
-            className={`press rounded-xl px-4 py-2 text-sm font-semibold ${
-              i === w ? "bg-fg-strong text-bg" : "bg-surface-2 text-fg-muted hover:text-fg-strong"
-            }`}
+            key={item.label}
+            aria-pressed={item === work}
+            onClick={() => setWork(item)}
+            className="press"
           >
-            {x.label}
+            {item.label}
           </button>
         ))}
-        <span className="ml-auto self-center text-sm text-fg-dim">{work.detail}</span>
       </div>
-
-      <div className="space-y-3.5">
-        {LANGS.map((lang, i) => {
-          const ms = work.ms[i];
-          const lumen = i === 0;
-          return (
-            <div key={lang} className="grid grid-cols-[5.5rem_1fr] items-center gap-3 sm:grid-cols-[7rem_1fr]">
-              <span className={`text-sm font-semibold ${lumen ? "text-fg-strong" : "text-fg-muted"}`}>{lang}</span>
-              <div className="relative h-9 overflow-hidden rounded-xl bg-surface-2">
+      <div className="grid items-center gap-8 px-5 py-8 sm:p-10 md:grid-cols-[.85fr_1.25fr] lg:gap-16 lg:p-14">
+        <div className="text-center" aria-live="polite">
+          <div key={work.label} className="rise">
+            <p className="measure text-7xl font-semibold tracking-[-.07em] lg:text-8xl">
+              {(python / lumen).toFixed(1)}×
+            </p>
+            <p className="mt-4 text-lg font-medium tracking-tight">as fast as CPython</p>
+            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-fg-muted">
+              {work.detail} took <strong className="text-fg-strong">{lumen} ms</strong> in Lumen and {c} ms in C with -O2.
+            </p>
+          </div>
+        </div>
+        <div className="space-y-5">
+          {LANGS.map((lang, i) => (
+            <div key={lang} className="grid grid-cols-[5.5rem_1fr_4.6rem] items-center gap-2 text-xs sm:grid-cols-[6rem_1fr_5rem] sm:gap-4 sm:text-sm">
+              <span className={i === 0 ? "font-semibold text-brand-ink" : "text-fg-muted"}>{lang}</span>
+              <div className="h-3 rounded-full bg-surface-2">
                 <div
-                  className={`flex h-full items-center justify-end rounded-xl pr-3 transition-[width] duration-[1100ms] ease-[var(--ease-out-expo)] ${
-                    lumen ? "bg-brand" : "bg-fg-dim/35"
-                  }`}
+                  className="h-full origin-left rounded-full transition-transform duration-1000 ease-[var(--ease-out-expo)]"
                   style={{
-                    width: seen ? `${widthFor(ms, max)}%` : "0%",
-                    transitionDelay: `${i * 70}ms`,
+                    background: i === 0 ? "var(--tint)" : "var(--fg-dim)",
+                    transform: `scaleX(${seen ? Math.log(work.ms[i]) / Math.log(max) : 0})`,
+                    transitionDelay: `${i * 45}ms`,
                   }}
                 />
-                <span
-                  className={`absolute inset-y-0 right-3 flex items-center font-mono text-sm font-semibold tabular-nums ${
-                    lumen ? "text-fg-strong" : "text-fg-muted"
-                  }`}
-                >
-                  <Count key={`${work.id}-${seen}`} value={ms} />
-                </span>
               </div>
+              <Count key={work.label} value={work.ms[i]} />
             </div>
-          );
-        })}
+          ))}
+          <p className="text-right text-xs text-fg-dim">Shorter is faster · Log scale from 1 ms</p>
+        </div>
       </div>
-      <p className="mt-6 text-xs leading-relaxed text-fg-dim">
-        Shorter is faster. Log scale. Windows x86-64, best of five, wall clock. LLVM/Clang 21.1.6, GCC 16.1, Rust 1.96,
-        OpenJDK 25, Node 24, CPython 3.14.
+      <p className="border-t border-line px-5 py-5 text-center text-xs leading-relaxed text-fg-dim">
+        Historical results on Windows x86-64 · Best wall time of five runs<br />
+        LLVM/Clang 21.1.6, GCC 16.1, Rust 1.96, OpenJDK 25, Node 24, CPython 3.14
       </p>
     </div>
   );
 }
 
 function Count({ value }: { value: number }) {
-  const [n, ref] = useCountUp(value, 900);
-  return <span ref={ref as React.RefObject<HTMLSpanElement>}>{n.toLocaleString("en-US")} ms</span>;
+  const [n, ref] = useCountUp(value, 800);
+  return <span className="text-right font-mono tabular-nums" ref={ref as React.RefObject<HTMLSpanElement>}>{n.toLocaleString("en-US")} ms</span>;
 }
